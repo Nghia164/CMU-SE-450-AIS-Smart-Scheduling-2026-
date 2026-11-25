@@ -1,0 +1,3577 @@
+/*
+ Navicat Premium Data Transfer
+
+ Source Server         : Sinh_vien
+ Source Server Type    : MySQL
+ Source Server Version : 100432 (10.4.32-MariaDB)
+ Source Host           : localhost:3306
+ Source Schema         : smart_scheduling
+
+ Target Server Type    : MySQL
+ Target Server Version : 100432 (10.4.32-MariaDB)
+ File Encoding         : 65001
+
+ Date: 19/11/2026 11:33:36
+*/
+
+SET NAMES utf8mb4;
+SET FOREIGN_KEY_CHECKS = 0;
+
+-- ----------------------------
+-- Table structure for bang_luongs
+-- ----------------------------
+DROP TABLE IF EXISTS `bang_luongs`;
+CREATE TABLE `bang_luongs`  (
+  `bang_luong_id` bigint UNSIGNED NOT NULL AUTO_INCREMENT,
+  `nhan_vien_id` bigint UNSIGNED NOT NULL,
+  `tu_ngay` date NOT NULL,
+  `den_ngay` date NOT NULL,
+  `tong_gio_lam` decimal(8, 2) NOT NULL DEFAULT 0.00,
+  `muc_luong_gio` decimal(12, 2) NOT NULL,
+  `luong_thuong` decimal(14, 2) NOT NULL DEFAULT 0.00,
+  `gio_le` decimal(8, 2) NOT NULL DEFAULT 0.00,
+  `tien_le` decimal(14, 2) NOT NULL DEFAULT 0.00,
+  `thuong_ca_mo` decimal(14, 2) NOT NULL DEFAULT 0.00,
+  `tong_tien` decimal(14, 2) NOT NULL DEFAULT 0.00,
+  `trang_thai` varchar(30) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `nguoi_chot_id` bigint UNSIGNED NULL DEFAULT NULL,
+  `thoi_gian_chot` datetime NULL DEFAULT NULL,
+  `ky_luong` varchar(50) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NULL DEFAULT NULL,
+  `snapshot_data` longtext CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NULL,
+  `created_at` timestamp NULL DEFAULT NULL,
+  `updated_at` timestamp NULL DEFAULT NULL,
+  PRIMARY KEY (`bang_luong_id`) USING BTREE,
+  INDEX `bang_luongs_ky_luong_index`(`ky_luong` ASC) USING BTREE
+) ENGINE = InnoDB AUTO_INCREMENT = 16 CHARACTER SET = utf8mb4 COLLATE = utf8mb4_unicode_ci ROW_FORMAT = DYNAMIC;
+
+-- ----------------------------
+-- Records of bang_luongs
+-- ----------------------------
+INSERT INTO `bang_luongs` VALUES (1, 1, '2026-10-01', '2026-10-31', 87.00, 40000.00, 0.00, 0.00, 0.00, 0.00, 3480000.00, 'DRAFT', NULL, NULL, NULL, NULL, NULL, NULL);
+INSERT INTO `bang_luongs` VALUES (2, 2, '2026-10-01', '2026-10-31', 94.00, 24000.00, 0.00, 0.00, 0.00, 0.00, 2256000.00, 'DRAFT', NULL, NULL, NULL, NULL, NULL, NULL);
+INSERT INTO `bang_luongs` VALUES (3, 3, '2026-10-01', '2026-10-31', 101.00, 25000.00, 0.00, 0.00, 0.00, 0.00, 2525000.00, 'DRAFT', NULL, NULL, NULL, NULL, NULL, NULL);
+INSERT INTO `bang_luongs` VALUES (4, 4, '2026-10-01', '2026-10-31', 108.00, 26000.00, 0.00, 0.00, 0.00, 0.00, 2808000.00, 'DRAFT', NULL, NULL, NULL, NULL, NULL, NULL);
+INSERT INTO `bang_luongs` VALUES (5, 5, '2026-10-01', '2026-10-31', 115.00, 22000.00, 0.00, 0.00, 0.00, 0.00, 2530000.00, 'DRAFT', NULL, NULL, NULL, NULL, NULL, NULL);
+INSERT INTO `bang_luongs` VALUES (6, 6, '2026-10-01', '2026-10-31', 122.00, 23000.00, 0.00, 0.00, 0.00, 0.00, 2806000.00, 'DRAFT', NULL, NULL, NULL, NULL, NULL, NULL);
+INSERT INTO `bang_luongs` VALUES (7, 7, '2026-10-01', '2026-10-31', 129.00, 24000.00, 0.00, 0.00, 0.00, 0.00, 3096000.00, 'DRAFT', NULL, NULL, NULL, NULL, NULL, NULL);
+INSERT INTO `bang_luongs` VALUES (8, 8, '2026-10-01', '2026-10-31', 136.00, 25000.00, 0.00, 0.00, 0.00, 0.00, 3400000.00, 'DRAFT', NULL, NULL, NULL, NULL, NULL, NULL);
+INSERT INTO `bang_luongs` VALUES (9, 9, '2026-10-01', '2026-10-31', 82.00, 26000.00, 0.00, 0.00, 0.00, 0.00, 2132000.00, 'DRAFT', NULL, NULL, NULL, NULL, NULL, NULL);
+INSERT INTO `bang_luongs` VALUES (10, 10, '2026-10-01', '2026-10-31', 89.00, 22000.00, 0.00, 0.00, 0.00, 0.00, 1958000.00, 'DRAFT', NULL, NULL, NULL, NULL, NULL, NULL);
+INSERT INTO `bang_luongs` VALUES (11, 11, '2026-10-01', '2026-10-31', 96.00, 23000.00, 0.00, 0.00, 0.00, 0.00, 2208000.00, 'DRAFT', NULL, NULL, NULL, NULL, NULL, NULL);
+INSERT INTO `bang_luongs` VALUES (12, 12, '2026-10-01', '2026-10-31', 103.00, 24000.00, 0.00, 0.00, 0.00, 0.00, 2472000.00, 'DRAFT', NULL, NULL, NULL, NULL, NULL, NULL);
+INSERT INTO `bang_luongs` VALUES (13, 13, '2026-10-01', '2026-10-31', 110.00, 25000.00, 0.00, 0.00, 0.00, 0.00, 2750000.00, 'DRAFT', NULL, NULL, NULL, NULL, NULL, NULL);
+INSERT INTO `bang_luongs` VALUES (14, 14, '2026-10-01', '2026-10-31', 117.00, 26000.00, 0.00, 0.00, 0.00, 0.00, 3042000.00, 'DRAFT', NULL, NULL, NULL, NULL, NULL, NULL);
+INSERT INTO `bang_luongs` VALUES (15, 15, '2026-10-01', '2026-10-31', 124.00, 22000.00, 0.00, 0.00, 0.00, 0.00, 2728000.00, 'DRAFT', NULL, NULL, NULL, NULL, NULL, NULL);
+
+-- ----------------------------
+-- Table structure for ca_maus
+-- ----------------------------
+DROP TABLE IF EXISTS `ca_maus`;
+CREATE TABLE `ca_maus`  (
+  `ca_mau_id` bigint UNSIGNED NOT NULL AUTO_INCREMENT,
+  `ten_ca` varchar(100) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `gio_bat_dau` time NOT NULL,
+  `gio_ket_thuc` time NOT NULL,
+  `he_so_luong` decimal(3, 2) NOT NULL DEFAULT 1.00,
+  `trang_thai` varchar(30) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `created_at` timestamp NULL DEFAULT NULL,
+  `updated_at` timestamp NULL DEFAULT NULL,
+  PRIMARY KEY (`ca_mau_id`) USING BTREE
+) ENGINE = InnoDB AUTO_INCREMENT = 492 CHARACTER SET = utf8mb4 COLLATE = utf8mb4_unicode_ci ROW_FORMAT = DYNAMIC;
+
+-- ----------------------------
+-- Records of ca_maus
+-- ----------------------------
+INSERT INTO `ca_maus` VALUES (1, 'Ca sáng ', '06:00:00', '12:00:00', 1.00, 'ACTIVE', NULL, '2026-11-04 05:49:21');
+INSERT INTO `ca_maus` VALUES (2, 'Ca chiều ', '12:00:00', '17:00:00', 1.00, 'ACTIVE', NULL, '2026-11-04 05:49:21');
+INSERT INTO `ca_maus` VALUES (3, 'Ca tối', '17:00:00', '21:00:00', 1.00, 'ACTIVE', NULL, '2026-11-04 05:49:22');
+
+-- ----------------------------
+-- Table structure for ca_trongs
+-- ----------------------------
+DROP TABLE IF EXISTS `ca_trongs`;
+CREATE TABLE `ca_trongs`  (
+  `ca_trong_id` bigint UNSIGNED NOT NULL AUTO_INCREMENT,
+  `phan_cong_ca_id` bigint UNSIGNED NULL DEFAULT NULL,
+  `lich_id` bigint UNSIGNED NULL DEFAULT NULL,
+  `ca_mau_id` bigint UNSIGNED NULL DEFAULT NULL,
+  `ngay_lam` date NULL DEFAULT NULL,
+  `role_tag_id` bigint UNSIGNED NULL DEFAULT NULL,
+  `so_luong_can` int NOT NULL DEFAULT 1,
+  `so_luong_da_nhan` int NOT NULL DEFAULT 0,
+  `tien_thuong` decimal(12, 2) NOT NULL DEFAULT 0.00,
+  `nguon_goc` varchar(30) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT 'MANUAL',
+  `yeu_cau_nghi_id` bigint UNSIGNED NULL DEFAULT NULL,
+  `han_dang_ky` datetime NULL DEFAULT NULL,
+  `mo_ta` text CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NULL,
+  `trang_thai` varchar(30) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `nguoi_mo_id` bigint UNSIGNED NULL DEFAULT NULL,
+  `created_at` timestamp NULL DEFAULT NULL,
+  `updated_at` timestamp NULL DEFAULT NULL,
+  PRIMARY KEY (`ca_trong_id`) USING BTREE
+) ENGINE = InnoDB AUTO_INCREMENT = 63 CHARACTER SET = utf8mb4 COLLATE = utf8mb4_unicode_ci ROW_FORMAT = DYNAMIC;
+
+-- ----------------------------
+-- Records of ca_trongs
+-- ----------------------------
+INSERT INTO `ca_trongs` VALUES (38, NULL, 3, 1, '2026-11-08', 4, 1, 1, 30000.00, 'MANUAL', NULL, NULL, NULL, 'OPEN', 1, '2026-11-04 10:54:04', '2026-11-06 14:00:01');
+INSERT INTO `ca_trongs` VALUES (39, NULL, 3, 1, '2026-11-08', 4, 3, 0, 0.00, 'MANUAL', NULL, NULL, NULL, 'CANCELLED', 1, '2026-11-04 10:55:04', '2026-11-04 11:12:56');
+INSERT INTO `ca_trongs` VALUES (40, NULL, 3, 1, '2026-11-04', 4, 1, 0, 0.00, 'MANUAL', NULL, NULL, NULL, 'OPEN', 1, '2026-11-04 10:57:49', '2026-11-04 10:57:49');
+INSERT INTO `ca_trongs` VALUES (41, NULL, 3, 1, '2026-11-04', 4, 1, 0, 0.00, 'MANUAL', NULL, NULL, NULL, 'OPEN', 1, '2026-11-04 11:00:00', '2026-11-04 11:00:00');
+INSERT INTO `ca_trongs` VALUES (43, 1422, 4, 3, '2026-11-11', 2, 1, 1, 0.00, 'LEAVE_REPLACEMENT', 26, NULL, 'Tạo ca trực mở từ đơn xin nghỉ #26', 'FILLED', NULL, '2026-11-10 13:50:19', '2026-11-10 14:36:24');
+INSERT INTO `ca_trongs` VALUES (57, NULL, 5, 3, '2026-11-20', 4, 1, 0, 0.00, 'MANUAL', NULL, NULL, 'thiếu 1 cần 1', 'CANCELLED', 1, '2026-11-12 05:49:26', '2026-11-12 05:50:34');
+INSERT INTO `ca_trongs` VALUES (58, NULL, 5, 3, '2026-11-20', 4, 1, 0, 0.00, 'MANUAL', NULL, NULL, 'thiếu 1 cần 1', 'CANCELLED', 1, '2026-11-12 05:49:43', '2026-11-12 05:50:40');
+INSERT INTO `ca_trongs` VALUES (59, NULL, 5, 3, '2026-11-20', 4, 1, 1, 0.00, 'MANUAL', NULL, NULL, 'thiếu 1 cần 1', 'FILLED', 1, '2026-11-12 05:49:59', '2026-11-12 05:53:44');
+INSERT INTO `ca_trongs` VALUES (60, NULL, 5, 1, '2026-11-18', 2, 1, 0, 0.00, 'MANUAL', NULL, NULL, NULL, 'CANCELLED', 1, '2026-11-18 12:04:12', '2026-11-18 12:04:29');
+INSERT INTO `ca_trongs` VALUES (61, NULL, 5, 1, '2026-11-18', 2, 1, 0, 0.00, 'MANUAL', NULL, NULL, NULL, 'CANCELLED', 1, '2026-11-18 12:04:14', '2026-11-18 12:06:35');
+INSERT INTO `ca_trongs` VALUES (62, NULL, 5, 1, '2026-11-22', 2, 1, 1, 0.00, 'MANUAL', NULL, NULL, NULL, 'FILLED', 1, '2026-11-18 12:06:48', '2026-11-18 12:07:56');
+
+-- ----------------------------
+-- Table structure for cache
+-- ----------------------------
+DROP TABLE IF EXISTS `cache`;
+CREATE TABLE `cache`  (
+  `key` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `value` mediumtext CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `expiration` int NOT NULL,
+  PRIMARY KEY (`key`) USING BTREE,
+  INDEX `cache_expiration_index`(`expiration` ASC) USING BTREE
+) ENGINE = InnoDB CHARACTER SET = utf8mb4 COLLATE = utf8mb4_unicode_ci ROW_FORMAT = DYNAMIC;
+
+-- ----------------------------
+-- Records of cache
+-- ----------------------------
+
+-- ----------------------------
+-- Table structure for cache_locks
+-- ----------------------------
+DROP TABLE IF EXISTS `cache_locks`;
+CREATE TABLE `cache_locks`  (
+  `key` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `owner` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `expiration` int NOT NULL,
+  PRIMARY KEY (`key`) USING BTREE,
+  INDEX `cache_locks_expiration_index`(`expiration` ASC) USING BTREE
+) ENGINE = InnoDB CHARACTER SET = utf8mb4 COLLATE = utf8mb4_unicode_ci ROW_FORMAT = DYNAMIC;
+
+-- ----------------------------
+-- Records of cache_locks
+-- ----------------------------
+
+-- ----------------------------
+-- Table structure for cham_cong_dieu_chinhs
+-- ----------------------------
+DROP TABLE IF EXISTS `cham_cong_dieu_chinhs`;
+CREATE TABLE `cham_cong_dieu_chinhs`  (
+  `dieu_chinh_id` bigint UNSIGNED NOT NULL AUTO_INCREMENT,
+  `cham_cong_id` bigint UNSIGNED NULL DEFAULT NULL,
+  `phan_cong_ca_id` bigint UNSIGNED NOT NULL,
+  `nguoi_chinh_id` bigint UNSIGNED NOT NULL,
+  `gio_vao_cu` datetime NULL DEFAULT NULL,
+  `gio_ra_cu` datetime NULL DEFAULT NULL,
+  `gio_vao_moi` datetime NULL DEFAULT NULL,
+  `gio_ra_moi` datetime NULL DEFAULT NULL,
+  `ly_do` text CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `thoi_diem_chinh` datetime NOT NULL,
+  `created_at` timestamp NULL DEFAULT NULL,
+  `updated_at` timestamp NULL DEFAULT NULL,
+  PRIMARY KEY (`dieu_chinh_id`) USING BTREE,
+  INDEX `cham_cong_dieu_chinhs_cham_cong_id_index`(`cham_cong_id` ASC) USING BTREE,
+  INDEX `cham_cong_dieu_chinhs_phan_cong_ca_id_index`(`phan_cong_ca_id` ASC) USING BTREE,
+  INDEX `cham_cong_dieu_chinhs_nguoi_chinh_id_index`(`nguoi_chinh_id` ASC) USING BTREE
+) ENGINE = InnoDB AUTO_INCREMENT = 1 CHARACTER SET = utf8mb4 COLLATE = utf8mb4_unicode_ci ROW_FORMAT = DYNAMIC;
+
+-- ----------------------------
+-- Records of cham_cong_dieu_chinhs
+-- ----------------------------
+
+-- ----------------------------
+-- Table structure for cham_congs
+-- ----------------------------
+DROP TABLE IF EXISTS `cham_congs`;
+CREATE TABLE `cham_congs`  (
+  `cham_cong_id` bigint UNSIGNED NOT NULL AUTO_INCREMENT,
+  `phan_cong_ca_id` bigint UNSIGNED NOT NULL,
+  `gio_vao` datetime NULL DEFAULT NULL,
+  `gio_ra` datetime NULL DEFAULT NULL,
+  `vi_tri_vao` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NULL DEFAULT NULL,
+  `vi_tri_ra` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NULL DEFAULT NULL,
+  `anh_vao` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NULL DEFAULT NULL,
+  `khoang_cach_vao` int UNSIGNED NULL DEFAULT NULL,
+  `khoang_cach_ra` int UNSIGNED NULL DEFAULT NULL,
+  `do_chinh_xac_vao` double NULL DEFAULT NULL,
+  `do_chinh_xac_ra` double NULL DEFAULT NULL,
+  `device_id_vao` varchar(100) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NULL DEFAULT NULL,
+  `device_id_ra` varchar(100) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NULL DEFAULT NULL,
+  `trang_thai` varchar(30) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `created_at` timestamp NULL DEFAULT NULL,
+  `updated_at` timestamp NULL DEFAULT NULL,
+  PRIMARY KEY (`cham_cong_id`) USING BTREE,
+  UNIQUE INDEX `cham_congs_phan_cong_ca_id_unique`(`phan_cong_ca_id` ASC) USING BTREE
+) ENGINE = InnoDB AUTO_INCREMENT = 197 CHARACTER SET = utf8mb4 COLLATE = utf8mb4_unicode_ci ROW_FORMAT = DYNAMIC;
+
+-- ----------------------------
+-- Records of cham_congs
+-- ----------------------------
+INSERT INTO `cham_congs` VALUES (1, 1, '2026-10-19 06:00:00', '2026-10-19 11:00:00', 'Cửa hàng', 'Cửa hàng', NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'COMPLETED', NULL, NULL);
+INSERT INTO `cham_congs` VALUES (2, 2, '2026-10-20 07:00:00', '2026-10-20 12:00:00', 'Cửa hàng', 'Cửa hàng', NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'COMPLETED', NULL, NULL);
+INSERT INTO `cham_congs` VALUES (3, 3, '2026-10-21 08:00:00', '2026-10-21 13:00:00', 'Cửa hàng', 'Cửa hàng', NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'COMPLETED', NULL, NULL);
+INSERT INTO `cham_congs` VALUES (4, 4, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'PENDING', NULL, NULL);
+INSERT INTO `cham_congs` VALUES (5, 5, '2026-10-23 10:00:00', '2026-10-23 15:00:00', 'Cửa hàng', 'Cửa hàng', NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'COMPLETED', NULL, NULL);
+INSERT INTO `cham_congs` VALUES (6, 6, '2026-10-24 11:00:00', '2026-10-24 16:00:00', 'Cửa hàng', 'Cửa hàng', NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'COMPLETED', NULL, NULL);
+INSERT INTO `cham_congs` VALUES (7, 7, '2026-10-25 12:00:00', '2026-10-25 17:00:00', 'Cửa hàng', 'Cửa hàng', NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'COMPLETED', NULL, NULL);
+INSERT INTO `cham_congs` VALUES (8, 8, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'PENDING', NULL, NULL);
+INSERT INTO `cham_congs` VALUES (9, 9, '2026-10-20 14:00:00', '2026-10-20 19:00:00', 'Cửa hàng', 'Cửa hàng', NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'COMPLETED', NULL, NULL);
+INSERT INTO `cham_congs` VALUES (10, 10, '2026-10-21 15:00:00', '2026-10-21 20:00:00', 'Cửa hàng', 'Cửa hàng', NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'COMPLETED', NULL, NULL);
+INSERT INTO `cham_congs` VALUES (11, 11, '2026-10-22 06:00:00', '2026-10-22 11:00:00', 'Cửa hàng', 'Cửa hàng', NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'COMPLETED', NULL, NULL);
+INSERT INTO `cham_congs` VALUES (12, 12, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'PENDING', NULL, NULL);
+INSERT INTO `cham_congs` VALUES (13, 13, '2026-10-24 08:00:00', '2026-10-24 13:00:00', 'Cửa hàng', 'Cửa hàng', NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'COMPLETED', NULL, NULL);
+INSERT INTO `cham_congs` VALUES (14, 14, '2026-10-25 09:00:00', '2026-10-25 14:00:00', 'Cửa hàng', 'Cửa hàng', NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'COMPLETED', NULL, NULL);
+INSERT INTO `cham_congs` VALUES (15, 15, '2026-10-19 10:00:00', '2026-10-19 15:00:00', 'Cửa hàng', 'Cửa hàng', NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'COMPLETED', NULL, NULL);
+INSERT INTO `cham_congs` VALUES (16, 1138, '2026-11-02 12:03:00', '2026-11-02 16:59:00', 'Cửa hàng', 'Cửa hàng', NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'COMPLETED', '2026-11-12 17:42:09', '2026-11-12 17:42:09');
+INSERT INTO `cham_congs` VALUES (17, 1139, '2026-11-03 06:04:00', '2026-11-03 11:58:00', 'Cửa hàng', 'Cửa hàng', NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'COMPLETED', '2026-11-12 17:42:09', '2026-11-12 17:42:09');
+INSERT INTO `cham_congs` VALUES (18, 1140, '2026-11-04 06:01:00', '2026-11-04 12:00:00', 'Cửa hàng', 'Cửa hàng', NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'COMPLETED', '2026-11-12 17:42:09', '2026-11-12 17:42:09');
+INSERT INTO `cham_congs` VALUES (19, 1141, '2026-11-05 06:02:00', '2026-11-05 11:59:00', 'Cửa hàng', 'Cửa hàng', NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'COMPLETED', '2026-11-12 17:42:09', '2026-11-12 17:42:09');
+INSERT INTO `cham_congs` VALUES (20, 1142, '2026-11-06 06:03:00', '2026-11-06 11:58:00', 'Cửa hàng', 'Cửa hàng', NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'COMPLETED', '2026-11-12 17:42:09', '2026-11-12 17:42:09');
+INSERT INTO `cham_congs` VALUES (21, 1143, '2026-11-08 06:04:00', '2026-11-08 12:00:00', 'Cửa hàng', 'Cửa hàng', NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'COMPLETED', '2026-11-12 17:42:09', '2026-11-12 17:42:09');
+INSERT INTO `cham_congs` VALUES (22, 1144, '2026-11-02 06:01:00', '2026-11-02 11:59:00', 'Cửa hàng', 'Cửa hàng', NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'COMPLETED', '2026-11-12 17:42:09', '2026-11-12 17:42:09');
+INSERT INTO `cham_congs` VALUES (23, 1145, '2026-11-03 06:02:00', '2026-11-03 11:58:00', 'Cửa hàng', 'Cửa hàng', NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'COMPLETED', '2026-11-12 17:42:09', '2026-11-12 17:42:09');
+INSERT INTO `cham_congs` VALUES (24, 1146, '2026-11-04 12:03:00', '2026-11-04 17:00:00', 'Cửa hàng', 'Cửa hàng', NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'COMPLETED', '2026-11-12 17:42:09', '2026-11-12 17:42:09');
+INSERT INTO `cham_congs` VALUES (25, 1147, '2026-11-04 17:04:00', '2026-11-04 20:59:00', 'Cửa hàng', 'Cửa hàng', NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'COMPLETED', '2026-11-12 17:42:09', '2026-11-12 17:42:09');
+INSERT INTO `cham_congs` VALUES (26, 1148, '2026-11-05 12:01:00', '2026-11-05 16:58:00', 'Cửa hàng', 'Cửa hàng', NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'COMPLETED', '2026-11-12 17:42:09', '2026-11-12 17:42:09');
+INSERT INTO `cham_congs` VALUES (27, 1149, '2026-11-02 06:02:00', '2026-11-02 12:00:00', 'Cửa hàng', 'Cửa hàng', NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'COMPLETED', '2026-11-12 17:42:09', '2026-11-12 17:42:09');
+INSERT INTO `cham_congs` VALUES (28, 1150, '2026-11-03 17:03:00', '2026-11-03 20:59:00', 'Cửa hàng', 'Cửa hàng', NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'COMPLETED', '2026-11-12 17:42:09', '2026-11-12 17:42:09');
+INSERT INTO `cham_congs` VALUES (29, 1151, '2026-11-04 12:04:00', '2026-11-04 16:58:00', 'Cửa hàng', 'Cửa hàng', NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'COMPLETED', '2026-11-12 17:42:09', '2026-11-12 17:42:09');
+INSERT INTO `cham_congs` VALUES (30, 1152, '2026-11-06 17:01:00', '2026-11-06 21:00:00', 'Cửa hàng', 'Cửa hàng', NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'COMPLETED', '2026-11-12 17:42:09', '2026-11-12 17:42:09');
+INSERT INTO `cham_congs` VALUES (31, 1153, '2026-11-07 12:02:00', '2026-11-07 16:59:00', 'Cửa hàng', 'Cửa hàng', NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'COMPLETED', '2026-11-12 17:42:09', '2026-11-12 17:42:09');
+INSERT INTO `cham_congs` VALUES (32, 1154, '2026-11-07 17:03:00', '2026-11-07 20:58:00', 'Cửa hàng', 'Cửa hàng', NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'COMPLETED', '2026-11-12 17:42:09', '2026-11-12 17:42:09');
+INSERT INTO `cham_congs` VALUES (33, 1155, '2026-11-03 12:04:00', '2026-11-03 17:00:00', 'Cửa hàng', 'Cửa hàng', NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'COMPLETED', '2026-11-12 17:42:09', '2026-11-12 17:42:09');
+INSERT INTO `cham_congs` VALUES (34, 1156, '2026-11-06 06:01:00', '2026-11-06 11:59:00', 'Cửa hàng', 'Cửa hàng', NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'COMPLETED', '2026-11-12 17:42:09', '2026-11-12 17:42:09');
+INSERT INTO `cham_congs` VALUES (35, 1157, '2026-11-07 17:02:00', '2026-11-07 20:58:00', 'Cửa hàng', 'Cửa hàng', NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'COMPLETED', '2026-11-12 17:42:09', '2026-11-12 17:42:09');
+INSERT INTO `cham_congs` VALUES (36, 1158, '2026-11-03 06:03:00', '2026-11-03 12:00:00', 'Cửa hàng', 'Cửa hàng', NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'COMPLETED', '2026-11-12 17:42:09', '2026-11-12 17:42:09');
+INSERT INTO `cham_congs` VALUES (37, 1159, '2026-11-04 06:04:00', '2026-11-04 11:59:00', 'Cửa hàng', 'Cửa hàng', NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'COMPLETED', '2026-11-12 17:42:09', '2026-11-12 17:42:09');
+INSERT INTO `cham_congs` VALUES (38, 1160, '2026-11-05 12:01:00', '2026-11-05 16:58:00', 'Cửa hàng', 'Cửa hàng', NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'COMPLETED', '2026-11-12 17:42:09', '2026-11-12 17:42:09');
+INSERT INTO `cham_congs` VALUES (39, 1161, '2026-11-06 06:02:00', '2026-11-06 12:00:00', 'Cửa hàng', 'Cửa hàng', NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'COMPLETED', '2026-11-12 17:42:09', '2026-11-12 17:42:09');
+INSERT INTO `cham_congs` VALUES (40, 1162, '2026-11-07 06:03:00', '2026-11-07 11:59:00', 'Cửa hàng', 'Cửa hàng', NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'COMPLETED', '2026-11-12 17:42:09', '2026-11-12 17:42:09');
+INSERT INTO `cham_congs` VALUES (41, 1163, '2026-11-08 06:04:00', '2026-11-08 11:58:00', 'Cửa hàng', 'Cửa hàng', NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'COMPLETED', '2026-11-12 17:42:09', '2026-11-12 17:42:09');
+INSERT INTO `cham_congs` VALUES (42, 1164, '2026-11-04 06:01:00', '2026-11-04 12:00:00', 'Cửa hàng', 'Cửa hàng', NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'COMPLETED', '2026-11-12 17:42:09', '2026-11-12 17:42:09');
+INSERT INTO `cham_congs` VALUES (43, 1165, '2026-11-07 06:02:00', '2026-11-07 11:59:00', 'Cửa hàng', 'Cửa hàng', NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'COMPLETED', '2026-11-12 17:42:09', '2026-11-12 17:42:09');
+INSERT INTO `cham_congs` VALUES (44, 1166, '2026-11-08 06:03:00', '2026-11-08 11:58:00', 'Cửa hàng', 'Cửa hàng', NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'COMPLETED', '2026-11-12 17:42:09', '2026-11-12 17:42:09');
+INSERT INTO `cham_congs` VALUES (45, 1167, '2026-11-02 17:04:00', '2026-11-02 21:00:00', 'Cửa hàng', 'Cửa hàng', NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'COMPLETED', '2026-11-12 17:42:09', '2026-11-12 17:42:09');
+INSERT INTO `cham_congs` VALUES (46, 1168, '2026-11-04 17:01:00', '2026-11-04 20:59:00', 'Cửa hàng', 'Cửa hàng', NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'COMPLETED', '2026-11-12 17:42:09', '2026-11-12 17:42:09');
+INSERT INTO `cham_congs` VALUES (47, 1169, '2026-11-05 17:02:00', '2026-11-05 20:58:00', 'Cửa hàng', 'Cửa hàng', NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'COMPLETED', '2026-11-12 17:42:09', '2026-11-12 17:42:09');
+INSERT INTO `cham_congs` VALUES (48, 1170, '2026-11-06 12:03:00', '2026-11-06 17:00:00', 'Cửa hàng', 'Cửa hàng', NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'COMPLETED', '2026-11-12 17:42:09', '2026-11-12 17:42:09');
+INSERT INTO `cham_congs` VALUES (49, 1171, '2026-11-07 06:04:00', '2026-11-07 11:59:00', 'Cửa hàng', 'Cửa hàng', NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'COMPLETED', '2026-11-12 17:42:09', '2026-11-12 17:42:09');
+INSERT INTO `cham_congs` VALUES (50, 1172, '2026-11-08 12:01:00', '2026-11-08 16:58:00', 'Cửa hàng', 'Cửa hàng', NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'COMPLETED', '2026-11-12 17:42:09', '2026-11-12 17:42:09');
+INSERT INTO `cham_congs` VALUES (51, 1173, '2026-11-02 12:02:00', '2026-11-02 17:00:00', 'Cửa hàng', 'Cửa hàng', NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'COMPLETED', '2026-11-12 17:42:09', '2026-11-12 17:42:09');
+INSERT INTO `cham_congs` VALUES (52, 1174, '2026-11-02 17:03:00', '2026-11-02 20:59:00', 'Cửa hàng', 'Cửa hàng', NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'COMPLETED', '2026-11-12 17:42:09', '2026-11-12 17:42:09');
+INSERT INTO `cham_congs` VALUES (53, 1175, '2026-11-03 17:04:00', '2026-11-03 20:58:00', 'Cửa hàng', 'Cửa hàng', NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'COMPLETED', '2026-11-12 17:42:09', '2026-11-12 17:42:09');
+INSERT INTO `cham_congs` VALUES (54, 1176, '2026-11-05 06:01:00', '2026-11-05 12:00:00', 'Cửa hàng', 'Cửa hàng', NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'COMPLETED', '2026-11-12 17:42:09', '2026-11-12 17:42:09');
+INSERT INTO `cham_congs` VALUES (55, 1177, '2026-11-06 12:02:00', '2026-11-06 16:59:00', 'Cửa hàng', 'Cửa hàng', NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'COMPLETED', '2026-11-12 17:42:09', '2026-11-12 17:42:09');
+INSERT INTO `cham_congs` VALUES (56, 1178, '2026-11-08 17:03:00', '2026-11-08 20:58:00', 'Cửa hàng', 'Cửa hàng', NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'COMPLETED', '2026-11-12 17:42:09', '2026-11-12 17:42:09');
+INSERT INTO `cham_congs` VALUES (57, 1179, '2026-11-03 12:04:00', '2026-11-03 17:00:00', 'Cửa hàng', 'Cửa hàng', NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'COMPLETED', '2026-11-12 17:42:09', '2026-11-12 17:42:09');
+INSERT INTO `cham_congs` VALUES (58, 1180, '2026-11-04 12:01:00', '2026-11-04 16:59:00', 'Cửa hàng', 'Cửa hàng', NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'COMPLETED', '2026-11-12 17:42:09', '2026-11-12 17:42:09');
+INSERT INTO `cham_congs` VALUES (59, 1181, '2026-11-05 12:02:00', '2026-11-05 16:58:00', 'Cửa hàng', 'Cửa hàng', NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'COMPLETED', '2026-11-12 17:42:09', '2026-11-12 17:42:09');
+INSERT INTO `cham_congs` VALUES (60, 1182, '2026-11-05 17:03:00', '2026-11-05 21:00:00', 'Cửa hàng', 'Cửa hàng', NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'COMPLETED', '2026-11-12 17:42:09', '2026-11-12 17:42:09');
+INSERT INTO `cham_congs` VALUES (61, 1183, '2026-11-07 12:04:00', '2026-11-07 16:59:00', 'Cửa hàng', 'Cửa hàng', NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'COMPLETED', '2026-11-12 17:42:09', '2026-11-12 17:42:09');
+INSERT INTO `cham_congs` VALUES (62, 1184, '2026-11-07 17:01:00', '2026-11-07 20:58:00', 'Cửa hàng', 'Cửa hàng', NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'COMPLETED', '2026-11-12 17:42:09', '2026-11-12 17:42:09');
+INSERT INTO `cham_congs` VALUES (63, 1185, '2026-11-02 12:02:00', '2026-11-02 17:00:00', 'Cửa hàng', 'Cửa hàng', NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'COMPLETED', '2026-11-12 17:42:09', '2026-11-12 17:42:09');
+INSERT INTO `cham_congs` VALUES (64, 1186, '2026-11-03 17:03:00', '2026-11-03 20:59:00', 'Cửa hàng', 'Cửa hàng', NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'COMPLETED', '2026-11-12 17:42:09', '2026-11-12 17:42:09');
+INSERT INTO `cham_congs` VALUES (65, 1187, '2026-11-05 17:04:00', '2026-11-05 20:58:00', 'Cửa hàng', 'Cửa hàng', NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'COMPLETED', '2026-11-12 17:42:09', '2026-11-12 17:42:09');
+INSERT INTO `cham_congs` VALUES (66, 1188, '2026-11-07 12:01:00', '2026-11-07 17:00:00', 'Cửa hàng', 'Cửa hàng', NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'COMPLETED', '2026-11-12 17:42:09', '2026-11-12 17:42:09');
+INSERT INTO `cham_congs` VALUES (67, 1189, '2026-11-08 12:02:00', '2026-11-08 16:59:00', 'Cửa hàng', 'Cửa hàng', NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'COMPLETED', '2026-11-12 17:42:09', '2026-11-12 17:42:09');
+INSERT INTO `cham_congs` VALUES (68, 1190, '2026-11-02 06:03:00', '2026-11-02 11:58:00', 'Cửa hàng', 'Cửa hàng', NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'COMPLETED', '2026-11-12 17:42:09', '2026-11-12 17:42:09');
+INSERT INTO `cham_congs` VALUES (69, 1191, '2026-11-03 12:04:00', '2026-11-03 17:00:00', 'Cửa hàng', 'Cửa hàng', NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'COMPLETED', '2026-11-12 17:42:09', '2026-11-12 17:42:09');
+INSERT INTO `cham_congs` VALUES (70, 1192, '2026-11-04 17:01:00', '2026-11-04 20:59:00', 'Cửa hàng', 'Cửa hàng', NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'COMPLETED', '2026-11-12 17:42:09', '2026-11-12 17:42:09');
+INSERT INTO `cham_congs` VALUES (71, 1193, '2026-11-06 17:02:00', '2026-11-06 20:58:00', 'Cửa hàng', 'Cửa hàng', NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'COMPLETED', '2026-11-12 17:42:09', '2026-11-12 17:42:09');
+INSERT INTO `cham_congs` VALUES (72, 1194, '2026-11-08 12:03:00', '2026-11-08 17:00:00', 'Cửa hàng', 'Cửa hàng', NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'COMPLETED', '2026-11-12 17:42:09', '2026-11-12 17:42:09');
+INSERT INTO `cham_congs` VALUES (73, 1195, '2026-11-08 17:04:00', '2026-11-08 20:59:00', 'Cửa hàng', 'Cửa hàng', NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'COMPLETED', '2026-11-12 17:42:09', '2026-11-12 17:42:09');
+INSERT INTO `cham_congs` VALUES (74, 1196, '2026-11-02 17:01:00', '2026-11-02 20:58:00', 'Cửa hàng', 'Cửa hàng', NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'COMPLETED', '2026-11-12 17:42:09', '2026-11-12 17:42:09');
+INSERT INTO `cham_congs` VALUES (75, 1197, '2026-11-05 06:02:00', '2026-11-05 12:00:00', 'Cửa hàng', 'Cửa hàng', NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'COMPLETED', '2026-11-12 17:42:09', '2026-11-12 17:42:09');
+INSERT INTO `cham_congs` VALUES (76, 1198, '2026-11-06 12:03:00', '2026-11-06 16:59:00', 'Cửa hàng', 'Cửa hàng', NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'COMPLETED', '2026-11-12 17:42:09', '2026-11-12 17:42:09');
+INSERT INTO `cham_congs` VALUES (77, 1199, '2026-11-06 17:04:00', '2026-11-06 20:58:00', 'Cửa hàng', 'Cửa hàng', NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'COMPLETED', '2026-11-12 17:42:09', '2026-11-12 17:42:09');
+INSERT INTO `cham_congs` VALUES (78, 1200, '2026-11-08 17:01:00', '2026-11-08 21:00:00', 'Cửa hàng', 'Cửa hàng', NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'COMPLETED', '2026-11-12 17:42:09', '2026-11-12 17:42:09');
+INSERT INTO `cham_congs` VALUES (79, 1201, '2026-11-02 12:02:00', '2026-11-02 16:59:00', 'Cửa hàng', 'Cửa hàng', NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'COMPLETED', '2026-11-12 17:42:09', '2026-11-12 17:42:09');
+INSERT INTO `cham_congs` VALUES (80, 1202, '2026-11-02 17:03:00', '2026-11-02 20:58:00', 'Cửa hàng', 'Cửa hàng', NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'COMPLETED', '2026-11-12 17:42:09', '2026-11-12 17:42:09');
+INSERT INTO `cham_congs` VALUES (81, 1203, '2026-11-03 12:04:00', '2026-11-03 17:00:00', 'Cửa hàng', 'Cửa hàng', NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'COMPLETED', '2026-11-12 17:42:09', '2026-11-12 17:42:09');
+INSERT INTO `cham_congs` VALUES (82, 1204, '2026-11-04 06:01:00', '2026-11-04 11:59:00', 'Cửa hàng', 'Cửa hàng', NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'COMPLETED', '2026-11-12 17:42:09', '2026-11-12 17:42:09');
+INSERT INTO `cham_congs` VALUES (83, 1205, '2026-11-05 12:02:00', '2026-11-05 16:58:00', 'Cửa hàng', 'Cửa hàng', NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'COMPLETED', '2026-11-12 17:42:09', '2026-11-12 17:42:09');
+INSERT INTO `cham_congs` VALUES (84, 1206, '2026-11-06 06:03:00', '2026-11-06 12:00:00', 'Cửa hàng', 'Cửa hàng', NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'COMPLETED', '2026-11-12 17:42:09', '2026-11-12 17:42:09');
+INSERT INTO `cham_congs` VALUES (85, 1207, '2026-11-07 12:04:00', '2026-11-07 16:59:00', 'Cửa hàng', 'Cửa hàng', NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'COMPLETED', '2026-11-12 17:42:09', '2026-11-12 17:42:09');
+INSERT INTO `cham_congs` VALUES (86, 1208, '2026-11-07 17:01:00', '2026-11-07 20:58:00', 'Cửa hàng', 'Cửa hàng', NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'COMPLETED', '2026-11-12 17:42:09', '2026-11-12 17:42:09');
+INSERT INTO `cham_congs` VALUES (87, 1209, '2026-11-02 12:02:00', '2026-11-02 17:00:00', 'Cửa hàng', 'Cửa hàng', NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'COMPLETED', '2026-11-12 17:42:09', '2026-11-12 17:42:09');
+INSERT INTO `cham_congs` VALUES (88, 1210, '2026-11-02 17:03:00', '2026-11-02 20:59:00', 'Cửa hàng', 'Cửa hàng', NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'COMPLETED', '2026-11-12 17:42:09', '2026-11-12 17:42:09');
+INSERT INTO `cham_congs` VALUES (89, 1211, '2026-11-03 17:04:00', '2026-11-03 20:58:00', 'Cửa hàng', 'Cửa hàng', NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'COMPLETED', '2026-11-12 17:42:09', '2026-11-12 17:42:09');
+INSERT INTO `cham_congs` VALUES (90, 1212, '2026-11-04 12:01:00', '2026-11-04 17:00:00', 'Cửa hàng', 'Cửa hàng', NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'COMPLETED', '2026-11-12 17:42:09', '2026-11-12 17:42:09');
+INSERT INTO `cham_congs` VALUES (91, 1213, '2026-11-04 17:02:00', '2026-11-04 20:59:00', 'Cửa hàng', 'Cửa hàng', NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'COMPLETED', '2026-11-12 17:42:09', '2026-11-12 17:42:09');
+INSERT INTO `cham_congs` VALUES (92, 1214, '2026-11-06 12:03:00', '2026-11-06 16:58:00', 'Cửa hàng', 'Cửa hàng', NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'COMPLETED', '2026-11-12 17:42:09', '2026-11-12 17:42:09');
+INSERT INTO `cham_congs` VALUES (93, 1215, '2026-11-06 17:04:00', '2026-11-06 21:00:00', 'Cửa hàng', 'Cửa hàng', NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'COMPLETED', '2026-11-12 17:42:09', '2026-11-12 17:42:09');
+INSERT INTO `cham_congs` VALUES (94, 1216, '2026-11-08 12:01:00', '2026-11-08 16:59:00', 'Cửa hàng', 'Cửa hàng', NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'COMPLETED', '2026-11-12 17:42:09', '2026-11-12 17:42:09');
+INSERT INTO `cham_congs` VALUES (95, 1217, '2026-11-08 17:02:00', '2026-11-08 20:58:00', 'Cửa hàng', 'Cửa hàng', NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'COMPLETED', '2026-11-12 17:42:09', '2026-11-12 17:42:09');
+INSERT INTO `cham_congs` VALUES (96, 1218, '2026-11-03 12:03:00', '2026-11-03 17:00:00', 'Cửa hàng', 'Cửa hàng', NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'COMPLETED', '2026-11-12 17:42:09', '2026-11-12 17:42:09');
+INSERT INTO `cham_congs` VALUES (97, 1219, '2026-11-03 17:04:00', '2026-11-03 20:59:00', 'Cửa hàng', 'Cửa hàng', NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'COMPLETED', '2026-11-12 17:42:09', '2026-11-12 17:42:09');
+INSERT INTO `cham_congs` VALUES (98, 1220, '2026-11-04 12:01:00', '2026-11-04 16:58:00', 'Cửa hàng', 'Cửa hàng', NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'COMPLETED', '2026-11-12 17:42:09', '2026-11-12 17:42:09');
+INSERT INTO `cham_congs` VALUES (99, 1221, '2026-11-04 17:02:00', '2026-11-04 21:00:00', 'Cửa hàng', 'Cửa hàng', NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'COMPLETED', '2026-11-12 17:42:09', '2026-11-12 17:42:09');
+INSERT INTO `cham_congs` VALUES (100, 1222, '2026-11-05 17:03:00', '2026-11-05 20:59:00', 'Cửa hàng', 'Cửa hàng', NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'COMPLETED', '2026-11-12 17:42:09', '2026-11-12 17:42:09');
+INSERT INTO `cham_congs` VALUES (101, 1223, '2026-11-06 12:04:00', '2026-11-06 16:58:00', 'Cửa hàng', 'Cửa hàng', NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'COMPLETED', '2026-11-12 17:42:09', '2026-11-12 17:42:09');
+INSERT INTO `cham_congs` VALUES (102, 1224, '2026-11-06 17:01:00', '2026-11-06 21:00:00', 'Cửa hàng', 'Cửa hàng', NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'COMPLETED', '2026-11-12 17:42:09', '2026-11-12 17:42:09');
+INSERT INTO `cham_congs` VALUES (103, 1225, '2026-11-07 12:02:00', '2026-11-07 16:59:00', 'Cửa hàng', 'Cửa hàng', NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'COMPLETED', '2026-11-12 17:42:09', '2026-11-12 17:42:09');
+INSERT INTO `cham_congs` VALUES (104, 1226, '2026-11-07 17:03:00', '2026-11-07 20:58:00', 'Cửa hàng', 'Cửa hàng', NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'COMPLETED', '2026-11-12 17:42:09', '2026-11-12 17:42:09');
+INSERT INTO `cham_congs` VALUES (105, 1227, '2026-11-02 17:04:00', '2026-11-02 21:00:00', 'Cửa hàng', 'Cửa hàng', NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'COMPLETED', '2026-11-12 17:42:09', '2026-11-12 17:42:09');
+INSERT INTO `cham_congs` VALUES (106, 1228, '2026-11-04 06:01:00', '2026-11-04 11:59:00', 'Cửa hàng', 'Cửa hàng', NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'COMPLETED', '2026-11-12 17:42:09', '2026-11-12 17:42:09');
+INSERT INTO `cham_congs` VALUES (107, 1229, '2026-11-05 12:02:00', '2026-11-05 16:58:00', 'Cửa hàng', 'Cửa hàng', NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'COMPLETED', '2026-11-12 17:42:09', '2026-11-12 17:42:09');
+INSERT INTO `cham_congs` VALUES (108, 1230, '2026-11-05 17:03:00', '2026-11-05 21:00:00', 'Cửa hàng', 'Cửa hàng', NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'COMPLETED', '2026-11-12 17:42:09', '2026-11-12 17:42:09');
+INSERT INTO `cham_congs` VALUES (109, 1231, '2026-11-06 12:04:00', '2026-11-06 16:59:00', 'Cửa hàng', 'Cửa hàng', NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'COMPLETED', '2026-11-12 17:42:09', '2026-11-12 17:42:09');
+INSERT INTO `cham_congs` VALUES (110, 1232, '2026-11-06 17:01:00', '2026-11-06 20:58:00', 'Cửa hàng', 'Cửa hàng', NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'COMPLETED', '2026-11-12 17:42:09', '2026-11-12 17:42:09');
+INSERT INTO `cham_congs` VALUES (111, 1233, '2026-11-07 12:02:00', '2026-11-07 17:00:00', 'Cửa hàng', 'Cửa hàng', NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'COMPLETED', '2026-11-12 17:42:09', '2026-11-12 17:42:09');
+INSERT INTO `cham_congs` VALUES (112, 1234, '2026-11-08 06:03:00', '2026-11-08 11:59:00', 'Cửa hàng', 'Cửa hàng', NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'COMPLETED', '2026-11-12 17:42:09', '2026-11-12 17:42:09');
+INSERT INTO `cham_congs` VALUES (113, 1235, '2026-11-02 12:04:00', '2026-11-02 16:58:00', 'Cửa hàng', 'Cửa hàng', NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'COMPLETED', '2026-11-12 17:42:09', '2026-11-12 17:42:09');
+INSERT INTO `cham_congs` VALUES (114, 1236, '2026-11-03 12:01:00', '2026-11-03 17:00:00', 'Cửa hàng', 'Cửa hàng', NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'COMPLETED', '2026-11-12 17:42:09', '2026-11-12 17:42:09');
+INSERT INTO `cham_congs` VALUES (115, 1237, '2026-11-03 17:02:00', '2026-11-03 20:59:00', 'Cửa hàng', 'Cửa hàng', NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'COMPLETED', '2026-11-12 17:42:09', '2026-11-12 17:42:09');
+INSERT INTO `cham_congs` VALUES (116, 1238, '2026-11-04 17:03:00', '2026-11-04 20:58:00', 'Cửa hàng', 'Cửa hàng', NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'COMPLETED', '2026-11-12 17:42:09', '2026-11-12 17:42:09');
+INSERT INTO `cham_congs` VALUES (117, 1239, '2026-11-05 12:04:00', '2026-11-05 17:00:00', 'Cửa hàng', 'Cửa hàng', NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'COMPLETED', '2026-11-12 17:42:09', '2026-11-12 17:42:09');
+INSERT INTO `cham_congs` VALUES (118, 1240, '2026-11-05 17:01:00', '2026-11-05 20:59:00', 'Cửa hàng', 'Cửa hàng', NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'COMPLETED', '2026-11-12 17:42:09', '2026-11-12 17:42:09');
+INSERT INTO `cham_congs` VALUES (119, 1241, '2026-11-07 17:02:00', '2026-11-07 20:58:00', 'Cửa hàng', 'Cửa hàng', NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'COMPLETED', '2026-11-12 17:42:09', '2026-11-12 17:42:09');
+INSERT INTO `cham_congs` VALUES (120, 1242, '2026-11-08 12:03:00', '2026-11-08 17:00:00', 'Cửa hàng', 'Cửa hàng', NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'COMPLETED', '2026-11-12 17:42:09', '2026-11-12 17:42:09');
+INSERT INTO `cham_congs` VALUES (121, 1243, '2026-11-08 17:04:00', '2026-11-08 20:59:00', 'Cửa hàng', 'Cửa hàng', NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'COMPLETED', '2026-11-12 17:42:09', '2026-11-12 17:42:09');
+INSERT INTO `cham_congs` VALUES (122, 1244, '2026-11-02 06:01:00', '2026-11-02 11:58:00', 'Cửa hàng', 'Cửa hàng', NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'COMPLETED', '2026-11-12 17:42:09', '2026-11-12 17:42:09');
+INSERT INTO `cham_congs` VALUES (123, 1245, '2026-11-03 06:02:00', '2026-11-03 12:00:00', 'Cửa hàng', 'Cửa hàng', NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'COMPLETED', '2026-11-12 17:42:09', '2026-11-12 17:42:09');
+INSERT INTO `cham_congs` VALUES (124, 1246, '2026-11-04 12:03:00', '2026-11-04 16:59:00', 'Cửa hàng', 'Cửa hàng', NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'COMPLETED', '2026-11-12 17:42:09', '2026-11-12 17:42:09');
+INSERT INTO `cham_congs` VALUES (125, 1247, '2026-11-05 06:04:00', '2026-11-05 11:58:00', 'Cửa hàng', 'Cửa hàng', NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'COMPLETED', '2026-11-12 17:42:09', '2026-11-12 17:42:09');
+INSERT INTO `cham_congs` VALUES (126, 1248, '2026-11-07 06:01:00', '2026-11-07 12:00:00', 'Cửa hàng', 'Cửa hàng', NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'COMPLETED', '2026-11-12 17:42:09', '2026-11-12 17:42:09');
+INSERT INTO `cham_congs` VALUES (127, 1249, '2026-11-08 12:02:00', '2026-11-08 16:59:00', 'Cửa hàng', 'Cửa hàng', NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'COMPLETED', '2026-11-12 17:42:09', '2026-11-12 17:42:09');
+INSERT INTO `cham_congs` VALUES (128, 1250, '2026-11-08 17:03:00', '2026-11-08 20:58:00', 'Cửa hàng', 'Cửa hàng', NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'COMPLETED', '2026-11-12 17:42:09', '2026-11-12 17:42:09');
+INSERT INTO `cham_congs` VALUES (129, 1251, '2026-11-02 06:04:00', '2026-11-02 12:00:00', 'Cửa hàng', 'Cửa hàng', NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'COMPLETED', '2026-11-12 17:42:09', '2026-11-12 17:42:09');
+INSERT INTO `cham_congs` VALUES (130, 1252, '2026-11-03 06:01:00', '2026-11-03 11:59:00', 'Cửa hàng', 'Cửa hàng', NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'COMPLETED', '2026-11-12 17:42:09', '2026-11-12 17:42:09');
+INSERT INTO `cham_congs` VALUES (131, 1253, '2026-11-05 06:02:00', '2026-11-05 11:58:00', 'Cửa hàng', 'Cửa hàng', NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'COMPLETED', '2026-11-12 17:42:09', '2026-11-12 17:42:09');
+INSERT INTO `cham_congs` VALUES (132, 1254, '2026-11-06 06:03:00', '2026-11-06 12:00:00', 'Cửa hàng', 'Cửa hàng', NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'COMPLETED', '2026-11-12 17:42:09', '2026-11-12 17:42:09');
+INSERT INTO `cham_congs` VALUES (133, 1255, '2026-11-07 06:04:00', '2026-11-07 11:59:00', 'Cửa hàng', 'Cửa hàng', NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'COMPLETED', '2026-11-12 17:42:09', '2026-11-12 17:42:09');
+INSERT INTO `cham_congs` VALUES (134, 1256, '2026-11-08 06:01:00', '2026-11-08 11:58:00', 'Cửa hàng', 'Cửa hàng', NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'COMPLETED', '2026-11-12 17:42:09', '2026-11-12 17:42:09');
+INSERT INTO `cham_congs` VALUES (135, 1376, '2026-11-09 12:01:00', '2026-11-09 16:58:00', 'Cửa hàng', 'Cửa hàng', NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'COMPLETED', '2026-11-12 17:42:09', '2026-11-12 17:42:09');
+INSERT INTO `cham_congs` VALUES (136, 1377, '2026-11-10 12:02:00', '2026-11-10 17:00:00', 'Cửa hàng', 'Cửa hàng', NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'COMPLETED', '2026-11-12 17:42:09', '2026-11-12 17:42:09');
+INSERT INTO `cham_congs` VALUES (137, 1378, '2026-11-11 06:03:00', '2026-11-11 11:59:00', 'Cửa hàng', 'Cửa hàng', NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'COMPLETED', '2026-11-12 17:42:09', '2026-11-12 17:42:09');
+INSERT INTO `cham_congs` VALUES (138, 1382, '2026-11-11 06:03:00', '2026-11-11 11:58:00', 'Cửa hàng', 'Cửa hàng', NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'COMPLETED', '2026-11-12 17:42:09', '2026-11-12 17:42:09');
+INSERT INTO `cham_congs` VALUES (139, 1385, '2026-11-09 06:02:00', '2026-11-09 11:58:00', 'Cửa hàng', 'Cửa hàng', NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'COMPLETED', '2026-11-12 17:42:09', '2026-11-12 17:42:09');
+INSERT INTO `cham_congs` VALUES (140, 1386, '2026-11-10 17:03:00', '2026-11-10 21:00:00', 'Cửa hàng', 'Cửa hàng', NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'COMPLETED', '2026-11-12 17:42:09', '2026-11-12 17:42:09');
+INSERT INTO `cham_congs` VALUES (141, 1387, '2026-11-12 06:04:00', '2026-11-12 11:59:00', 'Cửa hàng', 'Cửa hàng', NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'COMPLETED', '2026-11-12 17:42:09', '2026-11-12 17:42:09');
+INSERT INTO `cham_congs` VALUES (142, 1391, '2026-11-10 17:04:00', '2026-11-10 20:58:00', 'Cửa hàng', 'Cửa hàng', NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'COMPLETED', '2026-11-12 17:42:09', '2026-11-12 17:42:09');
+INSERT INTO `cham_congs` VALUES (143, 1392, '2026-11-12 06:01:00', '2026-11-12 12:00:00', 'Cửa hàng', 'Cửa hàng', NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'COMPLETED', '2026-11-12 17:42:09', '2026-11-12 17:42:09');
+INSERT INTO `cham_congs` VALUES (144, 1394, '2026-11-10 06:03:00', '2026-11-10 11:58:00', 'Cửa hàng', 'Cửa hàng', NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'COMPLETED', '2026-11-12 17:42:09', '2026-11-12 17:42:09');
+INSERT INTO `cham_congs` VALUES (145, 1395, '2026-11-11 12:04:00', '2026-11-11 17:00:00', 'Cửa hàng', 'Cửa hàng', NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'COMPLETED', '2026-11-12 17:42:09', '2026-11-12 17:42:09');
+INSERT INTO `cham_congs` VALUES (146, 1396, '2026-11-12 06:01:00', '2026-11-12 11:59:00', 'Cửa hàng', 'Cửa hàng', NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'COMPLETED', '2026-11-12 17:42:09', '2026-11-12 17:42:09');
+INSERT INTO `cham_congs` VALUES (147, 1400, '2026-11-09 12:01:00', '2026-11-09 16:58:00', 'Cửa hàng', 'Cửa hàng', NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'COMPLETED', '2026-11-12 17:42:09', '2026-11-12 17:42:09');
+INSERT INTO `cham_congs` VALUES (148, 1403, '2026-11-09 06:04:00', '2026-11-09 11:58:00', 'Cửa hàng', 'Cửa hàng', NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'COMPLETED', '2026-11-12 17:42:09', '2026-11-12 17:42:09');
+INSERT INTO `cham_congs` VALUES (149, 1404, '2026-11-10 17:01:00', '2026-11-10 21:00:00', 'Cửa hàng', 'Cửa hàng', NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'COMPLETED', '2026-11-12 17:42:09', '2026-11-12 17:42:09');
+INSERT INTO `cham_congs` VALUES (150, 1405, '2026-11-11 17:02:00', '2026-11-11 20:59:00', 'Cửa hàng', 'Cửa hàng', NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'COMPLETED', '2026-11-12 17:42:09', '2026-11-12 17:42:09');
+INSERT INTO `cham_congs` VALUES (151, 1406, '2026-11-12 12:03:00', '2026-11-12 16:58:00', 'Cửa hàng', 'Cửa hàng', NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'COMPLETED', '2026-11-12 17:42:09', '2026-11-12 17:42:09');
+INSERT INTO `cham_congs` VALUES (152, 1409, '2026-11-09 17:02:00', '2026-11-09 20:58:00', 'Cửa hàng', 'Cửa hàng', NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'COMPLETED', '2026-11-12 17:42:09', '2026-11-12 17:42:09');
+INSERT INTO `cham_congs` VALUES (153, 1410, '2026-11-11 12:03:00', '2026-11-11 17:00:00', 'Cửa hàng', 'Cửa hàng', NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'COMPLETED', '2026-11-12 17:42:09', '2026-11-12 17:42:09');
+INSERT INTO `cham_congs` VALUES (154, 1412, '2026-11-09 12:01:00', '2026-11-09 16:58:00', 'Cửa hàng', 'Cửa hàng', NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'COMPLETED', '2026-11-12 17:42:09', '2026-11-12 17:42:09');
+INSERT INTO `cham_congs` VALUES (155, 1413, '2026-11-09 17:02:00', '2026-11-09 21:00:00', 'Cửa hàng', 'Cửa hàng', NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'COMPLETED', '2026-11-12 17:42:09', '2026-11-12 17:42:09');
+INSERT INTO `cham_congs` VALUES (156, 1414, '2026-11-10 12:03:00', '2026-11-10 16:59:00', 'Cửa hàng', 'Cửa hàng', NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'COMPLETED', '2026-11-12 17:42:09', '2026-11-12 17:42:09');
+INSERT INTO `cham_congs` VALUES (157, 1415, '2026-11-11 12:04:00', '2026-11-11 16:58:00', 'Cửa hàng', 'Cửa hàng', NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'COMPLETED', '2026-11-12 17:42:09', '2026-11-12 17:42:09');
+INSERT INTO `cham_congs` VALUES (158, 1418, '2026-11-10 06:03:00', '2026-11-10 11:58:00', 'Cửa hàng', 'Cửa hàng', NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'COMPLETED', '2026-11-12 17:42:09', '2026-11-12 17:42:09');
+INSERT INTO `cham_congs` VALUES (159, 1419, '2026-11-12 12:04:00', '2026-11-12 17:00:00', 'Cửa hàng', 'Cửa hàng', NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'COMPLETED', '2026-11-12 17:42:09', '2026-11-12 17:42:09');
+INSERT INTO `cham_congs` VALUES (160, 1421, '2026-11-10 06:02:00', '2026-11-10 11:58:00', 'Cửa hàng', 'Cửa hàng', NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'COMPLETED', '2026-11-12 17:42:09', '2026-11-12 17:42:09');
+INSERT INTO `cham_congs` VALUES (161, 1422, '2026-11-11 17:03:00', '2026-11-11 21:00:00', 'Cửa hàng', 'Cửa hàng', NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'COMPLETED', '2026-11-12 17:42:09', '2026-11-12 17:42:09');
+INSERT INTO `cham_congs` VALUES (162, 1423, '2026-11-12 12:04:00', '2026-11-12 16:59:00', 'Cửa hàng', 'Cửa hàng', NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'COMPLETED', '2026-11-12 17:42:09', '2026-11-12 17:42:09');
+INSERT INTO `cham_congs` VALUES (163, 1427, '2026-11-10 12:04:00', '2026-11-10 16:58:00', 'Cửa hàng', 'Cửa hàng', NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'COMPLETED', '2026-11-12 17:42:09', '2026-11-12 17:42:09');
+INSERT INTO `cham_congs` VALUES (164, 1430, '2026-11-09 17:03:00', '2026-11-09 20:58:00', 'Cửa hàng', 'Cửa hàng', NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'COMPLETED', '2026-11-12 17:42:09', '2026-11-12 17:42:09');
+INSERT INTO `cham_congs` VALUES (165, 1431, '2026-11-11 06:04:00', '2026-11-11 12:00:00', 'Cửa hàng', 'Cửa hàng', NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'COMPLETED', '2026-11-12 17:42:09', '2026-11-12 17:42:09');
+INSERT INTO `cham_congs` VALUES (166, 1436, '2026-11-09 06:01:00', '2026-11-09 11:58:00', 'Cửa hàng', 'Cửa hàng', NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'COMPLETED', '2026-11-12 17:42:09', '2026-11-12 17:42:09');
+INSERT INTO `cham_congs` VALUES (167, 1437, '2026-11-11 17:02:00', '2026-11-11 21:00:00', 'Cửa hàng', 'Cửa hàng', NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'COMPLETED', '2026-11-12 17:42:09', '2026-11-12 17:42:09');
+INSERT INTO `cham_congs` VALUES (168, 1439, '2026-11-10 06:04:00', '2026-11-10 11:58:00', 'Cửa hàng', 'Cửa hàng', NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'COMPLETED', '2026-11-12 17:42:09', '2026-11-12 17:42:09');
+INSERT INTO `cham_congs` VALUES (169, 1440, '2026-11-11 12:01:00', '2026-11-11 17:00:00', 'Cửa hàng', 'Cửa hàng', NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'COMPLETED', '2026-11-12 17:42:09', '2026-11-12 17:42:09');
+INSERT INTO `cham_congs` VALUES (170, 1441, '2026-11-11 17:02:00', '2026-11-11 20:59:00', 'Cửa hàng', 'Cửa hàng', NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'COMPLETED', '2026-11-12 17:42:09', '2026-11-12 17:42:09');
+INSERT INTO `cham_congs` VALUES (171, 1442, '2026-11-12 12:03:00', '2026-11-12 16:58:00', 'Cửa hàng', 'Cửa hàng', NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'COMPLETED', '2026-11-12 17:42:09', '2026-11-12 17:42:09');
+INSERT INTO `cham_congs` VALUES (172, 1447, '2026-11-09 17:04:00', '2026-11-09 20:59:00', 'Cửa hàng', 'Cửa hàng', NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'COMPLETED', '2026-11-12 17:42:09', '2026-11-12 17:42:09');
+INSERT INTO `cham_congs` VALUES (173, 1448, '2026-11-10 12:01:00', '2026-11-10 16:58:00', 'Cửa hàng', 'Cửa hàng', NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'COMPLETED', '2026-11-12 17:42:09', '2026-11-12 17:42:09');
+INSERT INTO `cham_congs` VALUES (174, 1449, '2026-11-10 17:02:00', '2026-11-10 21:00:00', 'Cửa hàng', 'Cửa hàng', NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'COMPLETED', '2026-11-12 17:42:09', '2026-11-12 17:42:09');
+INSERT INTO `cham_congs` VALUES (175, 1450, '2026-11-11 12:03:00', '2026-11-11 16:59:00', 'Cửa hàng', 'Cửa hàng', NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'COMPLETED', '2026-11-12 17:42:09', '2026-11-12 17:42:09');
+INSERT INTO `cham_congs` VALUES (176, 1451, '2026-11-11 17:04:00', '2026-11-11 20:58:00', 'Cửa hàng', 'Cửa hàng', NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'COMPLETED', '2026-11-12 17:42:09', '2026-11-12 17:42:09');
+INSERT INTO `cham_congs` VALUES (177, 1456, '2026-11-09 12:01:00', '2026-11-09 16:59:00', 'Cửa hàng', 'Cửa hàng', NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'COMPLETED', '2026-11-12 17:42:09', '2026-11-12 17:42:09');
+INSERT INTO `cham_congs` VALUES (178, 1457, '2026-11-09 17:02:00', '2026-11-09 20:58:00', 'Cửa hàng', 'Cửa hàng', NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'COMPLETED', '2026-11-12 17:42:09', '2026-11-12 17:42:09');
+INSERT INTO `cham_congs` VALUES (179, 1458, '2026-11-10 12:03:00', '2026-11-10 17:00:00', 'Cửa hàng', 'Cửa hàng', NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'COMPLETED', '2026-11-12 17:42:09', '2026-11-12 17:42:09');
+INSERT INTO `cham_congs` VALUES (180, 1459, '2026-11-11 06:04:00', '2026-11-11 11:59:00', 'Cửa hàng', 'Cửa hàng', NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'COMPLETED', '2026-11-12 17:42:09', '2026-11-12 17:42:09');
+INSERT INTO `cham_congs` VALUES (181, 1460, '2026-11-12 06:01:00', '2026-11-12 11:58:00', 'Cửa hàng', 'Cửa hàng', NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'COMPLETED', '2026-11-12 17:42:09', '2026-11-12 17:42:09');
+INSERT INTO `cham_congs` VALUES (182, 1464, '2026-11-09 12:01:00', '2026-11-09 17:00:00', 'Cửa hàng', 'Cửa hàng', NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'COMPLETED', '2026-11-12 17:42:09', '2026-11-12 17:42:09');
+INSERT INTO `cham_congs` VALUES (183, 1465, '2026-11-09 17:02:00', '2026-11-09 20:59:00', 'Cửa hàng', 'Cửa hàng', NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'COMPLETED', '2026-11-12 17:42:09', '2026-11-12 17:42:09');
+INSERT INTO `cham_congs` VALUES (184, 1466, '2026-11-11 06:03:00', '2026-11-11 11:58:00', 'Cửa hàng', 'Cửa hàng', NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'COMPLETED', '2026-11-12 17:42:09', '2026-11-12 17:42:09');
+INSERT INTO `cham_congs` VALUES (185, 1472, '2026-11-09 06:01:00', '2026-11-09 11:58:00', 'Cửa hàng', 'Cửa hàng', NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'COMPLETED', '2026-11-12 17:42:09', '2026-11-12 17:42:09');
+INSERT INTO `cham_congs` VALUES (186, 1473, '2026-11-10 17:02:00', '2026-11-10 21:00:00', 'Cửa hàng', 'Cửa hàng', NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'COMPLETED', '2026-11-12 17:42:09', '2026-11-12 17:42:09');
+INSERT INTO `cham_congs` VALUES (187, 1474, '2026-11-11 12:03:00', '2026-11-11 16:59:00', 'Cửa hàng', 'Cửa hàng', NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'COMPLETED', '2026-11-12 17:42:09', '2026-11-12 17:42:09');
+INSERT INTO `cham_congs` VALUES (188, 1475, '2026-11-11 17:04:00', '2026-11-11 20:58:00', 'Cửa hàng', 'Cửa hàng', NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'COMPLETED', '2026-11-12 17:42:09', '2026-11-12 17:42:09');
+INSERT INTO `cham_congs` VALUES (189, 1476, '2026-11-12 12:01:00', '2026-11-12 17:00:00', 'Cửa hàng', 'Cửa hàng', NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'COMPLETED', '2026-11-12 17:42:09', '2026-11-12 17:42:09');
+INSERT INTO `cham_congs` VALUES (190, 1480, '2026-11-09 06:01:00', '2026-11-09 11:59:00', 'Cửa hàng', 'Cửa hàng', NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'COMPLETED', '2026-11-12 17:42:09', '2026-11-12 17:42:09');
+INSERT INTO `cham_congs` VALUES (191, 1481, '2026-11-10 06:02:00', '2026-11-10 11:58:00', 'Cửa hàng', 'Cửa hàng', NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'COMPLETED', '2026-11-12 17:42:09', '2026-11-12 17:42:09');
+INSERT INTO `cham_congs` VALUES (192, 1482, '2026-11-12 06:03:00', '2026-11-12 12:00:00', 'Cửa hàng', 'Cửa hàng', NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'COMPLETED', '2026-11-12 17:42:09', '2026-11-12 17:42:09');
+INSERT INTO `cham_congs` VALUES (193, 1487, '2026-11-09 12:04:00', '2026-11-09 16:58:00', 'Cửa hàng', 'Cửa hàng', NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'COMPLETED', '2026-11-12 17:42:09', '2026-11-12 17:42:09');
+INSERT INTO `cham_congs` VALUES (194, 1488, '2026-11-10 12:01:00', '2026-11-10 17:00:00', 'Cửa hàng', 'Cửa hàng', NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'COMPLETED', '2026-11-12 17:42:09', '2026-11-12 17:42:09');
+INSERT INTO `cham_congs` VALUES (195, 1489, '2026-11-10 17:02:00', '2026-11-10 20:59:00', 'Cửa hàng', 'Cửa hàng', NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'COMPLETED', '2026-11-12 17:42:09', '2026-11-12 17:42:09');
+INSERT INTO `cham_congs` VALUES (196, 1490, '2026-11-12 12:03:00', '2026-11-12 16:58:00', 'Cửa hàng', 'Cửa hàng', NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'COMPLETED', '2026-11-12 17:42:09', '2026-11-12 17:42:09');
+
+-- ----------------------------
+-- Table structure for dang_ky_ca_kha_dungs
+-- ----------------------------
+DROP TABLE IF EXISTS `dang_ky_ca_kha_dungs`;
+CREATE TABLE `dang_ky_ca_kha_dungs`  (
+  `dang_ky_kha_dung_id` bigint UNSIGNED NOT NULL AUTO_INCREMENT,
+  `tuan_dang_ky_id` bigint UNSIGNED NOT NULL,
+  `ca_mau_id` bigint UNSIGNED NOT NULL,
+  `thu_trong_tuan` tinyint UNSIGNED NOT NULL,
+  `trang_thai` varchar(30) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `created_at` timestamp NULL DEFAULT NULL,
+  `updated_at` timestamp NULL DEFAULT NULL,
+  PRIMARY KEY (`dang_ky_kha_dung_id`) USING BTREE
+) ENGINE = InnoDB AUTO_INCREMENT = 2169 CHARACTER SET = utf8mb4 COLLATE = utf8mb4_unicode_ci ROW_FORMAT = DYNAMIC;
+
+-- ----------------------------
+-- Records of dang_ky_ca_kha_dungs
+-- ----------------------------
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1, 1, 1, 1, 'AVAILABLE', NULL, NULL);
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (2, 2, 2, 2, 'AVAILABLE', NULL, NULL);
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (3, 3, 3, 3, 'AVAILABLE', NULL, NULL);
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (4, 4, 4, 4, 'AVAILABLE', NULL, NULL);
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (5, 5, 5, 5, 'UNAVAILABLE', NULL, NULL);
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (6, 6, 6, 6, 'AVAILABLE', NULL, NULL);
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (7, 7, 7, 7, 'AVAILABLE', NULL, NULL);
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (8, 8, 8, 1, 'AVAILABLE', NULL, NULL);
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (9, 9, 9, 2, 'AVAILABLE', NULL, NULL);
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (10, 10, 10, 3, 'UNAVAILABLE', NULL, NULL);
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (11, 11, 11, 4, 'AVAILABLE', NULL, NULL);
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (12, 12, 12, 5, 'AVAILABLE', NULL, NULL);
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (13, 13, 13, 6, 'AVAILABLE', NULL, NULL);
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (14, 14, 14, 7, 'AVAILABLE', NULL, NULL);
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (15, 15, 15, 1, 'UNAVAILABLE', NULL, NULL);
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (16, 16, 1, 1, 'AVAILABLE', '2026-11-03 14:26:15', '2026-11-03 14:26:15');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (17, 16, 2, 1, 'UNAVAILABLE', '2026-11-03 14:26:15', '2026-11-03 14:26:15');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (18, 16, 1, 2, 'AVAILABLE', '2026-11-03 14:26:15', '2026-11-03 14:26:15');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (19, 16, 3, 5, 'UNAVAILABLE', '2026-11-03 14:26:15', '2026-11-03 14:26:15');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (41, 18, 1, 1, 'AVAILABLE', '2026-11-03 21:47:13', '2026-11-03 21:47:13');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (42, 18, 2, 1, 'AVAILABLE', '2026-11-03 21:47:13', '2026-11-03 21:47:13');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (43, 18, 3, 1, 'AVAILABLE', '2026-11-03 21:47:13', '2026-11-03 21:47:13');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (44, 18, 1, 2, 'AVAILABLE', '2026-11-03 21:47:13', '2026-11-03 21:47:13');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (45, 18, 2, 2, 'AVAILABLE', '2026-11-03 21:47:13', '2026-11-03 21:47:13');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (46, 18, 3, 2, 'UNAVAILABLE', '2026-11-03 21:47:13', '2026-11-03 21:47:13');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (47, 18, 1, 3, 'AVAILABLE', '2026-11-03 21:47:13', '2026-11-03 21:47:13');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (48, 18, 2, 3, 'UNAVAILABLE', '2026-11-03 21:47:13', '2026-11-03 21:47:13');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (49, 18, 3, 3, 'AVAILABLE', '2026-11-03 21:47:13', '2026-11-03 21:47:13');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (50, 18, 1, 4, 'UNAVAILABLE', '2026-11-03 21:47:13', '2026-11-03 21:47:13');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (51, 18, 2, 4, 'AVAILABLE', '2026-11-03 21:47:13', '2026-11-03 21:47:13');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (52, 18, 3, 4, 'AVAILABLE', '2026-11-03 21:47:13', '2026-11-03 21:47:13');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (53, 18, 1, 5, 'AVAILABLE', '2026-11-03 21:47:13', '2026-11-03 21:47:13');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (54, 18, 2, 5, 'AVAILABLE', '2026-11-03 21:47:13', '2026-11-03 21:47:13');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (55, 18, 3, 5, 'AVAILABLE', '2026-11-03 21:47:13', '2026-11-03 21:47:13');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (56, 18, 1, 6, 'AVAILABLE', '2026-11-03 21:47:13', '2026-11-03 21:47:13');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (57, 18, 2, 6, 'AVAILABLE', '2026-11-03 21:47:13', '2026-11-03 21:47:13');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (58, 18, 3, 6, 'UNAVAILABLE', '2026-11-03 21:47:13', '2026-11-03 21:47:13');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (59, 18, 1, 7, 'AVAILABLE', '2026-11-03 21:47:13', '2026-11-03 21:47:13');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (60, 18, 2, 7, 'UNAVAILABLE', '2026-11-03 21:47:13', '2026-11-03 21:47:13');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (61, 18, 3, 7, 'AVAILABLE', '2026-11-03 21:47:13', '2026-11-03 21:47:13');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (62, 19, 1, 1, 'AVAILABLE', '2026-11-03 21:47:13', '2026-11-03 21:47:13');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (63, 19, 2, 1, 'AVAILABLE', '2026-11-03 21:47:13', '2026-11-03 21:47:13');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (64, 19, 3, 1, 'UNAVAILABLE', '2026-11-03 21:47:13', '2026-11-03 21:47:13');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (65, 19, 1, 2, 'AVAILABLE', '2026-11-03 21:47:13', '2026-11-03 21:47:13');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (66, 19, 2, 2, 'UNAVAILABLE', '2026-11-03 21:47:13', '2026-11-03 21:47:13');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (67, 19, 3, 2, 'AVAILABLE', '2026-11-03 21:47:13', '2026-11-03 21:47:13');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (68, 19, 1, 3, 'UNAVAILABLE', '2026-11-03 21:47:13', '2026-11-03 21:47:13');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (69, 19, 2, 3, 'AVAILABLE', '2026-11-03 21:47:13', '2026-11-03 21:47:13');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (70, 19, 3, 3, 'AVAILABLE', '2026-11-03 21:47:13', '2026-11-03 21:47:13');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (71, 19, 1, 4, 'AVAILABLE', '2026-11-03 21:47:13', '2026-11-03 21:47:13');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (72, 19, 2, 4, 'AVAILABLE', '2026-11-03 21:47:13', '2026-11-03 21:47:13');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (73, 19, 3, 4, 'AVAILABLE', '2026-11-03 21:47:13', '2026-11-03 21:47:13');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (74, 19, 1, 5, 'AVAILABLE', '2026-11-03 21:47:13', '2026-11-03 21:47:13');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (75, 19, 2, 5, 'AVAILABLE', '2026-11-03 21:47:13', '2026-11-03 21:47:13');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (76, 19, 3, 5, 'UNAVAILABLE', '2026-11-03 21:47:13', '2026-11-03 21:47:13');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (77, 19, 1, 6, 'AVAILABLE', '2026-11-03 21:47:13', '2026-11-03 21:47:13');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (78, 19, 2, 6, 'UNAVAILABLE', '2026-11-03 21:47:13', '2026-11-03 21:47:13');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (79, 19, 3, 6, 'AVAILABLE', '2026-11-03 21:47:13', '2026-11-03 21:47:13');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (80, 19, 1, 7, 'UNAVAILABLE', '2026-11-03 21:47:13', '2026-11-03 21:47:13');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (81, 19, 2, 7, 'AVAILABLE', '2026-11-03 21:47:13', '2026-11-03 21:47:13');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (82, 19, 3, 7, 'AVAILABLE', '2026-11-03 21:47:13', '2026-11-03 21:47:13');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (83, 20, 1, 1, 'AVAILABLE', '2026-11-03 21:47:13', '2026-11-03 21:47:13');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (84, 20, 2, 1, 'UNAVAILABLE', '2026-11-03 21:47:13', '2026-11-03 21:47:13');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (85, 20, 3, 1, 'AVAILABLE', '2026-11-03 21:47:13', '2026-11-03 21:47:13');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (86, 20, 1, 2, 'UNAVAILABLE', '2026-11-03 21:47:13', '2026-11-03 21:47:13');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (87, 20, 2, 2, 'AVAILABLE', '2026-11-03 21:47:13', '2026-11-03 21:47:13');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (88, 20, 3, 2, 'AVAILABLE', '2026-11-03 21:47:13', '2026-11-03 21:47:13');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (89, 20, 1, 3, 'AVAILABLE', '2026-11-03 21:47:13', '2026-11-03 21:47:13');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (90, 20, 2, 3, 'AVAILABLE', '2026-11-03 21:47:13', '2026-11-03 21:47:13');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (91, 20, 3, 3, 'AVAILABLE', '2026-11-03 21:47:13', '2026-11-03 21:47:13');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (92, 20, 1, 4, 'AVAILABLE', '2026-11-03 21:47:13', '2026-11-03 21:47:13');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (93, 20, 2, 4, 'AVAILABLE', '2026-11-03 21:47:13', '2026-11-03 21:47:13');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (94, 20, 3, 4, 'UNAVAILABLE', '2026-11-03 21:47:13', '2026-11-03 21:47:13');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (95, 20, 1, 5, 'AVAILABLE', '2026-11-03 21:47:13', '2026-11-03 21:47:13');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (96, 20, 2, 5, 'UNAVAILABLE', '2026-11-03 21:47:13', '2026-11-03 21:47:13');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (97, 20, 3, 5, 'AVAILABLE', '2026-11-03 21:47:13', '2026-11-03 21:47:13');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (98, 20, 1, 6, 'UNAVAILABLE', '2026-11-03 21:47:13', '2026-11-03 21:47:13');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (99, 20, 2, 6, 'AVAILABLE', '2026-11-03 21:47:13', '2026-11-03 21:47:13');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (100, 20, 3, 6, 'AVAILABLE', '2026-11-03 21:47:13', '2026-11-03 21:47:13');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (101, 20, 1, 7, 'AVAILABLE', '2026-11-03 21:47:13', '2026-11-03 21:47:13');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (102, 20, 2, 7, 'AVAILABLE', '2026-11-03 21:47:13', '2026-11-03 21:47:13');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (103, 20, 3, 7, 'AVAILABLE', '2026-11-03 21:47:13', '2026-11-03 21:47:13');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (104, 21, 1, 1, 'UNAVAILABLE', '2026-11-03 21:47:13', '2026-11-03 21:47:13');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (105, 21, 2, 1, 'AVAILABLE', '2026-11-03 21:47:13', '2026-11-03 21:47:13');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (106, 21, 3, 1, 'AVAILABLE', '2026-11-03 21:47:13', '2026-11-03 21:47:13');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (107, 21, 1, 2, 'AVAILABLE', '2026-11-03 21:47:13', '2026-11-03 21:47:13');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (108, 21, 2, 2, 'AVAILABLE', '2026-11-03 21:47:13', '2026-11-03 21:47:13');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (109, 21, 3, 2, 'AVAILABLE', '2026-11-03 21:47:13', '2026-11-03 21:47:13');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (110, 21, 1, 3, 'AVAILABLE', '2026-11-03 21:47:13', '2026-11-03 21:47:13');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (111, 21, 2, 3, 'AVAILABLE', '2026-11-03 21:47:13', '2026-11-03 21:47:13');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (112, 21, 3, 3, 'UNAVAILABLE', '2026-11-03 21:47:13', '2026-11-03 21:47:13');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (113, 21, 1, 4, 'AVAILABLE', '2026-11-03 21:47:13', '2026-11-03 21:47:13');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (114, 21, 2, 4, 'UNAVAILABLE', '2026-11-03 21:47:13', '2026-11-03 21:47:13');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (115, 21, 3, 4, 'AVAILABLE', '2026-11-03 21:47:13', '2026-11-03 21:47:13');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (116, 21, 1, 5, 'UNAVAILABLE', '2026-11-03 21:47:13', '2026-11-03 21:47:13');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (117, 21, 2, 5, 'AVAILABLE', '2026-11-03 21:47:13', '2026-11-03 21:47:13');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (118, 21, 3, 5, 'AVAILABLE', '2026-11-03 21:47:13', '2026-11-03 21:47:13');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (119, 21, 1, 6, 'AVAILABLE', '2026-11-03 21:47:13', '2026-11-03 21:47:13');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (120, 21, 2, 6, 'AVAILABLE', '2026-11-03 21:47:13', '2026-11-03 21:47:13');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (121, 21, 3, 6, 'AVAILABLE', '2026-11-03 21:47:13', '2026-11-03 21:47:13');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (122, 21, 1, 7, 'AVAILABLE', '2026-11-03 21:47:13', '2026-11-03 21:47:13');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (123, 21, 2, 7, 'AVAILABLE', '2026-11-03 21:47:13', '2026-11-03 21:47:13');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (124, 21, 3, 7, 'UNAVAILABLE', '2026-11-03 21:47:13', '2026-11-03 21:47:13');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (125, 22, 1, 1, 'AVAILABLE', '2026-11-03 21:47:13', '2026-11-03 21:47:13');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (126, 22, 2, 1, 'AVAILABLE', '2026-11-03 21:47:13', '2026-11-03 21:47:13');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (127, 22, 3, 1, 'AVAILABLE', '2026-11-03 21:47:13', '2026-11-03 21:47:13');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (128, 22, 1, 2, 'AVAILABLE', '2026-11-03 21:47:13', '2026-11-03 21:47:13');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (129, 22, 2, 2, 'AVAILABLE', '2026-11-03 21:47:13', '2026-11-03 21:47:13');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (130, 22, 3, 2, 'UNAVAILABLE', '2026-11-03 21:47:13', '2026-11-03 21:47:13');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (131, 22, 1, 3, 'AVAILABLE', '2026-11-03 21:47:13', '2026-11-03 21:47:13');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (132, 22, 2, 3, 'UNAVAILABLE', '2026-11-03 21:47:13', '2026-11-03 21:47:13');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (133, 22, 3, 3, 'AVAILABLE', '2026-11-03 21:47:13', '2026-11-03 21:47:13');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (134, 22, 1, 4, 'UNAVAILABLE', '2026-11-03 21:47:13', '2026-11-03 21:47:13');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (135, 22, 2, 4, 'AVAILABLE', '2026-11-03 21:47:13', '2026-11-03 21:47:13');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (136, 22, 3, 4, 'AVAILABLE', '2026-11-03 21:47:13', '2026-11-03 21:47:13');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (137, 22, 1, 5, 'AVAILABLE', '2026-11-03 21:47:13', '2026-11-03 21:47:13');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (138, 22, 2, 5, 'AVAILABLE', '2026-11-03 21:47:13', '2026-11-03 21:47:13');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (139, 22, 3, 5, 'AVAILABLE', '2026-11-03 21:47:13', '2026-11-03 21:47:13');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (140, 22, 1, 6, 'AVAILABLE', '2026-11-03 21:47:13', '2026-11-03 21:47:13');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (141, 22, 2, 6, 'AVAILABLE', '2026-11-03 21:47:13', '2026-11-03 21:47:13');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (142, 22, 3, 6, 'UNAVAILABLE', '2026-11-03 21:47:13', '2026-11-03 21:47:13');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (143, 22, 1, 7, 'AVAILABLE', '2026-11-03 21:47:13', '2026-11-03 21:47:13');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (144, 22, 2, 7, 'UNAVAILABLE', '2026-11-03 21:47:13', '2026-11-03 21:47:13');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (145, 22, 3, 7, 'AVAILABLE', '2026-11-03 21:47:13', '2026-11-03 21:47:13');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (146, 23, 1, 1, 'AVAILABLE', '2026-11-03 21:47:13', '2026-11-03 21:47:13');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (147, 23, 2, 1, 'AVAILABLE', '2026-11-03 21:47:13', '2026-11-03 21:47:13');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (148, 23, 3, 1, 'UNAVAILABLE', '2026-11-03 21:47:13', '2026-11-03 21:47:13');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (149, 23, 1, 2, 'AVAILABLE', '2026-11-03 21:47:13', '2026-11-03 21:47:13');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (150, 23, 2, 2, 'UNAVAILABLE', '2026-11-03 21:47:13', '2026-11-03 21:47:13');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (151, 23, 3, 2, 'AVAILABLE', '2026-11-03 21:47:13', '2026-11-03 21:47:13');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (152, 23, 1, 3, 'UNAVAILABLE', '2026-11-03 21:47:13', '2026-11-03 21:47:13');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (153, 23, 2, 3, 'AVAILABLE', '2026-11-03 21:47:13', '2026-11-03 21:47:13');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (154, 23, 3, 3, 'AVAILABLE', '2026-11-03 21:47:13', '2026-11-03 21:47:13');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (155, 23, 1, 4, 'AVAILABLE', '2026-11-03 21:47:13', '2026-11-03 21:47:13');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (156, 23, 2, 4, 'AVAILABLE', '2026-11-03 21:47:13', '2026-11-03 21:47:13');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (157, 23, 3, 4, 'AVAILABLE', '2026-11-03 21:47:13', '2026-11-03 21:47:13');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (158, 23, 1, 5, 'AVAILABLE', '2026-11-03 21:47:13', '2026-11-03 21:47:13');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (159, 23, 2, 5, 'AVAILABLE', '2026-11-03 21:47:13', '2026-11-03 21:47:13');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (160, 23, 3, 5, 'UNAVAILABLE', '2026-11-03 21:47:13', '2026-11-03 21:47:13');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (161, 23, 1, 6, 'AVAILABLE', '2026-11-03 21:47:13', '2026-11-03 21:47:13');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (162, 23, 2, 6, 'UNAVAILABLE', '2026-11-03 21:47:13', '2026-11-03 21:47:13');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (163, 23, 3, 6, 'AVAILABLE', '2026-11-03 21:47:13', '2026-11-03 21:47:13');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (164, 23, 1, 7, 'UNAVAILABLE', '2026-11-03 21:47:13', '2026-11-03 21:47:13');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (165, 23, 2, 7, 'AVAILABLE', '2026-11-03 21:47:13', '2026-11-03 21:47:13');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (166, 23, 3, 7, 'AVAILABLE', '2026-11-03 21:47:13', '2026-11-03 21:47:13');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (167, 24, 1, 1, 'AVAILABLE', '2026-11-03 21:47:13', '2026-11-03 21:47:13');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (168, 24, 2, 1, 'UNAVAILABLE', '2026-11-03 21:47:13', '2026-11-03 21:47:13');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (169, 24, 3, 1, 'AVAILABLE', '2026-11-03 21:47:13', '2026-11-03 21:47:13');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (170, 24, 1, 2, 'UNAVAILABLE', '2026-11-03 21:47:13', '2026-11-03 21:47:13');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (171, 24, 2, 2, 'AVAILABLE', '2026-11-03 21:47:13', '2026-11-03 21:47:13');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (172, 24, 3, 2, 'AVAILABLE', '2026-11-03 21:47:13', '2026-11-03 21:47:13');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (173, 24, 1, 3, 'AVAILABLE', '2026-11-03 21:47:13', '2026-11-03 21:47:13');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (174, 24, 2, 3, 'AVAILABLE', '2026-11-03 21:47:13', '2026-11-03 21:47:13');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (175, 24, 3, 3, 'AVAILABLE', '2026-11-03 21:47:13', '2026-11-03 21:47:13');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (176, 24, 1, 4, 'AVAILABLE', '2026-11-03 21:47:13', '2026-11-03 21:47:13');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (177, 24, 2, 4, 'AVAILABLE', '2026-11-03 21:47:13', '2026-11-03 21:47:13');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (178, 24, 3, 4, 'UNAVAILABLE', '2026-11-03 21:47:13', '2026-11-03 21:47:13');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (179, 24, 1, 5, 'AVAILABLE', '2026-11-03 21:47:13', '2026-11-03 21:47:13');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (180, 24, 2, 5, 'UNAVAILABLE', '2026-11-03 21:47:13', '2026-11-03 21:47:13');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (181, 24, 3, 5, 'AVAILABLE', '2026-11-03 21:47:13', '2026-11-03 21:47:13');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (182, 24, 1, 6, 'UNAVAILABLE', '2026-11-03 21:47:13', '2026-11-03 21:47:13');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (183, 24, 2, 6, 'AVAILABLE', '2026-11-03 21:47:13', '2026-11-03 21:47:13');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (184, 24, 3, 6, 'AVAILABLE', '2026-11-03 21:47:13', '2026-11-03 21:47:13');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (185, 24, 1, 7, 'AVAILABLE', '2026-11-03 21:47:13', '2026-11-03 21:47:13');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (186, 24, 2, 7, 'AVAILABLE', '2026-11-03 21:47:13', '2026-11-03 21:47:13');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (187, 24, 3, 7, 'AVAILABLE', '2026-11-03 21:47:13', '2026-11-03 21:47:13');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (188, 25, 1, 1, 'UNAVAILABLE', '2026-11-03 21:47:13', '2026-11-03 21:47:13');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (189, 25, 2, 1, 'AVAILABLE', '2026-11-03 21:47:13', '2026-11-03 21:47:13');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (190, 25, 3, 1, 'AVAILABLE', '2026-11-03 21:47:13', '2026-11-03 21:47:13');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (191, 25, 1, 2, 'AVAILABLE', '2026-11-03 21:47:13', '2026-11-03 21:47:13');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (192, 25, 2, 2, 'AVAILABLE', '2026-11-03 21:47:13', '2026-11-03 21:47:13');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (193, 25, 3, 2, 'AVAILABLE', '2026-11-03 21:47:13', '2026-11-03 21:47:13');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (194, 25, 1, 3, 'AVAILABLE', '2026-11-03 21:47:13', '2026-11-03 21:47:13');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (195, 25, 2, 3, 'AVAILABLE', '2026-11-03 21:47:13', '2026-11-03 21:47:13');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (196, 25, 3, 3, 'UNAVAILABLE', '2026-11-03 21:47:13', '2026-11-03 21:47:13');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (197, 25, 1, 4, 'AVAILABLE', '2026-11-03 21:47:13', '2026-11-03 21:47:13');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (198, 25, 2, 4, 'UNAVAILABLE', '2026-11-03 21:47:13', '2026-11-03 21:47:13');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (199, 25, 3, 4, 'AVAILABLE', '2026-11-03 21:47:13', '2026-11-03 21:47:13');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (200, 25, 1, 5, 'UNAVAILABLE', '2026-11-03 21:47:13', '2026-11-03 21:47:13');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (201, 25, 2, 5, 'AVAILABLE', '2026-11-03 21:47:13', '2026-11-03 21:47:13');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (202, 25, 3, 5, 'AVAILABLE', '2026-11-03 21:47:13', '2026-11-03 21:47:13');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (203, 25, 1, 6, 'AVAILABLE', '2026-11-03 21:47:13', '2026-11-03 21:47:13');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (204, 25, 2, 6, 'AVAILABLE', '2026-11-03 21:47:13', '2026-11-03 21:47:13');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (205, 25, 3, 6, 'AVAILABLE', '2026-11-03 21:47:13', '2026-11-03 21:47:13');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (206, 25, 1, 7, 'AVAILABLE', '2026-11-03 21:47:13', '2026-11-03 21:47:13');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (207, 25, 2, 7, 'AVAILABLE', '2026-11-03 21:47:13', '2026-11-03 21:47:13');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (208, 25, 3, 7, 'UNAVAILABLE', '2026-11-03 21:47:13', '2026-11-03 21:47:13');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (209, 26, 1, 1, 'AVAILABLE', '2026-11-03 21:47:13', '2026-11-03 21:47:13');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (210, 26, 2, 1, 'AVAILABLE', '2026-11-03 21:47:13', '2026-11-03 21:47:13');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (211, 26, 3, 1, 'AVAILABLE', '2026-11-03 21:47:13', '2026-11-03 21:47:13');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (212, 26, 1, 2, 'AVAILABLE', '2026-11-03 21:47:13', '2026-11-03 21:47:13');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (213, 26, 2, 2, 'AVAILABLE', '2026-11-03 21:47:13', '2026-11-03 21:47:13');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (214, 26, 3, 2, 'UNAVAILABLE', '2026-11-03 21:47:13', '2026-11-03 21:47:13');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (215, 26, 1, 3, 'AVAILABLE', '2026-11-03 21:47:13', '2026-11-03 21:47:13');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (216, 26, 2, 3, 'UNAVAILABLE', '2026-11-03 21:47:13', '2026-11-03 21:47:13');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (217, 26, 3, 3, 'AVAILABLE', '2026-11-03 21:47:13', '2026-11-03 21:47:13');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (218, 26, 1, 4, 'UNAVAILABLE', '2026-11-03 21:47:13', '2026-11-03 21:47:13');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (219, 26, 2, 4, 'AVAILABLE', '2026-11-03 21:47:13', '2026-11-03 21:47:13');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (220, 26, 3, 4, 'AVAILABLE', '2026-11-03 21:47:13', '2026-11-03 21:47:13');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (221, 26, 1, 5, 'AVAILABLE', '2026-11-03 21:47:13', '2026-11-03 21:47:13');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (222, 26, 2, 5, 'AVAILABLE', '2026-11-03 21:47:13', '2026-11-03 21:47:13');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (223, 26, 3, 5, 'AVAILABLE', '2026-11-03 21:47:13', '2026-11-03 21:47:13');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (224, 26, 1, 6, 'AVAILABLE', '2026-11-03 21:47:13', '2026-11-03 21:47:13');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (225, 26, 2, 6, 'AVAILABLE', '2026-11-03 21:47:13', '2026-11-03 21:47:13');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (226, 26, 3, 6, 'UNAVAILABLE', '2026-11-03 21:47:13', '2026-11-03 21:47:13');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (227, 26, 1, 7, 'AVAILABLE', '2026-11-03 21:47:13', '2026-11-03 21:47:13');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (228, 26, 2, 7, 'UNAVAILABLE', '2026-11-03 21:47:13', '2026-11-03 21:47:13');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (229, 26, 3, 7, 'AVAILABLE', '2026-11-03 21:47:13', '2026-11-03 21:47:13');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (230, 27, 1, 1, 'AVAILABLE', '2026-11-03 21:47:13', '2026-11-03 21:47:13');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (231, 27, 2, 1, 'AVAILABLE', '2026-11-03 21:47:13', '2026-11-03 21:47:13');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (232, 27, 3, 1, 'UNAVAILABLE', '2026-11-03 21:47:13', '2026-11-03 21:47:13');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (233, 27, 1, 2, 'AVAILABLE', '2026-11-03 21:47:13', '2026-11-03 21:47:13');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (234, 27, 2, 2, 'UNAVAILABLE', '2026-11-03 21:47:13', '2026-11-03 21:47:13');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (235, 27, 3, 2, 'AVAILABLE', '2026-11-03 21:47:13', '2026-11-03 21:47:13');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (236, 27, 1, 3, 'UNAVAILABLE', '2026-11-03 21:47:13', '2026-11-03 21:47:13');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (237, 27, 2, 3, 'AVAILABLE', '2026-11-03 21:47:13', '2026-11-03 21:47:13');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (238, 27, 3, 3, 'AVAILABLE', '2026-11-03 21:47:13', '2026-11-03 21:47:13');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (239, 27, 1, 4, 'AVAILABLE', '2026-11-03 21:47:13', '2026-11-03 21:47:13');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (240, 27, 2, 4, 'AVAILABLE', '2026-11-03 21:47:13', '2026-11-03 21:47:13');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (241, 27, 3, 4, 'AVAILABLE', '2026-11-03 21:47:13', '2026-11-03 21:47:13');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (242, 27, 1, 5, 'AVAILABLE', '2026-11-03 21:47:13', '2026-11-03 21:47:13');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (243, 27, 2, 5, 'AVAILABLE', '2026-11-03 21:47:13', '2026-11-03 21:47:13');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (244, 27, 3, 5, 'UNAVAILABLE', '2026-11-03 21:47:13', '2026-11-03 21:47:13');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (245, 27, 1, 6, 'AVAILABLE', '2026-11-03 21:47:13', '2026-11-03 21:47:13');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (246, 27, 2, 6, 'UNAVAILABLE', '2026-11-03 21:47:13', '2026-11-03 21:47:13');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (247, 27, 3, 6, 'AVAILABLE', '2026-11-03 21:47:13', '2026-11-03 21:47:13');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (248, 27, 1, 7, 'UNAVAILABLE', '2026-11-03 21:47:13', '2026-11-03 21:47:13');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (249, 27, 2, 7, 'AVAILABLE', '2026-11-03 21:47:13', '2026-11-03 21:47:13');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (250, 27, 3, 7, 'AVAILABLE', '2026-11-03 21:47:13', '2026-11-03 21:47:13');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (251, 28, 1, 1, 'AVAILABLE', '2026-11-03 21:47:13', '2026-11-03 21:47:13');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (252, 28, 2, 1, 'UNAVAILABLE', '2026-11-03 21:47:13', '2026-11-03 21:47:13');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (253, 28, 3, 1, 'AVAILABLE', '2026-11-03 21:47:13', '2026-11-03 21:47:13');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (254, 28, 1, 2, 'UNAVAILABLE', '2026-11-03 21:47:13', '2026-11-03 21:47:13');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (255, 28, 2, 2, 'AVAILABLE', '2026-11-03 21:47:13', '2026-11-03 21:47:13');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (256, 28, 3, 2, 'AVAILABLE', '2026-11-03 21:47:13', '2026-11-03 21:47:13');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (257, 28, 1, 3, 'AVAILABLE', '2026-11-03 21:47:13', '2026-11-03 21:47:13');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (258, 28, 2, 3, 'AVAILABLE', '2026-11-03 21:47:13', '2026-11-03 21:47:13');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (259, 28, 3, 3, 'AVAILABLE', '2026-11-03 21:47:13', '2026-11-03 21:47:13');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (260, 28, 1, 4, 'AVAILABLE', '2026-11-03 21:47:13', '2026-11-03 21:47:13');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (261, 28, 2, 4, 'AVAILABLE', '2026-11-03 21:47:13', '2026-11-03 21:47:13');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (262, 28, 3, 4, 'UNAVAILABLE', '2026-11-03 21:47:13', '2026-11-03 21:47:13');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (263, 28, 1, 5, 'AVAILABLE', '2026-11-03 21:47:13', '2026-11-03 21:47:13');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (264, 28, 2, 5, 'UNAVAILABLE', '2026-11-03 21:47:13', '2026-11-03 21:47:13');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (265, 28, 3, 5, 'AVAILABLE', '2026-11-03 21:47:13', '2026-11-03 21:47:13');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (266, 28, 1, 6, 'UNAVAILABLE', '2026-11-03 21:47:13', '2026-11-03 21:47:13');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (267, 28, 2, 6, 'AVAILABLE', '2026-11-03 21:47:13', '2026-11-03 21:47:13');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (268, 28, 3, 6, 'AVAILABLE', '2026-11-03 21:47:13', '2026-11-03 21:47:13');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (269, 28, 1, 7, 'AVAILABLE', '2026-11-03 21:47:13', '2026-11-03 21:47:13');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (270, 28, 2, 7, 'AVAILABLE', '2026-11-03 21:47:13', '2026-11-03 21:47:13');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (271, 28, 3, 7, 'AVAILABLE', '2026-11-03 21:47:13', '2026-11-03 21:47:13');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (272, 29, 1, 1, 'UNAVAILABLE', '2026-11-03 21:47:13', '2026-11-03 21:47:13');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (273, 29, 2, 1, 'AVAILABLE', '2026-11-03 21:47:13', '2026-11-03 21:47:13');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (274, 29, 3, 1, 'AVAILABLE', '2026-11-03 21:47:13', '2026-11-03 21:47:13');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (275, 29, 1, 2, 'AVAILABLE', '2026-11-03 21:47:13', '2026-11-03 21:47:13');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (276, 29, 2, 2, 'AVAILABLE', '2026-11-03 21:47:13', '2026-11-03 21:47:13');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (277, 29, 3, 2, 'AVAILABLE', '2026-11-03 21:47:13', '2026-11-03 21:47:13');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (278, 29, 1, 3, 'AVAILABLE', '2026-11-03 21:47:13', '2026-11-03 21:47:13');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (279, 29, 2, 3, 'AVAILABLE', '2026-11-03 21:47:13', '2026-11-03 21:47:13');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (280, 29, 3, 3, 'UNAVAILABLE', '2026-11-03 21:47:13', '2026-11-03 21:47:13');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (281, 29, 1, 4, 'AVAILABLE', '2026-11-03 21:47:13', '2026-11-03 21:47:13');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (282, 29, 2, 4, 'UNAVAILABLE', '2026-11-03 21:47:13', '2026-11-03 21:47:13');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (283, 29, 3, 4, 'AVAILABLE', '2026-11-03 21:47:13', '2026-11-03 21:47:13');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (284, 29, 1, 5, 'UNAVAILABLE', '2026-11-03 21:47:13', '2026-11-03 21:47:13');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (285, 29, 2, 5, 'AVAILABLE', '2026-11-03 21:47:13', '2026-11-03 21:47:13');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (286, 29, 3, 5, 'AVAILABLE', '2026-11-03 21:47:13', '2026-11-03 21:47:13');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (287, 29, 1, 6, 'AVAILABLE', '2026-11-03 21:47:13', '2026-11-03 21:47:13');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (288, 29, 2, 6, 'AVAILABLE', '2026-11-03 21:47:13', '2026-11-03 21:47:13');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (289, 29, 3, 6, 'AVAILABLE', '2026-11-03 21:47:13', '2026-11-03 21:47:13');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (290, 29, 1, 7, 'AVAILABLE', '2026-11-03 21:47:13', '2026-11-03 21:47:13');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (291, 29, 2, 7, 'AVAILABLE', '2026-11-03 21:47:13', '2026-11-03 21:47:13');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (292, 29, 3, 7, 'UNAVAILABLE', '2026-11-03 21:47:13', '2026-11-03 21:47:13');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (314, 31, 1, 1, 'AVAILABLE', '2026-11-03 21:47:13', '2026-11-03 21:47:13');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (315, 31, 2, 1, 'UNAVAILABLE', '2026-11-03 21:47:13', '2026-11-03 21:47:13');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (316, 31, 3, 1, 'AVAILABLE', '2026-11-03 21:47:13', '2026-11-03 21:47:13');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (317, 31, 1, 2, 'UNAVAILABLE', '2026-11-03 21:47:13', '2026-11-03 21:47:13');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (318, 31, 2, 2, 'AVAILABLE', '2026-11-03 21:47:13', '2026-11-03 21:47:13');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (319, 31, 3, 2, 'AVAILABLE', '2026-11-03 21:47:13', '2026-11-03 21:47:13');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (320, 31, 1, 3, 'AVAILABLE', '2026-11-03 21:47:13', '2026-11-03 21:47:13');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (321, 31, 2, 3, 'AVAILABLE', '2026-11-03 21:47:13', '2026-11-03 21:47:13');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (322, 31, 3, 3, 'AVAILABLE', '2026-11-03 21:47:13', '2026-11-03 21:47:13');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (323, 31, 1, 4, 'AVAILABLE', '2026-11-03 21:47:13', '2026-11-03 21:47:13');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (324, 31, 2, 4, 'AVAILABLE', '2026-11-03 21:47:13', '2026-11-03 21:47:13');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (325, 31, 3, 4, 'UNAVAILABLE', '2026-11-03 21:47:13', '2026-11-03 21:47:13');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (326, 31, 1, 5, 'AVAILABLE', '2026-11-03 21:47:13', '2026-11-03 21:47:13');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (327, 31, 2, 5, 'UNAVAILABLE', '2026-11-03 21:47:13', '2026-11-03 21:47:13');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (328, 31, 3, 5, 'AVAILABLE', '2026-11-03 21:47:13', '2026-11-03 21:47:13');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (329, 31, 1, 6, 'UNAVAILABLE', '2026-11-03 21:47:13', '2026-11-03 21:47:13');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (330, 31, 2, 6, 'AVAILABLE', '2026-11-03 21:47:13', '2026-11-03 21:47:13');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (331, 31, 3, 6, 'AVAILABLE', '2026-11-03 21:47:13', '2026-11-03 21:47:13');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (332, 31, 1, 7, 'AVAILABLE', '2026-11-03 21:47:13', '2026-11-03 21:47:13');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (333, 31, 2, 7, 'AVAILABLE', '2026-11-03 21:47:13', '2026-11-03 21:47:13');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (334, 31, 3, 7, 'AVAILABLE', '2026-11-03 21:47:13', '2026-11-03 21:47:13');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (335, 32, 1, 1, 'UNAVAILABLE', '2026-11-03 21:47:13', '2026-11-03 21:47:13');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (336, 32, 2, 1, 'AVAILABLE', '2026-11-03 21:47:13', '2026-11-03 21:47:13');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (337, 32, 3, 1, 'AVAILABLE', '2026-11-03 21:47:13', '2026-11-03 21:47:13');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (338, 32, 1, 2, 'AVAILABLE', '2026-11-03 21:47:13', '2026-11-03 21:47:13');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (339, 32, 2, 2, 'AVAILABLE', '2026-11-03 21:47:13', '2026-11-03 21:47:13');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (340, 32, 3, 2, 'AVAILABLE', '2026-11-03 21:47:13', '2026-11-03 21:47:13');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (341, 32, 1, 3, 'AVAILABLE', '2026-11-03 21:47:13', '2026-11-03 21:47:13');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (342, 32, 2, 3, 'AVAILABLE', '2026-11-03 21:47:13', '2026-11-03 21:47:13');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (343, 32, 3, 3, 'UNAVAILABLE', '2026-11-03 21:47:13', '2026-11-03 21:47:13');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (344, 32, 1, 4, 'AVAILABLE', '2026-11-03 21:47:13', '2026-11-03 21:47:13');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (345, 32, 2, 4, 'UNAVAILABLE', '2026-11-03 21:47:13', '2026-11-03 21:47:13');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (346, 32, 3, 4, 'AVAILABLE', '2026-11-03 21:47:13', '2026-11-03 21:47:13');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (347, 32, 1, 5, 'UNAVAILABLE', '2026-11-03 21:47:13', '2026-11-03 21:47:13');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (348, 32, 2, 5, 'AVAILABLE', '2026-11-03 21:47:13', '2026-11-03 21:47:13');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (349, 32, 3, 5, 'AVAILABLE', '2026-11-03 21:47:13', '2026-11-03 21:47:13');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (350, 32, 1, 6, 'AVAILABLE', '2026-11-03 21:47:13', '2026-11-03 21:47:13');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (351, 32, 2, 6, 'AVAILABLE', '2026-11-03 21:47:13', '2026-11-03 21:47:13');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (352, 32, 3, 6, 'AVAILABLE', '2026-11-03 21:47:13', '2026-11-03 21:47:13');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (353, 32, 1, 7, 'AVAILABLE', '2026-11-03 21:47:13', '2026-11-03 21:47:13');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (354, 32, 2, 7, 'AVAILABLE', '2026-11-03 21:47:13', '2026-11-03 21:47:13');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (355, 32, 3, 7, 'UNAVAILABLE', '2026-11-03 21:47:13', '2026-11-03 21:47:13');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (356, 33, 1, 1, 'AVAILABLE', '2026-11-03 21:47:13', '2026-11-03 21:47:13');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (357, 33, 2, 1, 'AVAILABLE', '2026-11-03 21:47:13', '2026-11-03 21:47:13');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (358, 33, 3, 1, 'AVAILABLE', '2026-11-03 21:47:13', '2026-11-03 21:47:13');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (359, 33, 1, 2, 'AVAILABLE', '2026-11-03 21:47:13', '2026-11-03 21:47:13');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (360, 33, 2, 2, 'AVAILABLE', '2026-11-03 21:47:13', '2026-11-03 21:47:13');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (361, 33, 3, 2, 'UNAVAILABLE', '2026-11-03 21:47:13', '2026-11-03 21:47:13');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (362, 33, 1, 3, 'AVAILABLE', '2026-11-03 21:47:13', '2026-11-03 21:47:13');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (363, 33, 2, 3, 'UNAVAILABLE', '2026-11-03 21:47:13', '2026-11-03 21:47:13');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (364, 33, 3, 3, 'AVAILABLE', '2026-11-03 21:47:13', '2026-11-03 21:47:13');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (365, 33, 1, 4, 'UNAVAILABLE', '2026-11-03 21:47:13', '2026-11-03 21:47:13');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (366, 33, 2, 4, 'AVAILABLE', '2026-11-03 21:47:13', '2026-11-03 21:47:13');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (367, 33, 3, 4, 'AVAILABLE', '2026-11-03 21:47:13', '2026-11-03 21:47:13');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (368, 33, 1, 5, 'AVAILABLE', '2026-11-03 21:47:13', '2026-11-03 21:47:13');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (369, 33, 2, 5, 'AVAILABLE', '2026-11-03 21:47:13', '2026-11-03 21:47:13');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (370, 33, 3, 5, 'AVAILABLE', '2026-11-03 21:47:13', '2026-11-03 21:47:13');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (371, 33, 1, 6, 'AVAILABLE', '2026-11-03 21:47:13', '2026-11-03 21:47:13');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (372, 33, 2, 6, 'AVAILABLE', '2026-11-03 21:47:13', '2026-11-03 21:47:13');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (373, 33, 3, 6, 'UNAVAILABLE', '2026-11-03 21:47:13', '2026-11-03 21:47:13');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (374, 33, 1, 7, 'AVAILABLE', '2026-11-03 21:47:13', '2026-11-03 21:47:13');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (375, 33, 2, 7, 'UNAVAILABLE', '2026-11-03 21:47:13', '2026-11-03 21:47:13');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (376, 33, 3, 7, 'AVAILABLE', '2026-11-03 21:47:13', '2026-11-03 21:47:13');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (377, 34, 1, 1, 'AVAILABLE', '2026-11-03 21:47:13', '2026-11-03 21:47:13');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (378, 34, 2, 1, 'AVAILABLE', '2026-11-03 21:47:13', '2026-11-03 21:47:13');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (379, 34, 3, 1, 'UNAVAILABLE', '2026-11-03 21:47:13', '2026-11-03 21:47:13');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (380, 34, 1, 2, 'AVAILABLE', '2026-11-03 21:47:13', '2026-11-03 21:47:13');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (381, 34, 2, 2, 'UNAVAILABLE', '2026-11-03 21:47:13', '2026-11-03 21:47:13');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (382, 34, 3, 2, 'AVAILABLE', '2026-11-03 21:47:13', '2026-11-03 21:47:13');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (383, 34, 1, 3, 'UNAVAILABLE', '2026-11-03 21:47:13', '2026-11-03 21:47:13');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (384, 34, 2, 3, 'AVAILABLE', '2026-11-03 21:47:13', '2026-11-03 21:47:13');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (385, 34, 3, 3, 'AVAILABLE', '2026-11-03 21:47:13', '2026-11-03 21:47:13');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (386, 34, 1, 4, 'AVAILABLE', '2026-11-03 21:47:13', '2026-11-03 21:47:13');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (387, 34, 2, 4, 'AVAILABLE', '2026-11-03 21:47:13', '2026-11-03 21:47:13');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (388, 34, 3, 4, 'AVAILABLE', '2026-11-03 21:47:13', '2026-11-03 21:47:13');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (389, 34, 1, 5, 'AVAILABLE', '2026-11-03 21:47:13', '2026-11-03 21:47:13');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (390, 34, 2, 5, 'AVAILABLE', '2026-11-03 21:47:13', '2026-11-03 21:47:13');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (391, 34, 3, 5, 'UNAVAILABLE', '2026-11-03 21:47:13', '2026-11-03 21:47:13');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (392, 34, 1, 6, 'AVAILABLE', '2026-11-03 21:47:13', '2026-11-03 21:47:13');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (393, 34, 2, 6, 'UNAVAILABLE', '2026-11-03 21:47:13', '2026-11-03 21:47:13');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (394, 34, 3, 6, 'AVAILABLE', '2026-11-03 21:47:13', '2026-11-03 21:47:13');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (395, 34, 1, 7, 'UNAVAILABLE', '2026-11-03 21:47:13', '2026-11-03 21:47:13');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (396, 34, 2, 7, 'AVAILABLE', '2026-11-03 21:47:13', '2026-11-03 21:47:13');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (397, 34, 3, 7, 'AVAILABLE', '2026-11-03 21:47:13', '2026-11-03 21:47:13');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (398, 35, 1, 1, 'AVAILABLE', '2026-11-03 21:47:13', '2026-11-03 21:47:13');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (399, 35, 2, 1, 'AVAILABLE', '2026-11-03 21:47:13', '2026-11-03 21:47:13');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (400, 35, 3, 1, 'UNAVAILABLE', '2026-11-03 21:47:13', '2026-11-03 21:47:13');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (401, 35, 1, 2, 'AVAILABLE', '2026-11-03 21:47:13', '2026-11-03 21:47:13');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (402, 35, 2, 2, 'UNAVAILABLE', '2026-11-03 21:47:13', '2026-11-03 21:47:13');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (403, 35, 3, 2, 'AVAILABLE', '2026-11-03 21:47:13', '2026-11-03 21:47:13');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (404, 35, 1, 3, 'UNAVAILABLE', '2026-11-03 21:47:13', '2026-11-03 21:47:13');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (405, 35, 2, 3, 'AVAILABLE', '2026-11-03 21:47:13', '2026-11-03 21:47:13');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (406, 35, 3, 3, 'AVAILABLE', '2026-11-03 21:47:13', '2026-11-03 21:47:13');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (407, 35, 1, 4, 'AVAILABLE', '2026-11-03 21:47:13', '2026-11-03 21:47:13');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (408, 35, 2, 4, 'AVAILABLE', '2026-11-03 21:47:13', '2026-11-03 21:47:13');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (409, 35, 3, 4, 'AVAILABLE', '2026-11-03 21:47:13', '2026-11-03 21:47:13');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (410, 35, 1, 5, 'AVAILABLE', '2026-11-03 21:47:13', '2026-11-03 21:47:13');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (411, 35, 2, 5, 'AVAILABLE', '2026-11-03 21:47:13', '2026-11-03 21:47:13');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (412, 35, 3, 5, 'UNAVAILABLE', '2026-11-03 21:47:13', '2026-11-03 21:47:13');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (413, 35, 1, 6, 'AVAILABLE', '2026-11-03 21:47:13', '2026-11-03 21:47:13');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (414, 35, 2, 6, 'UNAVAILABLE', '2026-11-03 21:47:13', '2026-11-03 21:47:13');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (415, 35, 3, 6, 'AVAILABLE', '2026-11-03 21:47:13', '2026-11-03 21:47:13');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (416, 35, 1, 7, 'UNAVAILABLE', '2026-11-03 21:47:13', '2026-11-03 21:47:13');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (417, 35, 2, 7, 'AVAILABLE', '2026-11-03 21:47:13', '2026-11-03 21:47:13');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (418, 35, 3, 7, 'AVAILABLE', '2026-11-03 21:47:13', '2026-11-03 21:47:13');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (573, 3, 1, 1, 'AVAILABLE', '2026-11-04 00:40:45', '2026-11-04 00:40:45');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (574, 3, 2, 1, 'AVAILABLE', '2026-11-04 00:40:45', '2026-11-04 00:40:45');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (575, 3, 3, 1, 'AVAILABLE', '2026-11-04 00:40:45', '2026-11-04 00:40:45');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (576, 3, 1, 2, 'AVAILABLE', '2026-11-04 00:40:45', '2026-11-04 00:40:45');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (577, 3, 2, 2, 'AVAILABLE', '2026-11-04 00:40:45', '2026-11-04 00:40:45');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (578, 3, 3, 2, 'AVAILABLE', '2026-11-04 00:40:45', '2026-11-04 00:40:45');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (579, 3, 1, 3, 'AVAILABLE', '2026-11-04 00:40:45', '2026-11-04 00:40:45');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (580, 3, 2, 3, 'AVAILABLE', '2026-11-04 00:40:45', '2026-11-04 00:40:45');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (581, 3, 1, 4, 'AVAILABLE', '2026-11-04 00:40:45', '2026-11-04 00:40:45');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (582, 3, 2, 4, 'AVAILABLE', '2026-11-04 00:40:45', '2026-11-04 00:40:45');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (583, 3, 3, 4, 'AVAILABLE', '2026-11-04 00:40:45', '2026-11-04 00:40:45');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (584, 3, 1, 5, 'AVAILABLE', '2026-11-04 00:40:45', '2026-11-04 00:40:45');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (585, 3, 2, 5, 'AVAILABLE', '2026-11-04 00:40:45', '2026-11-04 00:40:45');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (586, 3, 3, 5, 'AVAILABLE', '2026-11-04 00:40:45', '2026-11-04 00:40:45');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (587, 3, 1, 6, 'AVAILABLE', '2026-11-04 00:40:45', '2026-11-04 00:40:45');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (588, 3, 2, 6, 'AVAILABLE', '2026-11-04 00:40:45', '2026-11-04 00:40:45');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (589, 3, 3, 6, 'AVAILABLE', '2026-11-04 00:40:45', '2026-11-04 00:40:45');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (590, 3, 1, 7, 'AVAILABLE', '2026-11-04 00:40:45', '2026-11-04 00:40:45');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (591, 3, 2, 7, 'AVAILABLE', '2026-11-04 00:40:45', '2026-11-04 00:40:45');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (592, 3, 3, 7, 'AVAILABLE', '2026-11-04 00:40:45', '2026-11-04 00:40:45');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (593, 6, 1, 1, 'AVAILABLE', '2026-11-04 00:40:45', '2026-11-04 00:40:45');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (594, 6, 2, 1, 'AVAILABLE', '2026-11-04 00:40:45', '2026-11-04 00:40:45');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (595, 6, 3, 1, 'AVAILABLE', '2026-11-04 00:40:45', '2026-11-04 00:40:45');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (596, 6, 1, 2, 'AVAILABLE', '2026-11-04 00:40:45', '2026-11-04 00:40:45');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (597, 6, 2, 2, 'AVAILABLE', '2026-11-04 00:40:45', '2026-11-04 00:40:45');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (598, 6, 3, 2, 'AVAILABLE', '2026-11-04 00:40:45', '2026-11-04 00:40:45');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (599, 6, 1, 3, 'AVAILABLE', '2026-11-04 00:40:45', '2026-11-04 00:40:45');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (600, 6, 2, 3, 'AVAILABLE', '2026-11-04 00:40:45', '2026-11-04 00:40:45');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (601, 6, 3, 3, 'AVAILABLE', '2026-11-04 00:40:45', '2026-11-04 00:40:45');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (602, 6, 1, 4, 'AVAILABLE', '2026-11-04 00:40:45', '2026-11-04 00:40:45');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (603, 6, 2, 4, 'AVAILABLE', '2026-11-04 00:40:45', '2026-11-04 00:40:45');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (604, 6, 3, 4, 'AVAILABLE', '2026-11-04 00:40:45', '2026-11-04 00:40:45');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (605, 6, 1, 5, 'AVAILABLE', '2026-11-04 00:40:45', '2026-11-04 00:40:45');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (606, 6, 2, 5, 'AVAILABLE', '2026-11-04 00:40:45', '2026-11-04 00:40:45');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (607, 6, 3, 5, 'AVAILABLE', '2026-11-04 00:40:45', '2026-11-04 00:40:45');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (608, 6, 1, 6, 'AVAILABLE', '2026-11-04 00:40:45', '2026-11-04 00:40:45');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (609, 6, 2, 6, 'AVAILABLE', '2026-11-04 00:40:45', '2026-11-04 00:40:45');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (610, 6, 3, 6, 'AVAILABLE', '2026-11-04 00:40:45', '2026-11-04 00:40:45');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (611, 6, 1, 7, 'AVAILABLE', '2026-11-04 00:40:45', '2026-11-04 00:40:45');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (612, 6, 2, 7, 'AVAILABLE', '2026-11-04 00:40:45', '2026-11-04 00:40:45');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (613, 6, 3, 7, 'AVAILABLE', '2026-11-04 00:40:45', '2026-11-04 00:40:45');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (614, 9, 1, 1, 'AVAILABLE', '2026-11-04 00:40:45', '2026-11-04 00:40:45');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (615, 9, 2, 1, 'AVAILABLE', '2026-11-04 00:40:45', '2026-11-04 00:40:45');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (616, 9, 3, 1, 'AVAILABLE', '2026-11-04 00:40:45', '2026-11-04 00:40:45');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (617, 9, 1, 2, 'AVAILABLE', '2026-11-04 00:40:45', '2026-11-04 00:40:45');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (618, 9, 2, 2, 'AVAILABLE', '2026-11-04 00:40:45', '2026-11-04 00:40:45');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (619, 9, 3, 2, 'AVAILABLE', '2026-11-04 00:40:45', '2026-11-04 00:40:45');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (620, 9, 1, 3, 'AVAILABLE', '2026-11-04 00:40:45', '2026-11-04 00:40:45');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (621, 9, 2, 3, 'AVAILABLE', '2026-11-04 00:40:45', '2026-11-04 00:40:45');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (622, 9, 3, 3, 'AVAILABLE', '2026-11-04 00:40:45', '2026-11-04 00:40:45');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (623, 9, 1, 4, 'AVAILABLE', '2026-11-04 00:40:45', '2026-11-04 00:40:45');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (624, 9, 2, 4, 'AVAILABLE', '2026-11-04 00:40:45', '2026-11-04 00:40:45');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (625, 9, 3, 4, 'AVAILABLE', '2026-11-04 00:40:45', '2026-11-04 00:40:45');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (626, 9, 1, 5, 'AVAILABLE', '2026-11-04 00:40:45', '2026-11-04 00:40:45');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (627, 9, 2, 5, 'AVAILABLE', '2026-11-04 00:40:45', '2026-11-04 00:40:45');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (628, 9, 3, 5, 'AVAILABLE', '2026-11-04 00:40:45', '2026-11-04 00:40:45');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (629, 9, 1, 6, 'AVAILABLE', '2026-11-04 00:40:45', '2026-11-04 00:40:45');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (630, 9, 2, 6, 'AVAILABLE', '2026-11-04 00:40:45', '2026-11-04 00:40:45');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (631, 9, 3, 6, 'AVAILABLE', '2026-11-04 00:40:45', '2026-11-04 00:40:45');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (632, 9, 1, 7, 'AVAILABLE', '2026-11-04 00:40:45', '2026-11-04 00:40:45');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (633, 9, 2, 7, 'AVAILABLE', '2026-11-04 00:40:45', '2026-11-04 00:40:45');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (634, 9, 3, 7, 'AVAILABLE', '2026-11-04 00:40:45', '2026-11-04 00:40:45');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (635, 12, 1, 1, 'AVAILABLE', '2026-11-04 00:40:45', '2026-11-04 00:40:45');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (636, 12, 2, 1, 'AVAILABLE', '2026-11-04 00:40:45', '2026-11-04 00:40:45');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (637, 12, 3, 1, 'AVAILABLE', '2026-11-04 00:40:45', '2026-11-04 00:40:45');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (638, 12, 1, 2, 'AVAILABLE', '2026-11-04 00:40:45', '2026-11-04 00:40:45');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (639, 12, 2, 2, 'AVAILABLE', '2026-11-04 00:40:45', '2026-11-04 00:40:45');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (640, 12, 3, 2, 'AVAILABLE', '2026-11-04 00:40:45', '2026-11-04 00:40:45');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (641, 12, 1, 3, 'AVAILABLE', '2026-11-04 00:40:45', '2026-11-04 00:40:45');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (642, 12, 2, 3, 'AVAILABLE', '2026-11-04 00:40:45', '2026-11-04 00:40:45');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (643, 12, 3, 3, 'AVAILABLE', '2026-11-04 00:40:45', '2026-11-04 00:40:45');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (644, 12, 1, 4, 'AVAILABLE', '2026-11-04 00:40:45', '2026-11-04 00:40:45');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (645, 12, 2, 4, 'AVAILABLE', '2026-11-04 00:40:45', '2026-11-04 00:40:45');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (646, 12, 3, 4, 'AVAILABLE', '2026-11-04 00:40:45', '2026-11-04 00:40:45');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (647, 12, 1, 5, 'AVAILABLE', '2026-11-04 00:40:45', '2026-11-04 00:40:45');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (648, 12, 2, 5, 'AVAILABLE', '2026-11-04 00:40:45', '2026-11-04 00:40:45');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (649, 12, 3, 5, 'AVAILABLE', '2026-11-04 00:40:45', '2026-11-04 00:40:45');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (650, 12, 1, 6, 'AVAILABLE', '2026-11-04 00:40:45', '2026-11-04 00:40:45');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (651, 12, 2, 6, 'AVAILABLE', '2026-11-04 00:40:45', '2026-11-04 00:40:45');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (652, 12, 3, 6, 'AVAILABLE', '2026-11-04 00:40:45', '2026-11-04 00:40:45');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (653, 12, 1, 7, 'AVAILABLE', '2026-11-04 00:40:45', '2026-11-04 00:40:45');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (654, 12, 2, 7, 'AVAILABLE', '2026-11-04 00:40:45', '2026-11-04 00:40:45');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (655, 12, 3, 7, 'AVAILABLE', '2026-11-04 00:40:45', '2026-11-04 00:40:45');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (656, 15, 1, 1, 'AVAILABLE', '2026-11-04 00:40:45', '2026-11-04 00:40:45');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (657, 15, 2, 1, 'AVAILABLE', '2026-11-04 00:40:45', '2026-11-04 00:40:45');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (658, 15, 3, 1, 'AVAILABLE', '2026-11-04 00:40:45', '2026-11-04 00:40:45');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (659, 15, 1, 2, 'AVAILABLE', '2026-11-04 00:40:45', '2026-11-04 00:40:45');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (660, 15, 2, 2, 'AVAILABLE', '2026-11-04 00:40:45', '2026-11-04 00:40:45');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (661, 15, 3, 2, 'AVAILABLE', '2026-11-04 00:40:45', '2026-11-04 00:40:45');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (662, 15, 1, 3, 'AVAILABLE', '2026-11-04 00:40:45', '2026-11-04 00:40:45');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (663, 15, 2, 3, 'AVAILABLE', '2026-11-04 00:40:45', '2026-11-04 00:40:45');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (664, 15, 3, 3, 'AVAILABLE', '2026-11-04 00:40:45', '2026-11-04 00:40:45');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (665, 15, 1, 4, 'AVAILABLE', '2026-11-04 00:40:45', '2026-11-04 00:40:45');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (666, 15, 2, 4, 'AVAILABLE', '2026-11-04 00:40:45', '2026-11-04 00:40:45');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (667, 15, 3, 4, 'AVAILABLE', '2026-11-04 00:40:45', '2026-11-04 00:40:45');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (668, 15, 1, 5, 'AVAILABLE', '2026-11-04 00:40:45', '2026-11-04 00:40:45');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (669, 15, 2, 5, 'AVAILABLE', '2026-11-04 00:40:45', '2026-11-04 00:40:45');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (670, 15, 3, 5, 'AVAILABLE', '2026-11-04 00:40:45', '2026-11-04 00:40:45');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (671, 15, 1, 6, 'AVAILABLE', '2026-11-04 00:40:45', '2026-11-04 00:40:45');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (672, 15, 2, 6, 'AVAILABLE', '2026-11-04 00:40:45', '2026-11-04 00:40:45');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (673, 15, 3, 6, 'AVAILABLE', '2026-11-04 00:40:45', '2026-11-04 00:40:45');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (674, 15, 1, 7, 'AVAILABLE', '2026-11-04 00:40:45', '2026-11-04 00:40:45');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (675, 15, 2, 7, 'AVAILABLE', '2026-11-04 00:40:45', '2026-11-04 00:40:45');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (676, 15, 3, 7, 'AVAILABLE', '2026-11-04 00:40:45', '2026-11-04 00:40:45');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (677, 50, 1, 1, 'AVAILABLE', '2026-11-04 00:40:45', '2026-11-04 00:40:45');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (678, 50, 2, 1, 'AVAILABLE', '2026-11-04 00:40:45', '2026-11-04 00:40:45');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (679, 50, 3, 1, 'AVAILABLE', '2026-11-04 00:40:45', '2026-11-04 00:40:45');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (680, 50, 1, 2, 'AVAILABLE', '2026-11-04 00:40:45', '2026-11-04 00:40:45');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (681, 50, 2, 2, 'AVAILABLE', '2026-11-04 00:40:45', '2026-11-04 00:40:45');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (682, 50, 3, 2, 'AVAILABLE', '2026-11-04 00:40:45', '2026-11-04 00:40:45');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (683, 50, 1, 3, 'AVAILABLE', '2026-11-04 00:40:45', '2026-11-04 00:40:45');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (684, 50, 2, 3, 'AVAILABLE', '2026-11-04 00:40:45', '2026-11-04 00:40:45');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (685, 50, 3, 3, 'AVAILABLE', '2026-11-04 00:40:45', '2026-11-04 00:40:45');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (686, 50, 1, 4, 'AVAILABLE', '2026-11-04 00:40:45', '2026-11-04 00:40:45');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (687, 50, 2, 4, 'AVAILABLE', '2026-11-04 00:40:45', '2026-11-04 00:40:45');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (688, 50, 3, 4, 'AVAILABLE', '2026-11-04 00:40:45', '2026-11-04 00:40:45');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (689, 50, 1, 5, 'AVAILABLE', '2026-11-04 00:40:45', '2026-11-04 00:40:45');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (690, 50, 2, 5, 'AVAILABLE', '2026-11-04 00:40:45', '2026-11-04 00:40:45');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (691, 50, 3, 5, 'AVAILABLE', '2026-11-04 00:40:45', '2026-11-04 00:40:45');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (692, 50, 1, 6, 'AVAILABLE', '2026-11-04 00:40:45', '2026-11-04 00:40:45');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (693, 50, 2, 6, 'AVAILABLE', '2026-11-04 00:40:45', '2026-11-04 00:40:45');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (694, 50, 3, 6, 'AVAILABLE', '2026-11-04 00:40:45', '2026-11-04 00:40:45');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (695, 50, 1, 7, 'AVAILABLE', '2026-11-04 00:40:45', '2026-11-04 00:40:45');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (696, 50, 2, 7, 'AVAILABLE', '2026-11-04 00:40:45', '2026-11-04 00:40:45');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (697, 50, 3, 7, 'AVAILABLE', '2026-11-04 00:40:45', '2026-11-04 00:40:45');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (698, 51, 1, 1, 'AVAILABLE', '2026-11-04 00:40:45', '2026-11-04 00:40:45');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (699, 51, 2, 1, 'AVAILABLE', '2026-11-04 00:40:45', '2026-11-04 00:40:45');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (700, 51, 3, 1, 'AVAILABLE', '2026-11-04 00:40:45', '2026-11-04 00:40:45');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (701, 51, 1, 2, 'AVAILABLE', '2026-11-04 00:40:45', '2026-11-04 00:40:45');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (702, 51, 2, 2, 'AVAILABLE', '2026-11-04 00:40:45', '2026-11-04 00:40:45');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (703, 51, 3, 2, 'AVAILABLE', '2026-11-04 00:40:45', '2026-11-04 00:40:45');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (704, 51, 1, 3, 'AVAILABLE', '2026-11-04 00:40:45', '2026-11-04 00:40:45');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (705, 51, 2, 3, 'AVAILABLE', '2026-11-04 00:40:45', '2026-11-04 00:40:45');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (706, 51, 3, 3, 'AVAILABLE', '2026-11-04 00:40:45', '2026-11-04 00:40:45');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (707, 51, 1, 4, 'AVAILABLE', '2026-11-04 00:40:45', '2026-11-04 00:40:45');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (708, 51, 2, 4, 'AVAILABLE', '2026-11-04 00:40:45', '2026-11-04 00:40:45');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (709, 51, 3, 4, 'AVAILABLE', '2026-11-04 00:40:45', '2026-11-04 00:40:45');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (710, 51, 1, 5, 'AVAILABLE', '2026-11-04 00:40:45', '2026-11-04 00:40:45');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (711, 51, 2, 5, 'AVAILABLE', '2026-11-04 00:40:45', '2026-11-04 00:40:45');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (712, 51, 3, 5, 'AVAILABLE', '2026-11-04 00:40:45', '2026-11-04 00:40:45');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (713, 51, 1, 6, 'AVAILABLE', '2026-11-04 00:40:45', '2026-11-04 00:40:45');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (714, 51, 2, 6, 'AVAILABLE', '2026-11-04 00:40:45', '2026-11-04 00:40:45');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (715, 51, 3, 6, 'AVAILABLE', '2026-11-04 00:40:45', '2026-11-04 00:40:45');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (716, 51, 1, 7, 'AVAILABLE', '2026-11-04 00:40:45', '2026-11-04 00:40:45');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (717, 51, 2, 7, 'AVAILABLE', '2026-11-04 00:40:45', '2026-11-04 00:40:45');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (718, 51, 3, 7, 'AVAILABLE', '2026-11-04 00:40:45', '2026-11-04 00:40:45');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (719, 52, 1, 1, 'AVAILABLE', '2026-11-04 00:40:45', '2026-11-04 00:40:45');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (720, 52, 2, 1, 'AVAILABLE', '2026-11-04 00:40:45', '2026-11-04 00:40:45');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (721, 52, 3, 1, 'AVAILABLE', '2026-11-04 00:40:45', '2026-11-04 00:40:45');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (722, 52, 1, 2, 'AVAILABLE', '2026-11-04 00:40:45', '2026-11-04 00:40:45');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (723, 52, 2, 2, 'AVAILABLE', '2026-11-04 00:40:45', '2026-11-04 00:40:45');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (724, 52, 3, 2, 'AVAILABLE', '2026-11-04 00:40:45', '2026-11-04 00:40:45');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (725, 52, 1, 3, 'AVAILABLE', '2026-11-04 00:40:45', '2026-11-04 00:40:45');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (726, 52, 2, 3, 'AVAILABLE', '2026-11-04 00:40:45', '2026-11-04 00:40:45');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (727, 52, 3, 3, 'AVAILABLE', '2026-11-04 00:40:45', '2026-11-04 00:40:45');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (728, 52, 1, 4, 'AVAILABLE', '2026-11-04 00:40:45', '2026-11-04 00:40:45');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (729, 52, 2, 4, 'AVAILABLE', '2026-11-04 00:40:45', '2026-11-04 00:40:45');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (730, 52, 3, 4, 'AVAILABLE', '2026-11-04 00:40:45', '2026-11-04 00:40:45');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (731, 52, 1, 5, 'AVAILABLE', '2026-11-04 00:40:45', '2026-11-04 00:40:45');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (732, 52, 2, 5, 'AVAILABLE', '2026-11-04 00:40:45', '2026-11-04 00:40:45');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (733, 52, 3, 5, 'AVAILABLE', '2026-11-04 00:40:45', '2026-11-04 00:40:45');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (734, 52, 1, 6, 'AVAILABLE', '2026-11-04 00:40:45', '2026-11-04 00:40:45');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (735, 52, 2, 6, 'AVAILABLE', '2026-11-04 00:40:45', '2026-11-04 00:40:45');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (736, 52, 3, 6, 'AVAILABLE', '2026-11-04 00:40:45', '2026-11-04 00:40:45');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (737, 52, 1, 7, 'AVAILABLE', '2026-11-04 00:40:45', '2026-11-04 00:40:45');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (738, 52, 2, 7, 'AVAILABLE', '2026-11-04 00:40:45', '2026-11-04 00:40:45');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (739, 52, 3, 7, 'AVAILABLE', '2026-11-04 00:40:45', '2026-11-04 00:40:45');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (740, 53, 1, 1, 'AVAILABLE', '2026-11-04 00:40:45', '2026-11-04 00:40:45');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (741, 53, 2, 1, 'AVAILABLE', '2026-11-04 00:40:45', '2026-11-04 00:40:45');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (742, 53, 3, 1, 'AVAILABLE', '2026-11-04 00:40:45', '2026-11-04 00:40:45');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (743, 53, 1, 2, 'AVAILABLE', '2026-11-04 00:40:45', '2026-11-04 00:40:45');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (744, 53, 2, 2, 'AVAILABLE', '2026-11-04 00:40:45', '2026-11-04 00:40:45');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (745, 53, 3, 2, 'AVAILABLE', '2026-11-04 00:40:45', '2026-11-04 00:40:45');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (746, 53, 1, 3, 'AVAILABLE', '2026-11-04 00:40:45', '2026-11-04 00:40:45');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (747, 53, 2, 3, 'AVAILABLE', '2026-11-04 00:40:45', '2026-11-04 00:40:45');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (748, 53, 3, 3, 'AVAILABLE', '2026-11-04 00:40:45', '2026-11-04 00:40:45');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (749, 53, 1, 4, 'AVAILABLE', '2026-11-04 00:40:45', '2026-11-04 00:40:45');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (750, 53, 2, 4, 'AVAILABLE', '2026-11-04 00:40:45', '2026-11-04 00:40:45');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (751, 53, 3, 4, 'AVAILABLE', '2026-11-04 00:40:45', '2026-11-04 00:40:45');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (752, 53, 1, 5, 'AVAILABLE', '2026-11-04 00:40:45', '2026-11-04 00:40:45');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (753, 53, 2, 5, 'AVAILABLE', '2026-11-04 00:40:45', '2026-11-04 00:40:45');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (754, 53, 3, 5, 'AVAILABLE', '2026-11-04 00:40:45', '2026-11-04 00:40:45');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (755, 53, 1, 6, 'AVAILABLE', '2026-11-04 00:40:45', '2026-11-04 00:40:45');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (756, 53, 2, 6, 'AVAILABLE', '2026-11-04 00:40:45', '2026-11-04 00:40:45');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (757, 53, 3, 6, 'AVAILABLE', '2026-11-04 00:40:45', '2026-11-04 00:40:45');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (758, 53, 1, 7, 'AVAILABLE', '2026-11-04 00:40:45', '2026-11-04 00:40:45');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (759, 53, 2, 7, 'AVAILABLE', '2026-11-04 00:40:45', '2026-11-04 00:40:45');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (760, 53, 3, 7, 'AVAILABLE', '2026-11-04 00:40:45', '2026-11-04 00:40:45');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (761, 54, 1, 1, 'AVAILABLE', '2026-11-04 00:40:45', '2026-11-04 00:40:45');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (762, 54, 2, 1, 'AVAILABLE', '2026-11-04 00:40:45', '2026-11-04 00:40:45');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (763, 54, 3, 1, 'AVAILABLE', '2026-11-04 00:40:45', '2026-11-04 00:40:45');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (764, 54, 1, 2, 'AVAILABLE', '2026-11-04 00:40:45', '2026-11-04 00:40:45');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (765, 54, 2, 2, 'AVAILABLE', '2026-11-04 00:40:45', '2026-11-04 00:40:45');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (766, 54, 3, 2, 'AVAILABLE', '2026-11-04 00:40:45', '2026-11-04 00:40:45');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (767, 54, 1, 3, 'AVAILABLE', '2026-11-04 00:40:45', '2026-11-04 00:40:45');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (768, 54, 2, 3, 'AVAILABLE', '2026-11-04 00:40:45', '2026-11-04 00:40:45');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (769, 54, 3, 3, 'AVAILABLE', '2026-11-04 00:40:45', '2026-11-04 00:40:45');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (770, 54, 1, 4, 'AVAILABLE', '2026-11-04 00:40:45', '2026-11-04 00:40:45');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (771, 54, 2, 4, 'AVAILABLE', '2026-11-04 00:40:45', '2026-11-04 00:40:45');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (772, 54, 3, 4, 'AVAILABLE', '2026-11-04 00:40:45', '2026-11-04 00:40:45');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (773, 54, 1, 5, 'AVAILABLE', '2026-11-04 00:40:45', '2026-11-04 00:40:45');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (774, 54, 2, 5, 'AVAILABLE', '2026-11-04 00:40:45', '2026-11-04 00:40:45');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (775, 54, 3, 5, 'AVAILABLE', '2026-11-04 00:40:45', '2026-11-04 00:40:45');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (776, 54, 1, 6, 'AVAILABLE', '2026-11-04 00:40:45', '2026-11-04 00:40:45');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (777, 54, 2, 6, 'AVAILABLE', '2026-11-04 00:40:45', '2026-11-04 00:40:45');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (778, 54, 3, 6, 'AVAILABLE', '2026-11-04 00:40:45', '2026-11-04 00:40:45');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (779, 54, 1, 7, 'AVAILABLE', '2026-11-04 00:40:45', '2026-11-04 00:40:45');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (780, 54, 2, 7, 'AVAILABLE', '2026-11-04 00:40:45', '2026-11-04 00:40:45');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (781, 54, 3, 7, 'AVAILABLE', '2026-11-04 00:40:45', '2026-11-04 00:40:45');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (782, 55, 1, 1, 'AVAILABLE', '2026-11-04 00:40:45', '2026-11-04 00:40:45');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (783, 55, 2, 1, 'AVAILABLE', '2026-11-04 00:40:45', '2026-11-04 00:40:45');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (784, 55, 3, 1, 'AVAILABLE', '2026-11-04 00:40:45', '2026-11-04 00:40:45');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (785, 55, 1, 2, 'AVAILABLE', '2026-11-04 00:40:45', '2026-11-04 00:40:45');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (786, 55, 2, 2, 'AVAILABLE', '2026-11-04 00:40:45', '2026-11-04 00:40:45');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (787, 55, 3, 2, 'AVAILABLE', '2026-11-04 00:40:45', '2026-11-04 00:40:45');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (788, 55, 1, 3, 'AVAILABLE', '2026-11-04 00:40:45', '2026-11-04 00:40:45');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (789, 55, 2, 3, 'AVAILABLE', '2026-11-04 00:40:45', '2026-11-04 00:40:45');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (790, 55, 3, 3, 'AVAILABLE', '2026-11-04 00:40:45', '2026-11-04 00:40:45');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (791, 55, 1, 4, 'AVAILABLE', '2026-11-04 00:40:45', '2026-11-04 00:40:45');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (792, 55, 2, 4, 'AVAILABLE', '2026-11-04 00:40:45', '2026-11-04 00:40:45');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (793, 55, 3, 4, 'AVAILABLE', '2026-11-04 00:40:45', '2026-11-04 00:40:45');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (794, 55, 1, 5, 'AVAILABLE', '2026-11-04 00:40:45', '2026-11-04 00:40:45');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (795, 55, 2, 5, 'AVAILABLE', '2026-11-04 00:40:45', '2026-11-04 00:40:45');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (796, 55, 3, 5, 'AVAILABLE', '2026-11-04 00:40:45', '2026-11-04 00:40:45');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (797, 55, 1, 6, 'AVAILABLE', '2026-11-04 00:40:45', '2026-11-04 00:40:45');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (798, 55, 2, 6, 'AVAILABLE', '2026-11-04 00:40:45', '2026-11-04 00:40:45');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (799, 55, 3, 6, 'AVAILABLE', '2026-11-04 00:40:45', '2026-11-04 00:40:45');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (800, 55, 1, 7, 'AVAILABLE', '2026-11-04 00:40:45', '2026-11-04 00:40:45');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (801, 55, 2, 7, 'AVAILABLE', '2026-11-04 00:40:45', '2026-11-04 00:40:45');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (802, 55, 3, 7, 'AVAILABLE', '2026-11-04 00:40:45', '2026-11-04 00:40:45');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (803, 56, 1, 1, 'AVAILABLE', '2026-11-04 00:40:45', '2026-11-04 00:40:45');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (804, 56, 2, 1, 'AVAILABLE', '2026-11-04 00:40:45', '2026-11-04 00:40:45');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (805, 56, 3, 1, 'AVAILABLE', '2026-11-04 00:40:45', '2026-11-04 00:40:45');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (806, 56, 1, 2, 'AVAILABLE', '2026-11-04 00:40:45', '2026-11-04 00:40:45');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (807, 56, 2, 2, 'AVAILABLE', '2026-11-04 00:40:45', '2026-11-04 00:40:45');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (808, 56, 3, 2, 'AVAILABLE', '2026-11-04 00:40:45', '2026-11-04 00:40:45');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (809, 56, 1, 3, 'AVAILABLE', '2026-11-04 00:40:45', '2026-11-04 00:40:45');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (810, 56, 2, 3, 'AVAILABLE', '2026-11-04 00:40:45', '2026-11-04 00:40:45');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (811, 56, 3, 3, 'AVAILABLE', '2026-11-04 00:40:45', '2026-11-04 00:40:45');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (812, 56, 1, 4, 'AVAILABLE', '2026-11-04 00:40:45', '2026-11-04 00:40:45');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (813, 56, 2, 4, 'AVAILABLE', '2026-11-04 00:40:45', '2026-11-04 00:40:45');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (814, 56, 3, 4, 'AVAILABLE', '2026-11-04 00:40:45', '2026-11-04 00:40:45');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (815, 56, 1, 5, 'AVAILABLE', '2026-11-04 00:40:45', '2026-11-04 00:40:45');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (816, 56, 2, 5, 'AVAILABLE', '2026-11-04 00:40:45', '2026-11-04 00:40:45');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (817, 56, 3, 5, 'AVAILABLE', '2026-11-04 00:40:45', '2026-11-04 00:40:45');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (818, 56, 1, 6, 'AVAILABLE', '2026-11-04 00:40:45', '2026-11-04 00:40:45');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (819, 56, 2, 6, 'AVAILABLE', '2026-11-04 00:40:45', '2026-11-04 00:40:45');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (820, 56, 3, 6, 'AVAILABLE', '2026-11-04 00:40:45', '2026-11-04 00:40:45');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (821, 56, 1, 7, 'AVAILABLE', '2026-11-04 00:40:45', '2026-11-04 00:40:45');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (822, 56, 2, 7, 'AVAILABLE', '2026-11-04 00:40:45', '2026-11-04 00:40:45');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (823, 56, 3, 7, 'AVAILABLE', '2026-11-04 00:40:45', '2026-11-04 00:40:45');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (824, 57, 1, 1, 'AVAILABLE', '2026-11-04 00:40:45', '2026-11-04 00:40:45');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (825, 57, 2, 1, 'AVAILABLE', '2026-11-04 00:40:45', '2026-11-04 00:40:45');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (826, 57, 3, 1, 'AVAILABLE', '2026-11-04 00:40:45', '2026-11-04 00:40:45');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (827, 57, 1, 2, 'AVAILABLE', '2026-11-04 00:40:45', '2026-11-04 00:40:45');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (828, 57, 2, 2, 'AVAILABLE', '2026-11-04 00:40:45', '2026-11-04 00:40:45');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (829, 57, 3, 2, 'AVAILABLE', '2026-11-04 00:40:45', '2026-11-04 00:40:45');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (830, 57, 1, 3, 'AVAILABLE', '2026-11-04 00:40:45', '2026-11-04 00:40:45');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (831, 57, 2, 3, 'AVAILABLE', '2026-11-04 00:40:45', '2026-11-04 00:40:45');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (832, 57, 3, 3, 'AVAILABLE', '2026-11-04 00:40:45', '2026-11-04 00:40:45');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (833, 57, 1, 4, 'AVAILABLE', '2026-11-04 00:40:45', '2026-11-04 00:40:45');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (834, 57, 2, 4, 'AVAILABLE', '2026-11-04 00:40:45', '2026-11-04 00:40:45');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (835, 57, 3, 4, 'AVAILABLE', '2026-11-04 00:40:45', '2026-11-04 00:40:45');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (836, 57, 1, 5, 'AVAILABLE', '2026-11-04 00:40:45', '2026-11-04 00:40:45');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (837, 57, 2, 5, 'AVAILABLE', '2026-11-04 00:40:45', '2026-11-04 00:40:45');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (838, 57, 3, 5, 'AVAILABLE', '2026-11-04 00:40:45', '2026-11-04 00:40:45');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (839, 57, 1, 6, 'AVAILABLE', '2026-11-04 00:40:45', '2026-11-04 00:40:45');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (840, 57, 2, 6, 'AVAILABLE', '2026-11-04 00:40:45', '2026-11-04 00:40:45');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (841, 57, 3, 6, 'AVAILABLE', '2026-11-04 00:40:45', '2026-11-04 00:40:45');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (842, 57, 1, 7, 'AVAILABLE', '2026-11-04 00:40:45', '2026-11-04 00:40:45');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (843, 57, 2, 7, 'AVAILABLE', '2026-11-04 00:40:45', '2026-11-04 00:40:45');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (844, 57, 3, 7, 'AVAILABLE', '2026-11-04 00:40:45', '2026-11-04 00:40:45');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (845, 58, 1, 1, 'AVAILABLE', '2026-11-04 00:40:45', '2026-11-04 00:40:45');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (846, 58, 2, 1, 'AVAILABLE', '2026-11-04 00:40:45', '2026-11-04 00:40:45');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (847, 58, 3, 1, 'AVAILABLE', '2026-11-04 00:40:45', '2026-11-04 00:40:45');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (848, 58, 1, 2, 'AVAILABLE', '2026-11-04 00:40:45', '2026-11-04 00:40:45');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (849, 58, 2, 2, 'AVAILABLE', '2026-11-04 00:40:45', '2026-11-04 00:40:45');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (850, 58, 3, 2, 'AVAILABLE', '2026-11-04 00:40:45', '2026-11-04 00:40:45');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (851, 58, 1, 3, 'AVAILABLE', '2026-11-04 00:40:45', '2026-11-04 00:40:45');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (852, 58, 2, 3, 'AVAILABLE', '2026-11-04 00:40:45', '2026-11-04 00:40:45');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (853, 58, 3, 3, 'AVAILABLE', '2026-11-04 00:40:45', '2026-11-04 00:40:45');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (854, 58, 1, 4, 'AVAILABLE', '2026-11-04 00:40:45', '2026-11-04 00:40:45');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (855, 58, 2, 4, 'AVAILABLE', '2026-11-04 00:40:45', '2026-11-04 00:40:45');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (856, 58, 3, 4, 'AVAILABLE', '2026-11-04 00:40:45', '2026-11-04 00:40:45');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (857, 58, 1, 5, 'AVAILABLE', '2026-11-04 00:40:45', '2026-11-04 00:40:45');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (858, 58, 2, 5, 'AVAILABLE', '2026-11-04 00:40:45', '2026-11-04 00:40:45');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (859, 58, 3, 5, 'AVAILABLE', '2026-11-04 00:40:45', '2026-11-04 00:40:45');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (860, 58, 1, 6, 'AVAILABLE', '2026-11-04 00:40:45', '2026-11-04 00:40:45');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (861, 58, 2, 6, 'AVAILABLE', '2026-11-04 00:40:45', '2026-11-04 00:40:45');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (862, 58, 3, 6, 'AVAILABLE', '2026-11-04 00:40:45', '2026-11-04 00:40:45');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (863, 58, 1, 7, 'AVAILABLE', '2026-11-04 00:40:45', '2026-11-04 00:40:45');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (864, 58, 2, 7, 'AVAILABLE', '2026-11-04 00:40:45', '2026-11-04 00:40:45');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (865, 58, 3, 7, 'AVAILABLE', '2026-11-04 00:40:45', '2026-11-04 00:40:45');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (866, 59, 1, 1, 'AVAILABLE', '2026-11-04 00:40:45', '2026-11-04 00:40:45');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (867, 59, 2, 1, 'AVAILABLE', '2026-11-04 00:40:45', '2026-11-04 00:40:45');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (868, 59, 3, 1, 'AVAILABLE', '2026-11-04 00:40:45', '2026-11-04 00:40:45');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (869, 59, 1, 2, 'AVAILABLE', '2026-11-04 00:40:45', '2026-11-04 00:40:45');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (870, 59, 2, 2, 'AVAILABLE', '2026-11-04 00:40:45', '2026-11-04 00:40:45');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (871, 59, 3, 2, 'AVAILABLE', '2026-11-04 00:40:45', '2026-11-04 00:40:45');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (872, 59, 1, 3, 'AVAILABLE', '2026-11-04 00:40:45', '2026-11-04 00:40:45');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (873, 59, 2, 3, 'AVAILABLE', '2026-11-04 00:40:45', '2026-11-04 00:40:45');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (874, 59, 3, 3, 'AVAILABLE', '2026-11-04 00:40:45', '2026-11-04 00:40:45');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (875, 59, 1, 4, 'AVAILABLE', '2026-11-04 00:40:45', '2026-11-04 00:40:45');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (876, 59, 2, 4, 'AVAILABLE', '2026-11-04 00:40:45', '2026-11-04 00:40:45');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (877, 59, 3, 4, 'AVAILABLE', '2026-11-04 00:40:45', '2026-11-04 00:40:45');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (878, 59, 1, 5, 'AVAILABLE', '2026-11-04 00:40:45', '2026-11-04 00:40:45');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (879, 59, 2, 5, 'AVAILABLE', '2026-11-04 00:40:45', '2026-11-04 00:40:45');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (880, 59, 3, 5, 'AVAILABLE', '2026-11-04 00:40:45', '2026-11-04 00:40:45');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (881, 59, 1, 6, 'AVAILABLE', '2026-11-04 00:40:45', '2026-11-04 00:40:45');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (882, 59, 2, 6, 'AVAILABLE', '2026-11-04 00:40:45', '2026-11-04 00:40:45');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (883, 59, 3, 6, 'AVAILABLE', '2026-11-04 00:40:45', '2026-11-04 00:40:45');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (884, 59, 1, 7, 'AVAILABLE', '2026-11-04 00:40:45', '2026-11-04 00:40:45');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (885, 59, 2, 7, 'AVAILABLE', '2026-11-04 00:40:45', '2026-11-04 00:40:45');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (886, 59, 3, 7, 'AVAILABLE', '2026-11-04 00:40:45', '2026-11-04 00:40:45');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (887, 60, 1, 1, 'AVAILABLE', '2026-11-04 00:40:45', '2026-11-04 00:40:45');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (888, 60, 2, 1, 'AVAILABLE', '2026-11-04 00:40:45', '2026-11-04 00:40:45');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (889, 60, 3, 1, 'AVAILABLE', '2026-11-04 00:40:45', '2026-11-04 00:40:45');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (890, 60, 1, 2, 'AVAILABLE', '2026-11-04 00:40:45', '2026-11-04 00:40:45');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (891, 60, 2, 2, 'AVAILABLE', '2026-11-04 00:40:45', '2026-11-04 00:40:45');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (892, 60, 3, 2, 'AVAILABLE', '2026-11-04 00:40:45', '2026-11-04 00:40:45');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (893, 60, 1, 3, 'AVAILABLE', '2026-11-04 00:40:45', '2026-11-04 00:40:45');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (894, 60, 2, 3, 'AVAILABLE', '2026-11-04 00:40:45', '2026-11-04 00:40:45');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (895, 60, 3, 3, 'AVAILABLE', '2026-11-04 00:40:45', '2026-11-04 00:40:45');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (896, 60, 1, 4, 'AVAILABLE', '2026-11-04 00:40:45', '2026-11-04 00:40:45');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (897, 60, 2, 4, 'AVAILABLE', '2026-11-04 00:40:45', '2026-11-04 00:40:45');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (898, 60, 3, 4, 'AVAILABLE', '2026-11-04 00:40:45', '2026-11-04 00:40:45');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (899, 60, 1, 5, 'AVAILABLE', '2026-11-04 00:40:45', '2026-11-04 00:40:45');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (900, 60, 2, 5, 'AVAILABLE', '2026-11-04 00:40:45', '2026-11-04 00:40:45');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (901, 60, 3, 5, 'AVAILABLE', '2026-11-04 00:40:45', '2026-11-04 00:40:45');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (902, 60, 1, 6, 'AVAILABLE', '2026-11-04 00:40:45', '2026-11-04 00:40:45');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (903, 60, 2, 6, 'AVAILABLE', '2026-11-04 00:40:45', '2026-11-04 00:40:45');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (904, 60, 3, 6, 'AVAILABLE', '2026-11-04 00:40:45', '2026-11-04 00:40:45');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (905, 60, 1, 7, 'AVAILABLE', '2026-11-04 00:40:45', '2026-11-04 00:40:45');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (906, 60, 2, 7, 'AVAILABLE', '2026-11-04 00:40:45', '2026-11-04 00:40:45');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (907, 60, 3, 7, 'AVAILABLE', '2026-11-04 00:40:45', '2026-11-04 00:40:45');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (908, 61, 1, 1, 'AVAILABLE', '2026-11-04 00:40:45', '2026-11-04 00:40:45');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (909, 61, 2, 1, 'AVAILABLE', '2026-11-04 00:40:45', '2026-11-04 00:40:45');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (910, 61, 3, 1, 'AVAILABLE', '2026-11-04 00:40:45', '2026-11-04 00:40:45');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (911, 61, 1, 2, 'AVAILABLE', '2026-11-04 00:40:45', '2026-11-04 00:40:45');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (912, 61, 2, 2, 'AVAILABLE', '2026-11-04 00:40:45', '2026-11-04 00:40:45');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (913, 61, 3, 2, 'AVAILABLE', '2026-11-04 00:40:45', '2026-11-04 00:40:45');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (914, 61, 1, 3, 'AVAILABLE', '2026-11-04 00:40:45', '2026-11-04 00:40:45');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (915, 61, 2, 3, 'AVAILABLE', '2026-11-04 00:40:45', '2026-11-04 00:40:45');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (916, 61, 3, 3, 'AVAILABLE', '2026-11-04 00:40:45', '2026-11-04 00:40:45');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (917, 61, 1, 4, 'AVAILABLE', '2026-11-04 00:40:45', '2026-11-04 00:40:45');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (918, 61, 2, 4, 'AVAILABLE', '2026-11-04 00:40:45', '2026-11-04 00:40:45');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (919, 61, 3, 4, 'AVAILABLE', '2026-11-04 00:40:45', '2026-11-04 00:40:45');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (920, 61, 1, 5, 'AVAILABLE', '2026-11-04 00:40:45', '2026-11-04 00:40:45');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (921, 61, 2, 5, 'AVAILABLE', '2026-11-04 00:40:45', '2026-11-04 00:40:45');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (922, 61, 3, 5, 'AVAILABLE', '2026-11-04 00:40:45', '2026-11-04 00:40:45');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (923, 61, 1, 6, 'AVAILABLE', '2026-11-04 00:40:45', '2026-11-04 00:40:45');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (924, 61, 2, 6, 'AVAILABLE', '2026-11-04 00:40:45', '2026-11-04 00:40:45');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (925, 61, 3, 6, 'AVAILABLE', '2026-11-04 00:40:45', '2026-11-04 00:40:45');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (926, 61, 1, 7, 'AVAILABLE', '2026-11-04 00:40:45', '2026-11-04 00:40:45');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (927, 61, 2, 7, 'AVAILABLE', '2026-11-04 00:40:45', '2026-11-04 00:40:45');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (928, 61, 3, 7, 'AVAILABLE', '2026-11-04 00:40:45', '2026-11-04 00:40:45');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (929, 62, 1, 1, 'AVAILABLE', '2026-11-04 00:40:45', '2026-11-04 00:40:45');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (930, 62, 2, 1, 'AVAILABLE', '2026-11-04 00:40:45', '2026-11-04 00:40:45');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (931, 62, 3, 1, 'AVAILABLE', '2026-11-04 00:40:45', '2026-11-04 00:40:45');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (932, 62, 1, 2, 'AVAILABLE', '2026-11-04 00:40:45', '2026-11-04 00:40:45');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (933, 62, 2, 2, 'AVAILABLE', '2026-11-04 00:40:45', '2026-11-04 00:40:45');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (934, 62, 3, 2, 'AVAILABLE', '2026-11-04 00:40:45', '2026-11-04 00:40:45');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (935, 62, 1, 3, 'AVAILABLE', '2026-11-04 00:40:45', '2026-11-04 00:40:45');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (936, 62, 2, 3, 'AVAILABLE', '2026-11-04 00:40:45', '2026-11-04 00:40:45');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (937, 62, 3, 3, 'AVAILABLE', '2026-11-04 00:40:45', '2026-11-04 00:40:45');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (938, 62, 1, 4, 'AVAILABLE', '2026-11-04 00:40:45', '2026-11-04 00:40:45');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (939, 62, 2, 4, 'AVAILABLE', '2026-11-04 00:40:45', '2026-11-04 00:40:45');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (940, 62, 3, 4, 'AVAILABLE', '2026-11-04 00:40:45', '2026-11-04 00:40:45');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (941, 62, 1, 5, 'AVAILABLE', '2026-11-04 00:40:45', '2026-11-04 00:40:45');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (942, 62, 2, 5, 'AVAILABLE', '2026-11-04 00:40:45', '2026-11-04 00:40:45');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (943, 62, 3, 5, 'AVAILABLE', '2026-11-04 00:40:45', '2026-11-04 00:40:45');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (944, 62, 1, 6, 'AVAILABLE', '2026-11-04 00:40:45', '2026-11-04 00:40:45');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (945, 62, 2, 6, 'AVAILABLE', '2026-11-04 00:40:45', '2026-11-04 00:40:45');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (946, 62, 3, 6, 'AVAILABLE', '2026-11-04 00:40:45', '2026-11-04 00:40:45');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (947, 62, 1, 7, 'AVAILABLE', '2026-11-04 00:40:45', '2026-11-04 00:40:45');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (948, 62, 2, 7, 'AVAILABLE', '2026-11-04 00:40:45', '2026-11-04 00:40:45');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (949, 62, 3, 7, 'AVAILABLE', '2026-11-04 00:40:45', '2026-11-04 00:40:45');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (950, 63, 1, 1, 'AVAILABLE', '2026-11-04 00:40:45', '2026-11-04 00:40:45');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (951, 63, 2, 1, 'AVAILABLE', '2026-11-04 00:40:45', '2026-11-04 00:40:45');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (952, 63, 3, 1, 'AVAILABLE', '2026-11-04 00:40:45', '2026-11-04 00:40:45');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (953, 63, 1, 2, 'AVAILABLE', '2026-11-04 00:40:45', '2026-11-04 00:40:45');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (954, 63, 2, 2, 'AVAILABLE', '2026-11-04 00:40:45', '2026-11-04 00:40:45');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (955, 63, 3, 2, 'AVAILABLE', '2026-11-04 00:40:45', '2026-11-04 00:40:45');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (956, 63, 1, 3, 'AVAILABLE', '2026-11-04 00:40:45', '2026-11-04 00:40:45');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (957, 63, 2, 3, 'AVAILABLE', '2026-11-04 00:40:45', '2026-11-04 00:40:45');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (958, 63, 3, 3, 'AVAILABLE', '2026-11-04 00:40:45', '2026-11-04 00:40:45');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (959, 63, 1, 4, 'AVAILABLE', '2026-11-04 00:40:45', '2026-11-04 00:40:45');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (960, 63, 2, 4, 'AVAILABLE', '2026-11-04 00:40:45', '2026-11-04 00:40:45');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (961, 63, 3, 4, 'AVAILABLE', '2026-11-04 00:40:45', '2026-11-04 00:40:45');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (962, 63, 1, 5, 'AVAILABLE', '2026-11-04 00:40:45', '2026-11-04 00:40:45');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (963, 63, 2, 5, 'AVAILABLE', '2026-11-04 00:40:45', '2026-11-04 00:40:45');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (964, 63, 3, 5, 'AVAILABLE', '2026-11-04 00:40:45', '2026-11-04 00:40:45');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (965, 63, 1, 6, 'AVAILABLE', '2026-11-04 00:40:45', '2026-11-04 00:40:45');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (966, 63, 2, 6, 'AVAILABLE', '2026-11-04 00:40:45', '2026-11-04 00:40:45');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (967, 63, 3, 6, 'AVAILABLE', '2026-11-04 00:40:45', '2026-11-04 00:40:45');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (968, 63, 1, 7, 'AVAILABLE', '2026-11-04 00:40:45', '2026-11-04 00:40:45');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (969, 63, 2, 7, 'AVAILABLE', '2026-11-04 00:40:45', '2026-11-04 00:40:45');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (970, 63, 3, 7, 'AVAILABLE', '2026-11-04 00:40:45', '2026-11-04 00:40:45');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1084, 30, 1, 1, 'AVAILABLE', '2026-11-03 18:37:56', '2026-11-03 18:37:56');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1085, 30, 2, 1, 'AVAILABLE', '2026-11-03 18:37:56', '2026-11-03 18:37:56');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1086, 30, 3, 1, 'AVAILABLE', '2026-11-03 18:37:56', '2026-11-03 18:37:56');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1087, 30, 1, 2, 'AVAILABLE', '2026-11-03 18:37:56', '2026-11-03 18:37:56');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1088, 30, 2, 2, 'AVAILABLE', '2026-11-03 18:37:56', '2026-11-03 18:37:56');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1089, 30, 3, 2, 'UNAVAILABLE', '2026-11-03 18:37:56', '2026-11-03 18:37:56');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1090, 30, 1, 3, 'AVAILABLE', '2026-11-03 18:37:56', '2026-11-03 18:37:56');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1091, 30, 2, 3, 'UNAVAILABLE', '2026-11-03 18:37:56', '2026-11-03 18:37:56');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1092, 30, 3, 3, 'AVAILABLE', '2026-11-03 18:37:56', '2026-11-03 18:37:56');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1093, 30, 2, 4, 'AVAILABLE', '2026-11-03 18:37:56', '2026-11-03 18:37:56');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1094, 30, 3, 4, 'AVAILABLE', '2026-11-03 18:37:56', '2026-11-03 18:37:56');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1095, 30, 1, 5, 'AVAILABLE', '2026-11-03 18:37:56', '2026-11-03 18:37:56');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1096, 30, 2, 5, 'AVAILABLE', '2026-11-03 18:37:56', '2026-11-03 18:37:56');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1097, 30, 3, 5, 'AVAILABLE', '2026-11-03 18:37:56', '2026-11-03 18:37:56');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1098, 30, 1, 6, 'AVAILABLE', '2026-11-03 18:37:56', '2026-11-03 18:37:56');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1099, 30, 2, 6, 'AVAILABLE', '2026-11-03 18:37:56', '2026-11-03 18:37:56');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1100, 30, 3, 6, 'UNAVAILABLE', '2026-11-03 18:37:56', '2026-11-03 18:37:56');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1101, 30, 1, 7, 'AVAILABLE', '2026-11-03 18:37:56', '2026-11-03 18:37:56');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1102, 30, 2, 7, 'UNAVAILABLE', '2026-11-03 18:37:56', '2026-11-03 18:37:56');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1103, 30, 3, 7, 'AVAILABLE', '2026-11-03 18:37:56', '2026-11-03 18:37:56');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1104, 30, 1, 4, 'AVAILABLE', '2026-11-03 18:37:56', '2026-11-03 18:37:56');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1105, 65, 1, 1, 'AVAILABLE', '2026-11-04 06:47:34', '2026-11-04 06:47:34');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1106, 65, 2, 1, 'AVAILABLE', '2026-11-04 06:47:34', '2026-11-04 06:47:34');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1107, 65, 3, 1, 'UNAVAILABLE', '2026-11-04 06:47:34', '2026-11-04 06:47:34');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1108, 65, 2, 2, 'UNAVAILABLE', '2026-11-04 06:47:34', '2026-11-04 06:47:34');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1109, 65, 3, 2, 'AVAILABLE', '2026-11-04 06:47:34', '2026-11-04 06:47:34');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1110, 65, 1, 3, 'AVAILABLE', '2026-11-04 06:47:34', '2026-11-04 06:47:34');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1111, 65, 2, 3, 'UNAVAILABLE', '2026-11-04 06:47:34', '2026-11-04 06:47:34');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1112, 65, 3, 3, 'AVAILABLE', '2026-11-04 06:47:34', '2026-11-04 06:47:34');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1113, 65, 1, 4, 'AVAILABLE', '2026-11-04 06:47:34', '2026-11-04 06:47:34');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1114, 65, 2, 4, 'UNAVAILABLE', '2026-11-04 06:47:34', '2026-11-04 06:47:34');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1115, 65, 3, 4, 'AVAILABLE', '2026-11-04 06:47:34', '2026-11-04 06:47:34');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1116, 65, 1, 5, 'AVAILABLE', '2026-11-04 06:47:34', '2026-11-04 06:47:34');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1117, 65, 2, 5, 'AVAILABLE', '2026-11-04 06:47:34', '2026-11-04 06:47:34');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1118, 65, 3, 5, 'UNAVAILABLE', '2026-11-04 06:47:34', '2026-11-04 06:47:34');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1119, 65, 1, 6, 'AVAILABLE', '2026-11-04 06:47:34', '2026-11-04 06:47:34');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1120, 65, 2, 6, 'AVAILABLE', '2026-11-04 06:47:34', '2026-11-04 06:47:34');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1121, 65, 3, 6, 'UNAVAILABLE', '2026-11-04 06:47:34', '2026-11-04 06:47:34');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1122, 65, 1, 7, 'AVAILABLE', '2026-11-04 06:47:34', '2026-11-04 06:47:34');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1123, 65, 2, 7, 'AVAILABLE', '2026-11-04 06:47:34', '2026-11-04 06:47:34');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1124, 65, 3, 7, 'AVAILABLE', '2026-11-04 06:47:34', '2026-11-04 06:47:34');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1125, 65, 1, 2, 'AVAILABLE', '2026-11-04 06:47:34', '2026-11-04 06:47:34');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1126, 49, 1, 1, 'AVAILABLE', '2026-11-04 08:22:10', '2026-11-04 08:22:10');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1127, 49, 2, 2, 'AVAILABLE', '2026-11-04 08:22:10', '2026-11-04 08:22:10');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1128, 49, 1, 4, 'AVAILABLE', '2026-11-04 08:22:10', '2026-11-04 08:22:10');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1129, 49, 2, 6, 'AVAILABLE', '2026-11-04 08:22:10', '2026-11-04 08:22:10');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1130, 49, 1, 7, 'AVAILABLE', '2026-11-04 08:22:10', '2026-11-04 08:22:10');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1131, 49, 2, 7, 'AVAILABLE', '2026-11-04 08:22:10', '2026-11-04 08:22:10');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1132, 49, 3, 7, 'AVAILABLE', '2026-11-04 08:22:10', '2026-11-04 08:22:10');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1133, 49, 3, 6, 'AVAILABLE', '2026-11-04 08:22:10', '2026-11-04 08:22:10');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1134, 49, 2, 5, 'UNAVAILABLE', '2026-11-04 08:22:10', '2026-11-04 08:22:10');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1135, 49, 3, 5, 'UNAVAILABLE', '2026-11-04 08:22:10', '2026-11-04 08:22:10');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1136, 49, 3, 4, 'AVAILABLE', '2026-11-04 08:22:10', '2026-11-04 08:22:10');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1137, 49, 2, 4, 'UNAVAILABLE', '2026-11-04 08:22:10', '2026-11-04 08:22:10');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1138, 49, 1, 3, 'AVAILABLE', '2026-11-04 08:22:10', '2026-11-04 08:22:10');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1139, 49, 2, 3, 'UNAVAILABLE', '2026-11-04 08:22:10', '2026-11-04 08:22:10');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1140, 49, 3, 3, 'UNAVAILABLE', '2026-11-04 08:22:10', '2026-11-04 08:22:10');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1141, 49, 1, 2, 'UNAVAILABLE', '2026-11-04 08:22:10', '2026-11-04 08:22:10');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1142, 49, 3, 2, 'UNAVAILABLE', '2026-11-04 08:22:10', '2026-11-04 08:22:10');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1143, 49, 2, 1, 'AVAILABLE', '2026-11-04 08:22:10', '2026-11-04 08:22:10');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1144, 49, 3, 1, 'UNAVAILABLE', '2026-11-04 08:22:10', '2026-11-04 08:22:10');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1145, 49, 1, 5, 'AVAILABLE', '2026-11-04 08:22:10', '2026-11-04 08:22:10');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1146, 49, 1, 6, 'AVAILABLE', '2026-11-04 08:22:10', '2026-11-04 08:22:10');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1147, 66, 1, 2, 'AVAILABLE', '2026-11-08 21:19:44', '2026-11-08 21:26:55');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1148, 66, 2, 2, 'UNAVAILABLE', '2026-11-08 21:19:44', '2026-11-08 21:26:55');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1149, 66, 3, 2, 'AVAILABLE', '2026-11-08 21:19:44', '2026-11-08 21:26:55');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1150, 66, 1, 3, 'AVAILABLE', '2026-11-08 21:19:44', '2026-11-08 21:26:55');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1151, 66, 2, 3, 'UNAVAILABLE', '2026-11-08 21:19:44', '2026-11-08 21:26:55');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1152, 66, 3, 3, 'AVAILABLE', '2026-11-08 21:19:44', '2026-11-08 21:26:55');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1153, 66, 1, 4, 'AVAILABLE', '2026-11-08 21:19:44', '2026-11-08 21:26:55');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1154, 66, 2, 4, 'UNAVAILABLE', '2026-11-08 21:19:44', '2026-11-08 21:26:55');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1155, 66, 3, 4, 'AVAILABLE', '2026-11-08 21:19:44', '2026-11-08 21:26:55');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1156, 66, 1, 5, 'AVAILABLE', '2026-11-08 21:19:44', '2026-11-08 21:26:55');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1157, 66, 2, 5, 'UNAVAILABLE', '2026-11-08 21:19:44', '2026-11-08 21:26:55');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1158, 66, 3, 5, 'AVAILABLE', '2026-11-08 21:19:44', '2026-11-08 21:26:55');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1159, 66, 1, 6, 'AVAILABLE', '2026-11-08 21:19:44', '2026-11-08 21:26:55');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1160, 66, 2, 6, 'UNAVAILABLE', '2026-11-08 21:19:44', '2026-11-08 21:26:55');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1161, 66, 3, 6, 'AVAILABLE', '2026-11-08 21:19:44', '2026-11-08 21:26:55');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1162, 66, 1, 7, 'AVAILABLE', '2026-11-08 21:19:44', '2026-11-08 21:26:55');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1163, 66, 2, 7, 'UNAVAILABLE', '2026-11-08 21:19:44', '2026-11-08 21:26:55');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1164, 66, 3, 7, 'AVAILABLE', '2026-11-08 21:19:44', '2026-11-08 21:26:55');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1165, 66, 1, 8, 'AVAILABLE', '2026-11-08 21:19:44', '2026-11-08 21:26:55');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1166, 66, 2, 8, 'AVAILABLE', '2026-11-08 21:19:44', '2026-11-08 21:26:55');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1167, 66, 3, 8, 'UNAVAILABLE', '2026-11-08 21:19:44', '2026-11-08 21:26:55');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1168, 67, 1, 2, 'AVAILABLE', '2026-11-08 21:19:44', '2026-11-08 21:26:55');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1169, 67, 2, 2, 'AVAILABLE', '2026-11-08 21:19:44', '2026-11-08 21:26:55');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1170, 67, 3, 2, 'UNAVAILABLE', '2026-11-08 21:19:44', '2026-11-08 21:26:55');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1171, 67, 1, 3, 'AVAILABLE', '2026-11-08 21:19:44', '2026-11-08 21:26:55');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1172, 67, 2, 3, 'AVAILABLE', '2026-11-08 21:19:44', '2026-11-08 21:26:55');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1173, 67, 3, 3, 'UNAVAILABLE', '2026-11-08 21:19:44', '2026-11-08 21:26:55');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1174, 67, 1, 4, 'UNAVAILABLE', '2026-11-08 21:19:44', '2026-11-08 21:26:55');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1175, 67, 2, 4, 'AVAILABLE', '2026-11-08 21:19:44', '2026-11-08 21:26:55');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1176, 67, 3, 4, 'AVAILABLE', '2026-11-08 21:19:44', '2026-11-08 21:26:55');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1177, 67, 1, 5, 'AVAILABLE', '2026-11-08 21:19:44', '2026-11-08 21:26:55');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1178, 67, 2, 5, 'UNAVAILABLE', '2026-11-08 21:19:44', '2026-11-08 21:26:55');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1179, 67, 3, 5, 'AVAILABLE', '2026-11-08 21:19:44', '2026-11-08 21:26:55');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1180, 67, 1, 6, 'AVAILABLE', '2026-11-08 21:19:44', '2026-11-08 21:26:55');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1181, 67, 2, 6, 'AVAILABLE', '2026-11-08 21:19:44', '2026-11-08 21:26:55');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1182, 67, 3, 6, 'UNAVAILABLE', '2026-11-08 21:19:44', '2026-11-08 21:26:55');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1183, 67, 1, 7, 'AVAILABLE', '2026-11-08 21:19:44', '2026-11-08 21:26:55');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1184, 67, 2, 7, 'UNAVAILABLE', '2026-11-08 21:19:44', '2026-11-08 21:26:55');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1185, 67, 3, 7, 'AVAILABLE', '2026-11-08 21:19:44', '2026-11-08 21:26:55');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1186, 67, 1, 8, 'AVAILABLE', '2026-11-08 21:19:44', '2026-11-08 21:26:55');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1187, 67, 2, 8, 'AVAILABLE', '2026-11-08 21:19:44', '2026-11-08 21:26:55');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1188, 67, 3, 8, 'UNAVAILABLE', '2026-11-08 21:19:44', '2026-11-08 21:26:55');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1189, 68, 1, 2, 'UNAVAILABLE', '2026-11-08 21:19:44', '2026-11-08 21:26:55');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1190, 68, 2, 2, 'AVAILABLE', '2026-11-08 21:19:44', '2026-11-08 21:26:55');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1191, 68, 3, 2, 'AVAILABLE', '2026-11-08 21:19:44', '2026-11-08 21:26:55');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1192, 68, 1, 3, 'AVAILABLE', '2026-11-08 21:19:44', '2026-11-08 21:26:55');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1193, 68, 2, 3, 'UNAVAILABLE', '2026-11-08 21:19:44', '2026-11-08 21:26:55');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1194, 68, 3, 3, 'AVAILABLE', '2026-11-08 21:19:44', '2026-11-08 21:26:55');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1195, 68, 1, 4, 'AVAILABLE', '2026-11-08 21:19:44', '2026-11-08 21:26:55');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1196, 68, 2, 4, 'AVAILABLE', '2026-11-08 21:19:44', '2026-11-08 21:26:55');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1197, 68, 3, 4, 'UNAVAILABLE', '2026-11-08 21:19:44', '2026-11-08 21:26:55');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1198, 68, 1, 5, 'AVAILABLE', '2026-11-08 21:19:44', '2026-11-08 21:26:55');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1199, 68, 2, 5, 'UNAVAILABLE', '2026-11-08 21:19:44', '2026-11-08 21:26:55');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1200, 68, 3, 5, 'AVAILABLE', '2026-11-08 21:19:44', '2026-11-08 21:26:55');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1201, 68, 1, 6, 'AVAILABLE', '2026-11-08 21:19:44', '2026-11-08 21:26:55');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1202, 68, 2, 6, 'UNAVAILABLE', '2026-11-08 21:19:44', '2026-11-08 21:26:55');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1203, 68, 3, 6, 'AVAILABLE', '2026-11-08 21:19:44', '2026-11-08 21:26:55');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1204, 68, 1, 7, 'AVAILABLE', '2026-11-08 21:19:44', '2026-11-08 21:26:55');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1205, 68, 2, 7, 'AVAILABLE', '2026-11-08 21:19:44', '2026-11-08 21:26:55');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1206, 68, 3, 7, 'UNAVAILABLE', '2026-11-08 21:19:44', '2026-11-08 21:26:55');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1207, 68, 1, 8, 'AVAILABLE', '2026-11-08 21:19:44', '2026-11-08 21:26:55');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1208, 68, 2, 8, 'UNAVAILABLE', '2026-11-08 21:19:44', '2026-11-08 21:26:55');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1209, 68, 3, 8, 'AVAILABLE', '2026-11-08 21:19:44', '2026-11-08 21:26:55');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1210, 69, 1, 2, 'AVAILABLE', '2026-11-08 21:19:44', '2026-11-08 21:26:55');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1211, 69, 2, 2, 'AVAILABLE', '2026-11-08 21:19:44', '2026-11-08 21:26:55');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1212, 69, 3, 2, 'UNAVAILABLE', '2026-11-08 21:19:44', '2026-11-08 21:26:55');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1213, 69, 1, 3, 'AVAILABLE', '2026-11-08 21:19:44', '2026-11-08 21:26:55');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1214, 69, 2, 3, 'AVAILABLE', '2026-11-08 21:19:44', '2026-11-08 21:26:55');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1215, 69, 3, 3, 'UNAVAILABLE', '2026-11-08 21:19:44', '2026-11-08 21:26:55');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1216, 69, 1, 4, 'UNAVAILABLE', '2026-11-08 21:19:44', '2026-11-08 21:26:55');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1217, 69, 2, 4, 'AVAILABLE', '2026-11-08 21:19:44', '2026-11-08 21:26:55');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1218, 69, 3, 4, 'AVAILABLE', '2026-11-08 21:19:44', '2026-11-08 21:26:55');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1219, 69, 1, 5, 'AVAILABLE', '2026-11-08 21:19:44', '2026-11-08 21:26:55');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1220, 69, 2, 5, 'UNAVAILABLE', '2026-11-08 21:19:44', '2026-11-08 21:26:55');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1221, 69, 3, 5, 'AVAILABLE', '2026-11-08 21:19:44', '2026-11-08 21:26:55');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1222, 69, 1, 6, 'UNAVAILABLE', '2026-11-08 21:19:44', '2026-11-08 21:26:55');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1223, 69, 2, 6, 'AVAILABLE', '2026-11-08 21:19:44', '2026-11-08 21:26:55');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1224, 69, 3, 6, 'AVAILABLE', '2026-11-08 21:19:44', '2026-11-08 21:26:55');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1225, 69, 1, 7, 'AVAILABLE', '2026-11-08 21:19:44', '2026-11-08 21:26:55');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1226, 69, 2, 7, 'UNAVAILABLE', '2026-11-08 21:19:44', '2026-11-08 21:26:55');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1227, 69, 3, 7, 'AVAILABLE', '2026-11-08 21:19:44', '2026-11-08 21:26:55');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1228, 69, 1, 8, 'AVAILABLE', '2026-11-08 21:19:44', '2026-11-08 21:26:55');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1229, 69, 2, 8, 'UNAVAILABLE', '2026-11-08 21:19:44', '2026-11-08 21:26:55');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1230, 69, 3, 8, 'AVAILABLE', '2026-11-08 21:19:44', '2026-11-08 21:26:55');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1231, 70, 1, 2, 'AVAILABLE', '2026-11-08 21:19:44', '2026-11-08 21:26:55');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1232, 70, 2, 2, 'AVAILABLE', '2026-11-08 21:19:44', '2026-11-08 21:26:55');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1233, 70, 3, 2, 'UNAVAILABLE', '2026-11-08 21:19:44', '2026-11-08 21:26:55');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1234, 70, 1, 3, 'AVAILABLE', '2026-11-08 21:19:44', '2026-11-08 21:26:55');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1235, 70, 2, 3, 'AVAILABLE', '2026-11-08 21:19:44', '2026-11-08 21:26:55');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1236, 70, 3, 3, 'UNAVAILABLE', '2026-11-08 21:19:44', '2026-11-08 21:26:55');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1237, 70, 1, 4, 'AVAILABLE', '2026-11-08 21:19:44', '2026-11-08 21:26:55');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1238, 70, 2, 4, 'AVAILABLE', '2026-11-08 21:19:44', '2026-11-08 21:26:55');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1239, 70, 3, 4, 'UNAVAILABLE', '2026-11-08 21:19:44', '2026-11-08 21:26:55');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1240, 70, 1, 5, 'UNAVAILABLE', '2026-11-08 21:19:44', '2026-11-08 21:26:55');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1241, 70, 2, 5, 'AVAILABLE', '2026-11-08 21:19:44', '2026-11-08 21:26:55');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1242, 70, 3, 5, 'AVAILABLE', '2026-11-08 21:19:44', '2026-11-08 21:26:55');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1243, 70, 1, 6, 'AVAILABLE', '2026-11-08 21:19:44', '2026-11-08 21:26:55');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1244, 70, 2, 6, 'UNAVAILABLE', '2026-11-08 21:19:44', '2026-11-08 21:26:55');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1245, 70, 3, 6, 'AVAILABLE', '2026-11-08 21:19:44', '2026-11-08 21:26:55');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1246, 70, 1, 7, 'AVAILABLE', '2026-11-08 21:19:44', '2026-11-08 21:26:55');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1247, 70, 2, 7, 'AVAILABLE', '2026-11-08 21:19:44', '2026-11-08 21:26:55');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1248, 70, 3, 7, 'UNAVAILABLE', '2026-11-08 21:19:44', '2026-11-08 21:26:55');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1249, 70, 1, 8, 'AVAILABLE', '2026-11-08 21:19:44', '2026-11-08 21:26:55');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1250, 70, 2, 8, 'UNAVAILABLE', '2026-11-08 21:19:44', '2026-11-08 21:26:55');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1251, 70, 3, 8, 'AVAILABLE', '2026-11-08 21:19:44', '2026-11-08 21:26:55');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1252, 71, 1, 2, 'AVAILABLE', '2026-11-08 21:19:44', '2026-11-08 21:26:55');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1253, 71, 2, 2, 'AVAILABLE', '2026-11-08 21:19:44', '2026-11-08 21:26:55');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1254, 71, 3, 2, 'UNAVAILABLE', '2026-11-08 21:19:44', '2026-11-08 21:26:55');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1255, 71, 1, 3, 'UNAVAILABLE', '2026-11-08 21:19:44', '2026-11-08 21:26:55');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1256, 71, 2, 3, 'AVAILABLE', '2026-11-08 21:19:44', '2026-11-08 21:26:55');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1257, 71, 3, 3, 'AVAILABLE', '2026-11-08 21:19:44', '2026-11-08 21:26:55');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1258, 71, 1, 4, 'AVAILABLE', '2026-11-08 21:19:44', '2026-11-08 21:26:55');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1259, 71, 2, 4, 'AVAILABLE', '2026-11-08 21:19:44', '2026-11-08 21:26:55');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1260, 71, 3, 4, 'UNAVAILABLE', '2026-11-08 21:19:44', '2026-11-08 21:26:55');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1261, 71, 1, 5, 'UNAVAILABLE', '2026-11-08 21:19:44', '2026-11-08 21:26:55');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1262, 71, 2, 5, 'AVAILABLE', '2026-11-08 21:19:44', '2026-11-08 21:26:55');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1263, 71, 3, 5, 'AVAILABLE', '2026-11-08 21:19:44', '2026-11-08 21:26:55');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1264, 71, 1, 6, 'UNAVAILABLE', '2026-11-08 21:19:44', '2026-11-08 21:26:55');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1265, 71, 2, 6, 'AVAILABLE', '2026-11-08 21:19:44', '2026-11-08 21:26:55');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1266, 71, 3, 6, 'AVAILABLE', '2026-11-08 21:19:44', '2026-11-08 21:26:55');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1267, 71, 1, 7, 'AVAILABLE', '2026-11-08 21:19:44', '2026-11-08 21:26:55');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1268, 71, 2, 7, 'UNAVAILABLE', '2026-11-08 21:19:44', '2026-11-08 21:26:55');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1269, 71, 3, 7, 'AVAILABLE', '2026-11-08 21:19:44', '2026-11-08 21:26:55');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1270, 71, 1, 8, 'UNAVAILABLE', '2026-11-08 21:19:44', '2026-11-08 21:26:55');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1271, 71, 2, 8, 'AVAILABLE', '2026-11-08 21:19:44', '2026-11-08 21:26:55');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1272, 71, 3, 8, 'AVAILABLE', '2026-11-08 21:19:44', '2026-11-08 21:26:55');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1273, 72, 1, 2, 'UNAVAILABLE', '2026-11-08 21:19:44', '2026-11-08 21:26:55');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1274, 72, 2, 2, 'AVAILABLE', '2026-11-08 21:19:44', '2026-11-08 21:26:55');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1275, 72, 3, 2, 'AVAILABLE', '2026-11-08 21:19:44', '2026-11-08 21:26:55');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1276, 72, 1, 3, 'AVAILABLE', '2026-11-08 21:19:44', '2026-11-08 21:26:55');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1277, 72, 2, 3, 'UNAVAILABLE', '2026-11-08 21:19:44', '2026-11-08 21:26:55');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1278, 72, 3, 3, 'AVAILABLE', '2026-11-08 21:19:44', '2026-11-08 21:26:55');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1279, 72, 1, 4, 'AVAILABLE', '2026-11-08 21:19:44', '2026-11-08 21:26:55');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1280, 72, 2, 4, 'UNAVAILABLE', '2026-11-08 21:19:44', '2026-11-08 21:26:55');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1281, 72, 3, 4, 'AVAILABLE', '2026-11-08 21:19:44', '2026-11-08 21:26:55');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1282, 72, 1, 5, 'AVAILABLE', '2026-11-08 21:19:44', '2026-11-08 21:26:55');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1283, 72, 2, 5, 'AVAILABLE', '2026-11-08 21:19:44', '2026-11-08 21:26:55');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1284, 72, 3, 5, 'UNAVAILABLE', '2026-11-08 21:19:44', '2026-11-08 21:26:55');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1285, 72, 1, 6, 'AVAILABLE', '2026-11-08 21:19:44', '2026-11-08 21:26:55');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1286, 72, 2, 6, 'AVAILABLE', '2026-11-08 21:19:44', '2026-11-08 21:26:55');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1287, 72, 3, 6, 'UNAVAILABLE', '2026-11-08 21:19:44', '2026-11-08 21:26:55');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1288, 72, 1, 7, 'AVAILABLE', '2026-11-08 21:19:44', '2026-11-08 21:26:55');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1289, 72, 2, 7, 'AVAILABLE', '2026-11-08 21:19:44', '2026-11-08 21:26:55');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1290, 72, 3, 7, 'UNAVAILABLE', '2026-11-08 21:19:44', '2026-11-08 21:26:55');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1291, 72, 1, 8, 'AVAILABLE', '2026-11-08 21:19:44', '2026-11-08 21:26:55');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1292, 72, 2, 8, 'UNAVAILABLE', '2026-11-08 21:19:44', '2026-11-08 21:26:55');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1293, 72, 3, 8, 'AVAILABLE', '2026-11-08 21:19:44', '2026-11-08 21:26:55');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1294, 73, 1, 2, 'UNAVAILABLE', '2026-11-08 21:19:44', '2026-11-08 21:26:55');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1295, 73, 2, 2, 'AVAILABLE', '2026-11-08 21:19:44', '2026-11-08 21:26:55');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1296, 73, 3, 2, 'AVAILABLE', '2026-11-08 21:19:44', '2026-11-08 21:26:55');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1297, 73, 1, 3, 'UNAVAILABLE', '2026-11-08 21:19:44', '2026-11-08 21:26:55');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1298, 73, 2, 3, 'AVAILABLE', '2026-11-08 21:19:44', '2026-11-08 21:26:55');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1299, 73, 3, 3, 'AVAILABLE', '2026-11-08 21:19:44', '2026-11-08 21:26:55');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1300, 73, 1, 4, 'AVAILABLE', '2026-11-08 21:19:44', '2026-11-08 21:26:55');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1301, 73, 2, 4, 'AVAILABLE', '2026-11-08 21:19:44', '2026-11-08 21:26:55');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1302, 73, 3, 4, 'UNAVAILABLE', '2026-11-08 21:19:44', '2026-11-08 21:26:55');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1303, 73, 1, 5, 'AVAILABLE', '2026-11-08 21:19:44', '2026-11-08 21:26:55');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1304, 73, 2, 5, 'UNAVAILABLE', '2026-11-08 21:19:44', '2026-11-08 21:26:55');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1305, 73, 3, 5, 'AVAILABLE', '2026-11-08 21:19:44', '2026-11-08 21:26:55');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1306, 73, 1, 6, 'AVAILABLE', '2026-11-08 21:19:44', '2026-11-08 21:26:55');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1307, 73, 2, 6, 'AVAILABLE', '2026-11-08 21:19:44', '2026-11-08 21:26:55');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1308, 73, 3, 6, 'UNAVAILABLE', '2026-11-08 21:19:44', '2026-11-08 21:26:55');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1309, 73, 1, 7, 'AVAILABLE', '2026-11-08 21:19:44', '2026-11-08 21:26:55');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1310, 73, 2, 7, 'AVAILABLE', '2026-11-08 21:19:44', '2026-11-08 21:26:55');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1311, 73, 3, 7, 'UNAVAILABLE', '2026-11-08 21:19:44', '2026-11-08 21:26:55');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1312, 73, 1, 8, 'UNAVAILABLE', '2026-11-08 21:19:44', '2026-11-08 21:26:55');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1313, 73, 2, 8, 'AVAILABLE', '2026-11-08 21:19:44', '2026-11-08 21:26:55');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1314, 73, 3, 8, 'AVAILABLE', '2026-11-08 21:19:44', '2026-11-08 21:26:55');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1315, 74, 1, 2, 'UNAVAILABLE', '2026-11-08 21:19:44', '2026-11-08 21:26:55');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1316, 74, 2, 2, 'AVAILABLE', '2026-11-08 21:19:44', '2026-11-08 21:26:55');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1317, 74, 3, 2, 'AVAILABLE', '2026-11-08 21:19:44', '2026-11-08 21:26:55');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1318, 74, 1, 3, 'AVAILABLE', '2026-11-08 21:19:44', '2026-11-08 21:26:55');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1319, 74, 2, 3, 'AVAILABLE', '2026-11-08 21:19:44', '2026-11-08 21:26:55');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1320, 74, 3, 3, 'UNAVAILABLE', '2026-11-08 21:19:44', '2026-11-08 21:26:55');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1321, 74, 1, 4, 'AVAILABLE', '2026-11-08 21:19:44', '2026-11-08 21:26:55');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1322, 74, 2, 4, 'AVAILABLE', '2026-11-08 21:19:44', '2026-11-08 21:26:55');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1323, 74, 3, 4, 'UNAVAILABLE', '2026-11-08 21:19:44', '2026-11-08 21:26:55');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1324, 74, 1, 5, 'AVAILABLE', '2026-11-08 21:19:44', '2026-11-08 21:26:55');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1325, 74, 2, 5, 'UNAVAILABLE', '2026-11-08 21:19:44', '2026-11-08 21:26:55');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1326, 74, 3, 5, 'AVAILABLE', '2026-11-08 21:19:44', '2026-11-08 21:26:55');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1327, 74, 1, 6, 'UNAVAILABLE', '2026-11-08 21:19:44', '2026-11-08 21:26:55');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1328, 74, 2, 6, 'AVAILABLE', '2026-11-08 21:19:44', '2026-11-08 21:26:55');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1329, 74, 3, 6, 'AVAILABLE', '2026-11-08 21:19:44', '2026-11-08 21:26:55');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1330, 74, 1, 7, 'UNAVAILABLE', '2026-11-08 21:19:44', '2026-11-08 21:26:55');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1331, 74, 2, 7, 'AVAILABLE', '2026-11-08 21:19:44', '2026-11-08 21:26:55');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1332, 74, 3, 7, 'AVAILABLE', '2026-11-08 21:19:44', '2026-11-08 21:26:55');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1333, 74, 1, 8, 'AVAILABLE', '2026-11-08 21:19:44', '2026-11-08 21:26:55');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1334, 74, 2, 8, 'AVAILABLE', '2026-11-08 21:19:44', '2026-11-08 21:26:55');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1335, 74, 3, 8, 'UNAVAILABLE', '2026-11-08 21:19:44', '2026-11-08 21:26:55');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1336, 75, 1, 2, 'UNAVAILABLE', '2026-11-08 21:19:44', '2026-11-08 21:26:55');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1337, 75, 2, 2, 'AVAILABLE', '2026-11-08 21:19:44', '2026-11-08 21:26:55');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1338, 75, 3, 2, 'AVAILABLE', '2026-11-08 21:19:44', '2026-11-08 21:26:55');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1339, 75, 1, 3, 'AVAILABLE', '2026-11-08 21:19:44', '2026-11-08 21:26:55');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1340, 75, 2, 3, 'UNAVAILABLE', '2026-11-08 21:19:44', '2026-11-08 21:26:55');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1341, 75, 3, 3, 'AVAILABLE', '2026-11-08 21:19:44', '2026-11-08 21:26:55');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1342, 75, 1, 4, 'AVAILABLE', '2026-11-08 21:19:44', '2026-11-08 21:26:55');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1343, 75, 2, 4, 'AVAILABLE', '2026-11-08 21:19:44', '2026-11-08 21:26:55');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1344, 75, 3, 4, 'UNAVAILABLE', '2026-11-08 21:19:44', '2026-11-08 21:26:55');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1345, 75, 1, 5, 'AVAILABLE', '2026-11-08 21:19:44', '2026-11-08 21:26:55');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1346, 75, 2, 5, 'UNAVAILABLE', '2026-11-08 21:19:44', '2026-11-08 21:26:55');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1347, 75, 3, 5, 'AVAILABLE', '2026-11-08 21:19:44', '2026-11-08 21:26:55');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1348, 75, 1, 6, 'AVAILABLE', '2026-11-08 21:19:44', '2026-11-08 21:26:55');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1349, 75, 2, 6, 'AVAILABLE', '2026-11-08 21:19:44', '2026-11-08 21:26:55');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1350, 75, 3, 6, 'UNAVAILABLE', '2026-11-08 21:19:44', '2026-11-08 21:26:55');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1351, 75, 1, 7, 'AVAILABLE', '2026-11-08 21:19:44', '2026-11-08 21:26:55');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1352, 75, 2, 7, 'AVAILABLE', '2026-11-08 21:19:44', '2026-11-08 21:26:55');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1353, 75, 3, 7, 'UNAVAILABLE', '2026-11-08 21:19:44', '2026-11-08 21:26:55');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1354, 75, 1, 8, 'UNAVAILABLE', '2026-11-08 21:19:44', '2026-11-08 21:26:55');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1355, 75, 2, 8, 'AVAILABLE', '2026-11-08 21:19:44', '2026-11-08 21:26:55');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1356, 75, 3, 8, 'AVAILABLE', '2026-11-08 21:19:44', '2026-11-08 21:26:55');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1357, 76, 1, 2, 'AVAILABLE', '2026-11-08 21:19:44', '2026-11-08 21:26:55');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1358, 76, 2, 2, 'UNAVAILABLE', '2026-11-08 21:19:44', '2026-11-08 21:26:55');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1359, 76, 3, 2, 'AVAILABLE', '2026-11-08 21:19:44', '2026-11-08 21:26:55');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1360, 76, 1, 3, 'AVAILABLE', '2026-11-08 21:19:44', '2026-11-08 21:26:55');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1361, 76, 2, 3, 'UNAVAILABLE', '2026-11-08 21:19:44', '2026-11-08 21:26:55');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1362, 76, 3, 3, 'AVAILABLE', '2026-11-08 21:19:44', '2026-11-08 21:26:55');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1363, 76, 1, 4, 'UNAVAILABLE', '2026-11-08 21:19:44', '2026-11-08 21:26:55');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1364, 76, 2, 4, 'AVAILABLE', '2026-11-08 21:19:44', '2026-11-08 21:26:55');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1365, 76, 3, 4, 'AVAILABLE', '2026-11-08 21:19:44', '2026-11-08 21:26:55');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1366, 76, 1, 5, 'AVAILABLE', '2026-11-08 21:19:44', '2026-11-08 21:26:55');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1367, 76, 2, 5, 'UNAVAILABLE', '2026-11-08 21:19:44', '2026-11-08 21:26:55');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1368, 76, 3, 5, 'AVAILABLE', '2026-11-08 21:19:44', '2026-11-08 21:26:55');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1369, 76, 1, 6, 'AVAILABLE', '2026-11-08 21:19:44', '2026-11-08 21:26:55');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1370, 76, 2, 6, 'UNAVAILABLE', '2026-11-08 21:19:44', '2026-11-08 21:26:55');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1371, 76, 3, 6, 'AVAILABLE', '2026-11-08 21:19:44', '2026-11-08 21:26:55');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1372, 76, 1, 7, 'AVAILABLE', '2026-11-08 21:19:44', '2026-11-08 21:26:55');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1373, 76, 2, 7, 'UNAVAILABLE', '2026-11-08 21:19:44', '2026-11-08 21:26:55');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1374, 76, 3, 7, 'AVAILABLE', '2026-11-08 21:19:44', '2026-11-08 21:26:55');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1375, 76, 1, 8, 'AVAILABLE', '2026-11-08 21:19:44', '2026-11-08 21:26:55');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1376, 76, 2, 8, 'UNAVAILABLE', '2026-11-08 21:19:44', '2026-11-08 21:26:55');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1377, 76, 3, 8, 'AVAILABLE', '2026-11-08 21:19:44', '2026-11-08 21:26:55');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1378, 77, 1, 2, 'AVAILABLE', '2026-11-08 21:19:44', '2026-11-08 21:26:55');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1379, 77, 2, 2, 'UNAVAILABLE', '2026-11-08 21:19:44', '2026-11-08 21:26:55');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1380, 77, 3, 2, 'AVAILABLE', '2026-11-08 21:19:44', '2026-11-08 21:26:55');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1381, 77, 1, 3, 'UNAVAILABLE', '2026-11-08 21:19:44', '2026-11-08 21:26:55');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1382, 77, 2, 3, 'AVAILABLE', '2026-11-08 21:19:44', '2026-11-08 21:26:55');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1383, 77, 3, 3, 'AVAILABLE', '2026-11-08 21:19:44', '2026-11-08 21:26:55');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1384, 77, 1, 4, 'AVAILABLE', '2026-11-08 21:19:44', '2026-11-08 21:26:55');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1385, 77, 2, 4, 'UNAVAILABLE', '2026-11-08 21:19:44', '2026-11-08 21:26:55');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1386, 77, 3, 4, 'AVAILABLE', '2026-11-08 21:19:44', '2026-11-08 21:26:55');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1387, 77, 1, 5, 'UNAVAILABLE', '2026-11-08 21:19:44', '2026-11-08 21:26:55');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1388, 77, 2, 5, 'AVAILABLE', '2026-11-08 21:19:44', '2026-11-08 21:26:55');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1389, 77, 3, 5, 'AVAILABLE', '2026-11-08 21:19:44', '2026-11-08 21:26:55');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1390, 77, 1, 6, 'UNAVAILABLE', '2026-11-08 21:19:44', '2026-11-08 21:26:55');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1391, 77, 2, 6, 'AVAILABLE', '2026-11-08 21:19:44', '2026-11-08 21:26:55');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1392, 77, 3, 6, 'AVAILABLE', '2026-11-08 21:19:44', '2026-11-08 21:26:55');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1393, 77, 1, 7, 'UNAVAILABLE', '2026-11-08 21:19:44', '2026-11-08 21:26:55');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1394, 77, 2, 7, 'AVAILABLE', '2026-11-08 21:19:44', '2026-11-08 21:26:55');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1395, 77, 3, 7, 'AVAILABLE', '2026-11-08 21:19:44', '2026-11-08 21:26:55');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1396, 77, 1, 8, 'AVAILABLE', '2026-11-08 21:19:44', '2026-11-08 21:26:55');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1397, 77, 2, 8, 'AVAILABLE', '2026-11-08 21:19:44', '2026-11-08 21:26:55');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1398, 77, 3, 8, 'UNAVAILABLE', '2026-11-08 21:19:44', '2026-11-08 21:26:55');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1399, 78, 1, 2, 'UNAVAILABLE', '2026-11-08 21:19:44', '2026-11-08 21:26:55');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1400, 78, 2, 2, 'AVAILABLE', '2026-11-08 21:19:44', '2026-11-08 21:26:55');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1401, 78, 3, 2, 'AVAILABLE', '2026-11-08 21:19:44', '2026-11-08 21:26:55');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1402, 78, 1, 3, 'AVAILABLE', '2026-11-08 21:19:44', '2026-11-08 21:26:55');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1403, 78, 2, 3, 'UNAVAILABLE', '2026-11-08 21:19:44', '2026-11-08 21:26:55');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1404, 78, 3, 3, 'AVAILABLE', '2026-11-08 21:19:44', '2026-11-08 21:26:55');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1405, 78, 1, 4, 'AVAILABLE', '2026-11-08 21:19:44', '2026-11-08 21:26:55');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1406, 78, 2, 4, 'AVAILABLE', '2026-11-08 21:19:44', '2026-11-08 21:26:55');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1407, 78, 3, 4, 'UNAVAILABLE', '2026-11-08 21:19:44', '2026-11-08 21:26:55');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1408, 78, 1, 5, 'AVAILABLE', '2026-11-08 21:19:44', '2026-11-08 21:26:55');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1409, 78, 2, 5, 'UNAVAILABLE', '2026-11-08 21:19:44', '2026-11-08 21:26:55');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1410, 78, 3, 5, 'AVAILABLE', '2026-11-08 21:19:44', '2026-11-08 21:26:55');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1411, 78, 1, 6, 'AVAILABLE', '2026-11-08 21:19:44', '2026-11-08 21:26:55');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1412, 78, 2, 6, 'AVAILABLE', '2026-11-08 21:19:44', '2026-11-08 21:26:55');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1413, 78, 3, 6, 'UNAVAILABLE', '2026-11-08 21:19:44', '2026-11-08 21:26:55');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1414, 78, 1, 7, 'AVAILABLE', '2026-11-08 21:19:44', '2026-11-08 21:26:55');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1415, 78, 2, 7, 'UNAVAILABLE', '2026-11-08 21:19:44', '2026-11-08 21:26:55');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1416, 78, 3, 7, 'AVAILABLE', '2026-11-08 21:19:44', '2026-11-08 21:26:55');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1417, 78, 1, 8, 'AVAILABLE', '2026-11-08 21:19:44', '2026-11-08 21:26:55');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1418, 78, 2, 8, 'UNAVAILABLE', '2026-11-08 21:19:44', '2026-11-08 21:26:55');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1419, 78, 3, 8, 'AVAILABLE', '2026-11-08 21:19:44', '2026-11-08 21:26:55');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1420, 79, 1, 2, 'UNAVAILABLE', '2026-11-08 21:19:44', '2026-11-08 21:26:55');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1421, 79, 2, 2, 'AVAILABLE', '2026-11-08 21:19:44', '2026-11-08 21:26:55');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1422, 79, 3, 2, 'AVAILABLE', '2026-11-08 21:19:44', '2026-11-08 21:26:55');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1423, 79, 1, 3, 'AVAILABLE', '2026-11-08 21:19:44', '2026-11-08 21:26:55');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1424, 79, 2, 3, 'UNAVAILABLE', '2026-11-08 21:19:44', '2026-11-08 21:26:55');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1425, 79, 3, 3, 'AVAILABLE', '2026-11-08 21:19:44', '2026-11-08 21:26:55');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1426, 79, 1, 4, 'AVAILABLE', '2026-11-08 21:19:44', '2026-11-08 21:26:55');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1427, 79, 2, 4, 'UNAVAILABLE', '2026-11-08 21:19:44', '2026-11-08 21:26:55');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1428, 79, 3, 4, 'AVAILABLE', '2026-11-08 21:19:44', '2026-11-08 21:26:55');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1429, 79, 1, 5, 'AVAILABLE', '2026-11-08 21:19:44', '2026-11-08 21:26:55');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1430, 79, 2, 5, 'AVAILABLE', '2026-11-08 21:19:44', '2026-11-08 21:26:55');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1431, 79, 3, 5, 'UNAVAILABLE', '2026-11-08 21:19:44', '2026-11-08 21:26:55');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1432, 79, 1, 6, 'AVAILABLE', '2026-11-08 21:19:44', '2026-11-08 21:26:55');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1433, 79, 2, 6, 'AVAILABLE', '2026-11-08 21:19:44', '2026-11-08 21:26:55');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1434, 79, 3, 6, 'UNAVAILABLE', '2026-11-08 21:19:44', '2026-11-08 21:26:55');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1435, 79, 1, 7, 'AVAILABLE', '2026-11-08 21:19:44', '2026-11-08 21:26:55');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1436, 79, 2, 7, 'UNAVAILABLE', '2026-11-08 21:19:44', '2026-11-08 21:26:55');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1437, 79, 3, 7, 'AVAILABLE', '2026-11-08 21:19:44', '2026-11-08 21:26:55');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1438, 79, 1, 8, 'AVAILABLE', '2026-11-08 21:19:44', '2026-11-08 21:26:55');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1439, 79, 2, 8, 'AVAILABLE', '2026-11-08 21:19:44', '2026-11-08 21:26:55');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1440, 79, 3, 8, 'UNAVAILABLE', '2026-11-08 21:19:44', '2026-11-08 21:26:55');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1441, 80, 1, 2, 'AVAILABLE', '2026-11-08 21:19:44', '2026-11-08 21:26:55');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1442, 80, 2, 2, 'AVAILABLE', '2026-11-08 21:19:44', '2026-11-08 21:26:55');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1443, 80, 3, 2, 'UNAVAILABLE', '2026-11-08 21:19:44', '2026-11-08 21:26:55');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1444, 80, 1, 3, 'AVAILABLE', '2026-11-08 21:19:44', '2026-11-08 21:26:55');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1445, 80, 2, 3, 'UNAVAILABLE', '2026-11-08 21:19:44', '2026-11-08 21:26:55');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1446, 80, 3, 3, 'AVAILABLE', '2026-11-08 21:19:44', '2026-11-08 21:26:55');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1447, 80, 1, 4, 'AVAILABLE', '2026-11-08 21:19:44', '2026-11-08 21:26:55');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1448, 80, 2, 4, 'AVAILABLE', '2026-11-08 21:19:44', '2026-11-08 21:26:55');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1449, 80, 3, 4, 'UNAVAILABLE', '2026-11-08 21:19:44', '2026-11-08 21:26:55');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1450, 80, 1, 5, 'UNAVAILABLE', '2026-11-08 21:19:44', '2026-11-08 21:26:55');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1451, 80, 2, 5, 'AVAILABLE', '2026-11-08 21:19:44', '2026-11-08 21:26:55');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1452, 80, 3, 5, 'AVAILABLE', '2026-11-08 21:19:44', '2026-11-08 21:26:55');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1453, 80, 1, 6, 'AVAILABLE', '2026-11-08 21:19:44', '2026-11-08 21:26:55');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1454, 80, 2, 6, 'AVAILABLE', '2026-11-08 21:19:44', '2026-11-08 21:26:55');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1455, 80, 3, 6, 'UNAVAILABLE', '2026-11-08 21:19:44', '2026-11-08 21:26:55');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1456, 80, 1, 7, 'AVAILABLE', '2026-11-08 21:19:44', '2026-11-08 21:26:55');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1457, 80, 2, 7, 'AVAILABLE', '2026-11-08 21:19:44', '2026-11-08 21:26:55');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1458, 80, 3, 7, 'UNAVAILABLE', '2026-11-08 21:19:44', '2026-11-08 21:26:55');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1459, 80, 1, 8, 'UNAVAILABLE', '2026-11-08 21:19:44', '2026-11-08 21:26:55');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1460, 80, 2, 8, 'AVAILABLE', '2026-11-08 21:19:44', '2026-11-08 21:26:55');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1461, 80, 3, 8, 'AVAILABLE', '2026-11-08 21:19:44', '2026-11-08 21:26:55');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1462, 81, 1, 2, 'AVAILABLE', '2026-11-08 21:19:44', '2026-11-08 21:26:55');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1463, 81, 2, 2, 'UNAVAILABLE', '2026-11-08 21:19:44', '2026-11-08 21:26:55');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1464, 81, 3, 2, 'AVAILABLE', '2026-11-08 21:19:44', '2026-11-08 21:26:55');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1465, 81, 1, 3, 'AVAILABLE', '2026-11-08 21:19:44', '2026-11-08 21:26:55');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1466, 81, 2, 3, 'AVAILABLE', '2026-11-08 21:19:44', '2026-11-08 21:26:55');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1467, 81, 3, 3, 'UNAVAILABLE', '2026-11-08 21:19:44', '2026-11-08 21:26:55');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1468, 81, 1, 4, 'AVAILABLE', '2026-11-08 21:19:44', '2026-11-08 21:26:55');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1469, 81, 2, 4, 'UNAVAILABLE', '2026-11-08 21:19:44', '2026-11-08 21:26:55');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1470, 81, 3, 4, 'AVAILABLE', '2026-11-08 21:19:44', '2026-11-08 21:26:55');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1471, 81, 1, 5, 'UNAVAILABLE', '2026-11-08 21:19:44', '2026-11-08 21:26:55');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1472, 81, 2, 5, 'AVAILABLE', '2026-11-08 21:19:44', '2026-11-08 21:26:55');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1473, 81, 3, 5, 'AVAILABLE', '2026-11-08 21:19:44', '2026-11-08 21:26:55');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1474, 81, 1, 6, 'UNAVAILABLE', '2026-11-08 21:19:44', '2026-11-08 21:26:55');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1475, 81, 2, 6, 'AVAILABLE', '2026-11-08 21:19:44', '2026-11-08 21:26:55');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1476, 81, 3, 6, 'AVAILABLE', '2026-11-08 21:19:44', '2026-11-08 21:26:55');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1477, 81, 1, 7, 'AVAILABLE', '2026-11-08 21:19:44', '2026-11-08 21:26:55');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1478, 81, 2, 7, 'AVAILABLE', '2026-11-08 21:19:44', '2026-11-08 21:26:55');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1479, 81, 3, 7, 'UNAVAILABLE', '2026-11-08 21:19:44', '2026-11-08 21:26:55');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1480, 81, 1, 8, 'AVAILABLE', '2026-11-08 21:19:44', '2026-11-08 21:26:55');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1481, 81, 2, 8, 'UNAVAILABLE', '2026-11-08 21:19:44', '2026-11-08 21:26:55');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1482, 81, 3, 8, 'AVAILABLE', '2026-11-08 21:19:44', '2026-11-08 21:26:55');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1483, 82, 1, 2, 'AVAILABLE', '2026-11-08 21:19:44', '2026-11-08 21:26:55');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1484, 82, 2, 2, 'AVAILABLE', '2026-11-08 21:19:44', '2026-11-08 21:26:55');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1485, 82, 3, 2, 'UNAVAILABLE', '2026-11-08 21:19:44', '2026-11-08 21:26:55');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1486, 82, 1, 3, 'UNAVAILABLE', '2026-11-08 21:19:44', '2026-11-08 21:26:55');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1487, 82, 2, 3, 'AVAILABLE', '2026-11-08 21:19:44', '2026-11-08 21:26:55');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1488, 82, 3, 3, 'AVAILABLE', '2026-11-08 21:19:44', '2026-11-08 21:26:55');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1489, 82, 1, 4, 'AVAILABLE', '2026-11-08 21:19:44', '2026-11-08 21:26:55');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1490, 82, 2, 4, 'UNAVAILABLE', '2026-11-08 21:19:44', '2026-11-08 21:26:55');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1491, 82, 3, 4, 'AVAILABLE', '2026-11-08 21:19:44', '2026-11-08 21:26:55');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1492, 82, 1, 5, 'AVAILABLE', '2026-11-08 21:19:44', '2026-11-08 21:26:55');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1493, 82, 2, 5, 'AVAILABLE', '2026-11-08 21:19:44', '2026-11-08 21:26:55');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1494, 82, 3, 5, 'UNAVAILABLE', '2026-11-08 21:19:44', '2026-11-08 21:26:55');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1495, 82, 1, 6, 'AVAILABLE', '2026-11-08 21:19:44', '2026-11-08 21:26:55');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1496, 82, 2, 6, 'UNAVAILABLE', '2026-11-08 21:19:44', '2026-11-08 21:26:55');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1497, 82, 3, 6, 'AVAILABLE', '2026-11-08 21:19:44', '2026-11-08 21:26:55');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1498, 82, 1, 7, 'AVAILABLE', '2026-11-08 21:19:44', '2026-11-08 21:26:55');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1499, 82, 2, 7, 'AVAILABLE', '2026-11-08 21:19:44', '2026-11-08 21:26:55');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1500, 82, 3, 7, 'UNAVAILABLE', '2026-11-08 21:19:44', '2026-11-08 21:26:55');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1501, 82, 1, 8, 'UNAVAILABLE', '2026-11-08 21:19:44', '2026-11-08 21:26:55');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1502, 82, 2, 8, 'AVAILABLE', '2026-11-08 21:19:44', '2026-11-08 21:26:55');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1503, 82, 3, 8, 'AVAILABLE', '2026-11-08 21:19:44', '2026-11-08 21:26:55');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1504, 83, 1, 2, 'AVAILABLE', '2026-11-08 21:19:44', '2026-11-08 21:26:55');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1505, 83, 2, 2, 'AVAILABLE', '2026-11-08 21:19:44', '2026-11-08 21:26:55');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1506, 83, 3, 2, 'UNAVAILABLE', '2026-11-08 21:19:44', '2026-11-08 21:26:55');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1507, 83, 1, 3, 'UNAVAILABLE', '2026-11-08 21:19:44', '2026-11-08 21:26:55');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1508, 83, 2, 3, 'AVAILABLE', '2026-11-08 21:19:44', '2026-11-08 21:26:55');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1509, 83, 3, 3, 'AVAILABLE', '2026-11-08 21:19:44', '2026-11-08 21:26:55');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1510, 83, 1, 4, 'AVAILABLE', '2026-11-08 21:19:44', '2026-11-08 21:26:55');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1511, 83, 2, 4, 'UNAVAILABLE', '2026-11-08 21:19:44', '2026-11-08 21:26:55');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1512, 83, 3, 4, 'AVAILABLE', '2026-11-08 21:19:44', '2026-11-08 21:26:55');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1513, 83, 1, 5, 'UNAVAILABLE', '2026-11-08 21:19:44', '2026-11-08 21:26:55');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1514, 83, 2, 5, 'AVAILABLE', '2026-11-08 21:19:44', '2026-11-08 21:26:55');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1515, 83, 3, 5, 'AVAILABLE', '2026-11-08 21:19:44', '2026-11-08 21:26:55');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1516, 83, 1, 6, 'UNAVAILABLE', '2026-11-08 21:19:44', '2026-11-08 21:26:55');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1517, 83, 2, 6, 'AVAILABLE', '2026-11-08 21:19:44', '2026-11-08 21:26:55');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1518, 83, 3, 6, 'AVAILABLE', '2026-11-08 21:19:44', '2026-11-08 21:26:55');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1519, 83, 1, 7, 'UNAVAILABLE', '2026-11-08 21:19:44', '2026-11-08 21:26:55');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1520, 83, 2, 7, 'AVAILABLE', '2026-11-08 21:19:44', '2026-11-08 21:26:55');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1521, 83, 3, 7, 'AVAILABLE', '2026-11-08 21:19:44', '2026-11-08 21:26:55');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1522, 83, 1, 8, 'AVAILABLE', '2026-11-08 21:19:44', '2026-11-08 21:26:55');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1523, 83, 2, 8, 'AVAILABLE', '2026-11-08 21:19:44', '2026-11-08 21:26:55');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1524, 83, 3, 8, 'UNAVAILABLE', '2026-11-08 21:19:44', '2026-11-08 21:26:55');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1525, 84, 1, 2, 'AVAILABLE', '2026-11-08 21:19:44', '2026-11-08 21:26:55');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1526, 84, 2, 2, 'UNAVAILABLE', '2026-11-08 21:19:44', '2026-11-08 21:26:55');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1527, 84, 3, 2, 'AVAILABLE', '2026-11-08 21:19:44', '2026-11-08 21:26:55');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1528, 84, 1, 3, 'AVAILABLE', '2026-11-08 21:19:44', '2026-11-08 21:26:55');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1529, 84, 2, 3, 'UNAVAILABLE', '2026-11-08 21:19:44', '2026-11-08 21:26:55');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1530, 84, 3, 3, 'AVAILABLE', '2026-11-08 21:19:44', '2026-11-08 21:26:55');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1531, 84, 1, 4, 'AVAILABLE', '2026-11-08 21:19:44', '2026-11-08 21:26:55');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1532, 84, 2, 4, 'AVAILABLE', '2026-11-08 21:19:44', '2026-11-08 21:26:55');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1533, 84, 3, 4, 'UNAVAILABLE', '2026-11-08 21:19:44', '2026-11-08 21:26:55');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1534, 84, 1, 5, 'AVAILABLE', '2026-11-08 21:19:44', '2026-11-08 21:26:55');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1535, 84, 2, 5, 'AVAILABLE', '2026-11-08 21:19:44', '2026-11-08 21:26:55');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1536, 84, 3, 5, 'UNAVAILABLE', '2026-11-08 21:19:44', '2026-11-08 21:26:55');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1537, 84, 1, 6, 'UNAVAILABLE', '2026-11-08 21:19:44', '2026-11-08 21:26:55');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1538, 84, 2, 6, 'AVAILABLE', '2026-11-08 21:19:44', '2026-11-08 21:26:55');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1539, 84, 3, 6, 'AVAILABLE', '2026-11-08 21:19:44', '2026-11-08 21:26:55');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1540, 84, 1, 7, 'UNAVAILABLE', '2026-11-08 21:19:44', '2026-11-08 21:26:55');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1541, 84, 2, 7, 'AVAILABLE', '2026-11-08 21:19:44', '2026-11-08 21:26:55');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1542, 84, 3, 7, 'AVAILABLE', '2026-11-08 21:19:44', '2026-11-08 21:26:55');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1543, 84, 1, 8, 'AVAILABLE', '2026-11-08 21:19:44', '2026-11-08 21:26:55');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1544, 84, 2, 8, 'AVAILABLE', '2026-11-08 21:19:44', '2026-11-08 21:26:55');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1545, 84, 3, 8, 'UNAVAILABLE', '2026-11-08 21:19:44', '2026-11-08 21:26:55');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1546, 85, 1, 2, 'AVAILABLE', '2026-11-08 21:19:44', '2026-11-08 21:26:55');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1547, 85, 2, 2, 'UNAVAILABLE', '2026-11-08 21:19:44', '2026-11-08 21:26:55');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1548, 85, 3, 2, 'AVAILABLE', '2026-11-08 21:19:44', '2026-11-08 21:26:55');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1549, 85, 1, 3, 'UNAVAILABLE', '2026-11-08 21:19:44', '2026-11-08 21:26:55');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1550, 85, 2, 3, 'AVAILABLE', '2026-11-08 21:19:44', '2026-11-08 21:26:55');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1551, 85, 3, 3, 'AVAILABLE', '2026-11-08 21:19:44', '2026-11-08 21:26:55');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1552, 85, 1, 4, 'UNAVAILABLE', '2026-11-08 21:19:44', '2026-11-08 21:26:55');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1553, 85, 2, 4, 'AVAILABLE', '2026-11-08 21:19:44', '2026-11-08 21:26:55');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1554, 85, 3, 4, 'AVAILABLE', '2026-11-08 21:19:44', '2026-11-08 21:26:55');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1555, 85, 1, 5, 'AVAILABLE', '2026-11-08 21:19:44', '2026-11-08 21:26:55');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1556, 85, 2, 5, 'UNAVAILABLE', '2026-11-08 21:19:44', '2026-11-08 21:26:55');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1557, 85, 3, 5, 'AVAILABLE', '2026-11-08 21:19:44', '2026-11-08 21:26:55');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1558, 85, 1, 6, 'UNAVAILABLE', '2026-11-08 21:19:44', '2026-11-08 21:26:55');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1559, 85, 2, 6, 'AVAILABLE', '2026-11-08 21:19:44', '2026-11-08 21:26:55');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1560, 85, 3, 6, 'AVAILABLE', '2026-11-08 21:19:44', '2026-11-08 21:26:55');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1561, 85, 1, 7, 'AVAILABLE', '2026-11-08 21:19:44', '2026-11-08 21:26:55');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1562, 85, 2, 7, 'AVAILABLE', '2026-11-08 21:19:44', '2026-11-08 21:26:55');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1563, 85, 3, 7, 'UNAVAILABLE', '2026-11-08 21:19:44', '2026-11-08 21:26:55');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1564, 85, 1, 8, 'UNAVAILABLE', '2026-11-08 21:19:44', '2026-11-08 21:26:55');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1565, 85, 2, 8, 'AVAILABLE', '2026-11-08 21:19:44', '2026-11-08 21:26:55');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1566, 85, 3, 8, 'AVAILABLE', '2026-11-08 21:19:44', '2026-11-08 21:26:55');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1567, 86, 1, 2, 'AVAILABLE', '2026-11-08 21:19:44', '2026-11-08 21:26:55');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1568, 86, 2, 2, 'AVAILABLE', '2026-11-08 21:19:44', '2026-11-08 21:26:55');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1569, 86, 3, 2, 'UNAVAILABLE', '2026-11-08 21:19:44', '2026-11-08 21:26:55');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1570, 86, 1, 3, 'AVAILABLE', '2026-11-08 21:19:44', '2026-11-08 21:26:55');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1571, 86, 2, 3, 'UNAVAILABLE', '2026-11-08 21:19:44', '2026-11-08 21:26:55');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1572, 86, 3, 3, 'AVAILABLE', '2026-11-08 21:19:44', '2026-11-08 21:26:55');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1573, 86, 1, 4, 'AVAILABLE', '2026-11-08 21:19:44', '2026-11-08 21:26:55');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1574, 86, 2, 4, 'UNAVAILABLE', '2026-11-08 21:19:44', '2026-11-08 21:26:55');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1575, 86, 3, 4, 'AVAILABLE', '2026-11-08 21:19:44', '2026-11-08 21:26:55');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1576, 86, 1, 5, 'AVAILABLE', '2026-11-08 21:19:44', '2026-11-08 21:26:55');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1577, 86, 2, 5, 'UNAVAILABLE', '2026-11-08 21:19:44', '2026-11-08 21:26:55');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1578, 86, 3, 5, 'AVAILABLE', '2026-11-08 21:19:44', '2026-11-08 21:26:55');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1579, 86, 1, 6, 'AVAILABLE', '2026-11-08 21:19:44', '2026-11-08 21:26:55');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1580, 86, 2, 6, 'AVAILABLE', '2026-11-08 21:19:44', '2026-11-08 21:26:55');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1581, 86, 3, 6, 'UNAVAILABLE', '2026-11-08 21:19:44', '2026-11-08 21:26:55');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1582, 86, 1, 7, 'AVAILABLE', '2026-11-08 21:19:44', '2026-11-08 21:26:55');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1583, 86, 2, 7, 'UNAVAILABLE', '2026-11-08 21:19:44', '2026-11-08 21:26:55');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1584, 86, 3, 7, 'AVAILABLE', '2026-11-08 21:19:44', '2026-11-08 21:26:55');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1585, 86, 1, 8, 'AVAILABLE', '2026-11-08 21:19:44', '2026-11-08 21:26:55');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1586, 86, 2, 8, 'UNAVAILABLE', '2026-11-08 21:19:44', '2026-11-08 21:26:55');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1587, 86, 3, 8, 'AVAILABLE', '2026-11-08 21:19:44', '2026-11-08 21:26:55');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1588, 87, 1, 2, 'AVAILABLE', '2026-11-08 21:19:44', '2026-11-08 21:26:55');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1589, 87, 2, 2, 'AVAILABLE', '2026-11-08 21:19:44', '2026-11-08 21:26:55');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1590, 87, 3, 2, 'UNAVAILABLE', '2026-11-08 21:19:44', '2026-11-08 21:26:55');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1591, 87, 1, 3, 'AVAILABLE', '2026-11-08 21:19:44', '2026-11-08 21:26:55');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1592, 87, 2, 3, 'AVAILABLE', '2026-11-08 21:19:44', '2026-11-08 21:26:55');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1593, 87, 3, 3, 'UNAVAILABLE', '2026-11-08 21:19:44', '2026-11-08 21:26:55');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1594, 87, 1, 4, 'AVAILABLE', '2026-11-08 21:19:44', '2026-11-08 21:26:55');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1595, 87, 2, 4, 'UNAVAILABLE', '2026-11-08 21:19:44', '2026-11-08 21:26:55');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1596, 87, 3, 4, 'AVAILABLE', '2026-11-08 21:19:44', '2026-11-08 21:26:55');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1597, 87, 1, 5, 'AVAILABLE', '2026-11-08 21:19:44', '2026-11-08 21:26:55');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1598, 87, 2, 5, 'UNAVAILABLE', '2026-11-08 21:19:44', '2026-11-08 21:26:55');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1599, 87, 3, 5, 'AVAILABLE', '2026-11-08 21:19:44', '2026-11-08 21:26:55');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1600, 87, 1, 6, 'UNAVAILABLE', '2026-11-08 21:19:44', '2026-11-08 21:26:55');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1601, 87, 2, 6, 'AVAILABLE', '2026-11-08 21:19:44', '2026-11-08 21:26:55');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1602, 87, 3, 6, 'AVAILABLE', '2026-11-08 21:19:44', '2026-11-08 21:26:55');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1603, 87, 1, 7, 'UNAVAILABLE', '2026-11-08 21:19:44', '2026-11-08 21:26:55');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1604, 87, 2, 7, 'AVAILABLE', '2026-11-08 21:19:44', '2026-11-08 21:26:55');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1605, 87, 3, 7, 'AVAILABLE', '2026-11-08 21:19:44', '2026-11-08 21:26:55');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1606, 87, 1, 8, 'AVAILABLE', '2026-11-08 21:19:44', '2026-11-08 21:26:55');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1607, 87, 2, 8, 'UNAVAILABLE', '2026-11-08 21:19:44', '2026-11-08 21:26:55');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1608, 87, 3, 8, 'AVAILABLE', '2026-11-08 21:19:44', '2026-11-08 21:26:55');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1658, 66, 2, 1, 'UNAVAILABLE', '2026-11-08 21:29:54', '2026-11-08 21:29:54');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1659, 66, 1, 1, 'AVAILABLE', '2026-11-08 21:29:54', '2026-11-08 21:29:54');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1660, 66, 3, 1, 'AVAILABLE', '2026-11-08 21:29:54', '2026-11-08 21:29:54');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1661, 66, 3, 2, 'UNAVAILABLE', '2026-11-08 21:29:54', '2026-11-08 21:29:54');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1662, 66, 1, 2, 'AVAILABLE', '2026-11-08 21:29:54', '2026-11-08 21:29:54');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1663, 66, 2, 2, 'AVAILABLE', '2026-11-08 21:29:54', '2026-11-08 21:29:54');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1664, 66, 3, 3, 'UNAVAILABLE', '2026-11-08 21:29:54', '2026-11-08 21:29:54');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1665, 66, 2, 3, 'AVAILABLE', '2026-11-08 21:29:54', '2026-11-08 21:29:54');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1666, 66, 1, 3, 'AVAILABLE', '2026-11-08 21:29:54', '2026-11-08 21:29:54');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1667, 66, 3, 4, 'UNAVAILABLE', '2026-11-08 21:29:54', '2026-11-08 21:29:54');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1668, 66, 1, 4, 'AVAILABLE', '2026-11-08 21:29:54', '2026-11-08 21:29:54');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1669, 66, 2, 4, 'AVAILABLE', '2026-11-08 21:29:54', '2026-11-08 21:29:54');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1670, 66, 2, 5, 'UNAVAILABLE', '2026-11-08 21:29:54', '2026-11-08 21:29:54');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1671, 66, 1, 5, 'AVAILABLE', '2026-11-08 21:29:54', '2026-11-08 21:29:54');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1672, 66, 3, 5, 'AVAILABLE', '2026-11-08 21:29:54', '2026-11-08 21:29:54');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1673, 66, 3, 6, 'UNAVAILABLE', '2026-11-08 21:29:54', '2026-11-08 21:29:54');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1674, 66, 1, 6, 'AVAILABLE', '2026-11-08 21:29:54', '2026-11-08 21:29:54');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1675, 66, 2, 6, 'AVAILABLE', '2026-11-08 21:29:54', '2026-11-08 21:29:54');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1676, 66, 2, 7, 'UNAVAILABLE', '2026-11-08 21:29:54', '2026-11-08 21:29:54');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1677, 66, 3, 7, 'AVAILABLE', '2026-11-08 21:29:54', '2026-11-08 21:29:54');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1678, 66, 1, 7, 'AVAILABLE', '2026-11-08 21:29:54', '2026-11-08 21:29:54');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1679, 67, 2, 1, 'UNAVAILABLE', '2026-11-08 21:29:54', '2026-11-08 21:29:54');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1680, 67, 3, 1, 'AVAILABLE', '2026-11-08 21:29:54', '2026-11-08 21:29:54');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1681, 67, 1, 1, 'AVAILABLE', '2026-11-08 21:29:54', '2026-11-08 21:29:54');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1682, 67, 3, 2, 'UNAVAILABLE', '2026-11-08 21:29:54', '2026-11-08 21:29:54');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1683, 67, 1, 2, 'AVAILABLE', '2026-11-08 21:29:54', '2026-11-08 21:29:54');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1684, 67, 2, 2, 'AVAILABLE', '2026-11-08 21:29:54', '2026-11-08 21:29:54');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1685, 67, 2, 3, 'UNAVAILABLE', '2026-11-08 21:29:54', '2026-11-08 21:29:54');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1686, 67, 3, 3, 'AVAILABLE', '2026-11-08 21:29:54', '2026-11-08 21:29:54');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1687, 67, 1, 3, 'AVAILABLE', '2026-11-08 21:29:54', '2026-11-08 21:29:54');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1688, 67, 3, 4, 'UNAVAILABLE', '2026-11-08 21:29:54', '2026-11-08 21:29:54');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1689, 67, 2, 4, 'AVAILABLE', '2026-11-08 21:29:54', '2026-11-08 21:29:54');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1690, 67, 1, 4, 'AVAILABLE', '2026-11-08 21:29:54', '2026-11-08 21:29:54');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1691, 67, 1, 5, 'UNAVAILABLE', '2026-11-08 21:29:54', '2026-11-08 21:29:54');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1692, 67, 2, 5, 'AVAILABLE', '2026-11-08 21:29:54', '2026-11-08 21:29:54');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1693, 67, 3, 5, 'AVAILABLE', '2026-11-08 21:29:54', '2026-11-08 21:29:54');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1694, 67, 3, 6, 'UNAVAILABLE', '2026-11-08 21:29:54', '2026-11-08 21:29:54');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1695, 67, 2, 6, 'AVAILABLE', '2026-11-08 21:29:54', '2026-11-08 21:29:54');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1696, 67, 1, 6, 'AVAILABLE', '2026-11-08 21:29:54', '2026-11-08 21:29:54');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1697, 67, 2, 7, 'UNAVAILABLE', '2026-11-08 21:29:54', '2026-11-08 21:29:54');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1698, 67, 3, 7, 'AVAILABLE', '2026-11-08 21:29:54', '2026-11-08 21:29:54');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1699, 67, 1, 7, 'AVAILABLE', '2026-11-08 21:29:54', '2026-11-08 21:29:54');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1700, 68, 2, 1, 'UNAVAILABLE', '2026-11-08 21:29:54', '2026-11-08 21:29:54');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1701, 68, 1, 1, 'AVAILABLE', '2026-11-08 21:29:54', '2026-11-08 21:29:54');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1702, 68, 3, 1, 'AVAILABLE', '2026-11-08 21:29:54', '2026-11-08 21:29:54');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1703, 68, 2, 2, 'UNAVAILABLE', '2026-11-08 21:29:54', '2026-11-08 21:29:54');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1704, 68, 3, 2, 'AVAILABLE', '2026-11-08 21:29:54', '2026-11-08 21:29:54');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1705, 68, 1, 2, 'AVAILABLE', '2026-11-08 21:29:54', '2026-11-08 21:29:54');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1706, 68, 3, 3, 'UNAVAILABLE', '2026-11-08 21:29:54', '2026-11-08 21:29:54');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1707, 68, 2, 3, 'AVAILABLE', '2026-11-08 21:29:54', '2026-11-08 21:29:54');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1708, 68, 1, 3, 'AVAILABLE', '2026-11-08 21:29:54', '2026-11-08 21:29:54');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1709, 68, 3, 4, 'UNAVAILABLE', '2026-11-08 21:29:54', '2026-11-08 21:29:54');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1710, 68, 2, 4, 'AVAILABLE', '2026-11-08 21:29:54', '2026-11-08 21:29:54');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1711, 68, 1, 4, 'AVAILABLE', '2026-11-08 21:29:54', '2026-11-08 21:29:54');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1712, 68, 1, 5, 'UNAVAILABLE', '2026-11-08 21:29:54', '2026-11-08 21:29:54');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1713, 68, 2, 5, 'AVAILABLE', '2026-11-08 21:29:54', '2026-11-08 21:29:54');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1714, 68, 3, 5, 'AVAILABLE', '2026-11-08 21:29:54', '2026-11-08 21:29:54');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1715, 68, 1, 6, 'UNAVAILABLE', '2026-11-08 21:29:54', '2026-11-08 21:29:54');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1716, 68, 3, 6, 'AVAILABLE', '2026-11-08 21:29:54', '2026-11-08 21:29:54');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1717, 68, 2, 6, 'AVAILABLE', '2026-11-08 21:29:54', '2026-11-08 21:29:54');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1718, 68, 2, 7, 'UNAVAILABLE', '2026-11-08 21:29:54', '2026-11-08 21:29:54');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1719, 68, 3, 7, 'AVAILABLE', '2026-11-08 21:29:54', '2026-11-08 21:29:54');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1720, 68, 1, 7, 'AVAILABLE', '2026-11-08 21:29:54', '2026-11-08 21:29:54');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1721, 69, 1, 1, 'UNAVAILABLE', '2026-11-08 21:29:54', '2026-11-08 21:29:54');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1722, 69, 2, 1, 'AVAILABLE', '2026-11-08 21:29:54', '2026-11-08 21:29:54');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1723, 69, 3, 1, 'AVAILABLE', '2026-11-08 21:29:54', '2026-11-08 21:29:54');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1724, 69, 3, 2, 'UNAVAILABLE', '2026-11-08 21:29:54', '2026-11-08 21:29:54');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1725, 69, 2, 2, 'AVAILABLE', '2026-11-08 21:29:54', '2026-11-08 21:29:54');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1726, 69, 1, 2, 'AVAILABLE', '2026-11-08 21:29:54', '2026-11-08 21:29:54');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1727, 69, 1, 3, 'UNAVAILABLE', '2026-11-08 21:29:54', '2026-11-08 21:29:54');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1728, 69, 3, 3, 'AVAILABLE', '2026-11-08 21:29:54', '2026-11-08 21:29:54');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1729, 69, 2, 3, 'AVAILABLE', '2026-11-08 21:29:54', '2026-11-08 21:29:54');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1730, 69, 2, 4, 'UNAVAILABLE', '2026-11-08 21:29:54', '2026-11-08 21:29:54');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1731, 69, 3, 4, 'AVAILABLE', '2026-11-08 21:29:54', '2026-11-08 21:29:54');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1732, 69, 1, 4, 'AVAILABLE', '2026-11-08 21:29:54', '2026-11-08 21:29:54');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1733, 69, 2, 5, 'UNAVAILABLE', '2026-11-08 21:29:54', '2026-11-08 21:29:54');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1734, 69, 3, 5, 'AVAILABLE', '2026-11-08 21:29:54', '2026-11-08 21:29:54');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1735, 69, 1, 5, 'AVAILABLE', '2026-11-08 21:29:54', '2026-11-08 21:29:54');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1736, 69, 3, 6, 'UNAVAILABLE', '2026-11-08 21:29:54', '2026-11-08 21:29:54');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1737, 69, 2, 6, 'AVAILABLE', '2026-11-08 21:29:54', '2026-11-08 21:29:54');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1738, 69, 1, 6, 'AVAILABLE', '2026-11-08 21:29:54', '2026-11-08 21:29:54');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1739, 69, 3, 7, 'UNAVAILABLE', '2026-11-08 21:29:54', '2026-11-08 21:29:54');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1740, 69, 2, 7, 'AVAILABLE', '2026-11-08 21:29:54', '2026-11-08 21:29:54');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1741, 69, 1, 7, 'AVAILABLE', '2026-11-08 21:29:54', '2026-11-08 21:29:54');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1742, 70, 3, 1, 'UNAVAILABLE', '2026-11-08 21:29:54', '2026-11-08 21:29:54');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1743, 70, 1, 1, 'AVAILABLE', '2026-11-08 21:29:54', '2026-11-08 21:29:54');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1744, 70, 2, 1, 'AVAILABLE', '2026-11-08 21:29:54', '2026-11-08 21:29:54');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1745, 70, 2, 2, 'UNAVAILABLE', '2026-11-08 21:29:54', '2026-11-08 21:29:54');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1746, 70, 3, 2, 'AVAILABLE', '2026-11-08 21:29:54', '2026-11-08 21:29:54');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1747, 70, 1, 2, 'AVAILABLE', '2026-11-08 21:29:54', '2026-11-08 21:29:54');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1748, 70, 1, 3, 'UNAVAILABLE', '2026-11-08 21:29:54', '2026-11-08 21:29:54');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1749, 70, 3, 3, 'AVAILABLE', '2026-11-08 21:29:54', '2026-11-08 21:29:54');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1750, 70, 2, 3, 'AVAILABLE', '2026-11-08 21:29:54', '2026-11-08 21:29:54');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1751, 70, 3, 4, 'UNAVAILABLE', '2026-11-08 21:29:54', '2026-11-08 21:29:54');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1752, 70, 2, 4, 'AVAILABLE', '2026-11-08 21:29:54', '2026-11-08 21:29:54');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1753, 70, 1, 4, 'AVAILABLE', '2026-11-08 21:29:54', '2026-11-08 21:29:54');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1754, 70, 2, 5, 'UNAVAILABLE', '2026-11-08 21:29:54', '2026-11-08 21:29:54');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1755, 70, 3, 5, 'AVAILABLE', '2026-11-08 21:29:54', '2026-11-08 21:29:54');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1756, 70, 1, 5, 'AVAILABLE', '2026-11-08 21:29:54', '2026-11-08 21:29:54');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1757, 70, 2, 6, 'UNAVAILABLE', '2026-11-08 21:29:54', '2026-11-08 21:29:54');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1758, 70, 3, 6, 'AVAILABLE', '2026-11-08 21:29:54', '2026-11-08 21:29:54');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1759, 70, 1, 6, 'AVAILABLE', '2026-11-08 21:29:54', '2026-11-08 21:29:54');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1760, 70, 2, 7, 'UNAVAILABLE', '2026-11-08 21:29:54', '2026-11-08 21:29:54');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1761, 70, 3, 7, 'AVAILABLE', '2026-11-08 21:29:54', '2026-11-08 21:29:54');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1762, 70, 1, 7, 'AVAILABLE', '2026-11-08 21:29:54', '2026-11-08 21:29:54');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1763, 71, 3, 1, 'UNAVAILABLE', '2026-11-08 21:29:54', '2026-11-08 21:29:54');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1764, 71, 1, 1, 'AVAILABLE', '2026-11-08 21:29:54', '2026-11-08 21:29:54');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1765, 71, 2, 1, 'AVAILABLE', '2026-11-08 21:29:54', '2026-11-08 21:29:54');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1766, 71, 3, 2, 'UNAVAILABLE', '2026-11-08 21:29:54', '2026-11-08 21:29:54');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1767, 71, 1, 2, 'AVAILABLE', '2026-11-08 21:29:54', '2026-11-08 21:29:54');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1768, 71, 2, 2, 'AVAILABLE', '2026-11-08 21:29:54', '2026-11-08 21:29:54');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1769, 71, 2, 3, 'UNAVAILABLE', '2026-11-08 21:29:54', '2026-11-08 21:29:54');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1770, 71, 1, 3, 'AVAILABLE', '2026-11-08 21:29:54', '2026-11-08 21:29:54');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1771, 71, 3, 3, 'AVAILABLE', '2026-11-08 21:29:54', '2026-11-08 21:29:54');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1772, 71, 2, 4, 'UNAVAILABLE', '2026-11-08 21:29:54', '2026-11-08 21:29:54');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1773, 71, 1, 4, 'AVAILABLE', '2026-11-08 21:29:54', '2026-11-08 21:29:54');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1774, 71, 3, 4, 'AVAILABLE', '2026-11-08 21:29:54', '2026-11-08 21:29:54');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1775, 71, 3, 5, 'UNAVAILABLE', '2026-11-08 21:29:54', '2026-11-08 21:29:54');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1776, 71, 1, 5, 'AVAILABLE', '2026-11-08 21:29:54', '2026-11-08 21:29:54');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1777, 71, 2, 5, 'AVAILABLE', '2026-11-08 21:29:54', '2026-11-08 21:29:54');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1778, 71, 1, 6, 'UNAVAILABLE', '2026-11-08 21:29:54', '2026-11-08 21:29:54');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1779, 71, 3, 6, 'AVAILABLE', '2026-11-08 21:29:54', '2026-11-08 21:29:54');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1780, 71, 2, 6, 'AVAILABLE', '2026-11-08 21:29:54', '2026-11-08 21:29:54');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1781, 71, 3, 7, 'UNAVAILABLE', '2026-11-08 21:29:54', '2026-11-08 21:29:54');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1782, 71, 1, 7, 'AVAILABLE', '2026-11-08 21:29:54', '2026-11-08 21:29:54');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1783, 71, 2, 7, 'AVAILABLE', '2026-11-08 21:29:54', '2026-11-08 21:29:54');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1784, 72, 2, 1, 'UNAVAILABLE', '2026-11-08 21:29:54', '2026-11-08 21:29:54');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1785, 72, 1, 1, 'AVAILABLE', '2026-11-08 21:29:54', '2026-11-08 21:29:54');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1786, 72, 3, 1, 'AVAILABLE', '2026-11-08 21:29:54', '2026-11-08 21:29:54');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1787, 72, 2, 2, 'UNAVAILABLE', '2026-11-08 21:29:54', '2026-11-08 21:29:54');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1788, 72, 3, 2, 'AVAILABLE', '2026-11-08 21:29:54', '2026-11-08 21:29:54');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1789, 72, 1, 2, 'AVAILABLE', '2026-11-08 21:29:54', '2026-11-08 21:29:54');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1790, 72, 2, 3, 'UNAVAILABLE', '2026-11-08 21:29:54', '2026-11-08 21:29:54');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1791, 72, 1, 3, 'AVAILABLE', '2026-11-08 21:29:54', '2026-11-08 21:29:54');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1792, 72, 3, 3, 'AVAILABLE', '2026-11-08 21:29:54', '2026-11-08 21:29:54');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1793, 72, 3, 4, 'UNAVAILABLE', '2026-11-08 21:29:54', '2026-11-08 21:29:54');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1794, 72, 1, 4, 'AVAILABLE', '2026-11-08 21:29:54', '2026-11-08 21:29:54');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1795, 72, 2, 4, 'AVAILABLE', '2026-11-08 21:29:54', '2026-11-08 21:29:54');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1796, 72, 1, 5, 'UNAVAILABLE', '2026-11-08 21:29:54', '2026-11-08 21:29:54');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1797, 72, 3, 5, 'AVAILABLE', '2026-11-08 21:29:54', '2026-11-08 21:29:54');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1798, 72, 2, 5, 'AVAILABLE', '2026-11-08 21:29:54', '2026-11-08 21:29:54');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1799, 72, 2, 6, 'UNAVAILABLE', '2026-11-08 21:29:54', '2026-11-08 21:29:54');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1800, 72, 3, 6, 'AVAILABLE', '2026-11-08 21:29:54', '2026-11-08 21:29:54');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1801, 72, 1, 6, 'AVAILABLE', '2026-11-08 21:29:54', '2026-11-08 21:29:54');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1802, 72, 2, 7, 'UNAVAILABLE', '2026-11-08 21:29:54', '2026-11-08 21:29:54');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1803, 72, 1, 7, 'AVAILABLE', '2026-11-08 21:29:54', '2026-11-08 21:29:54');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1804, 72, 3, 7, 'AVAILABLE', '2026-11-08 21:29:54', '2026-11-08 21:29:54');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1805, 73, 2, 1, 'UNAVAILABLE', '2026-11-08 21:29:54', '2026-11-08 21:29:54');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1806, 73, 1, 1, 'AVAILABLE', '2026-11-08 21:29:54', '2026-11-08 21:29:54');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1807, 73, 3, 1, 'AVAILABLE', '2026-11-08 21:29:54', '2026-11-08 21:29:54');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1808, 73, 2, 2, 'UNAVAILABLE', '2026-11-08 21:29:54', '2026-11-08 21:29:54');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1809, 73, 1, 2, 'AVAILABLE', '2026-11-08 21:29:54', '2026-11-08 21:29:54');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1810, 73, 3, 2, 'AVAILABLE', '2026-11-08 21:29:54', '2026-11-08 21:29:54');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1811, 73, 3, 3, 'UNAVAILABLE', '2026-11-08 21:29:54', '2026-11-08 21:29:54');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1812, 73, 1, 3, 'AVAILABLE', '2026-11-08 21:29:54', '2026-11-08 21:29:54');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1813, 73, 2, 3, 'AVAILABLE', '2026-11-08 21:29:54', '2026-11-08 21:29:54');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1814, 73, 1, 4, 'UNAVAILABLE', '2026-11-08 21:29:54', '2026-11-08 21:29:54');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1815, 73, 2, 4, 'AVAILABLE', '2026-11-08 21:29:54', '2026-11-08 21:29:54');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1816, 73, 3, 4, 'AVAILABLE', '2026-11-08 21:29:54', '2026-11-08 21:29:54');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1817, 73, 2, 5, 'UNAVAILABLE', '2026-11-08 21:29:54', '2026-11-08 21:29:54');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1818, 73, 3, 5, 'AVAILABLE', '2026-11-08 21:29:54', '2026-11-08 21:29:54');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1819, 73, 1, 5, 'AVAILABLE', '2026-11-08 21:29:54', '2026-11-08 21:29:54');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1820, 73, 3, 6, 'UNAVAILABLE', '2026-11-08 21:29:54', '2026-11-08 21:29:54');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1821, 73, 1, 6, 'AVAILABLE', '2026-11-08 21:29:54', '2026-11-08 21:29:54');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1822, 73, 2, 6, 'AVAILABLE', '2026-11-08 21:29:54', '2026-11-08 21:29:54');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1823, 73, 2, 7, 'UNAVAILABLE', '2026-11-08 21:29:54', '2026-11-08 21:29:54');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1824, 73, 1, 7, 'AVAILABLE', '2026-11-08 21:29:54', '2026-11-08 21:29:54');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1825, 73, 3, 7, 'AVAILABLE', '2026-11-08 21:29:54', '2026-11-08 21:29:54');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1826, 74, 1, 1, 'UNAVAILABLE', '2026-11-08 21:29:54', '2026-11-08 21:29:54');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1827, 74, 2, 1, 'AVAILABLE', '2026-11-08 21:29:54', '2026-11-08 21:29:54');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1828, 74, 3, 1, 'AVAILABLE', '2026-11-08 21:29:54', '2026-11-08 21:29:54');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1829, 74, 2, 2, 'UNAVAILABLE', '2026-11-08 21:29:54', '2026-11-08 21:29:54');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1830, 74, 3, 2, 'AVAILABLE', '2026-11-08 21:29:54', '2026-11-08 21:29:54');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1831, 74, 1, 2, 'AVAILABLE', '2026-11-08 21:29:54', '2026-11-08 21:29:54');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1832, 74, 2, 3, 'UNAVAILABLE', '2026-11-08 21:29:54', '2026-11-08 21:29:54');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1833, 74, 1, 3, 'AVAILABLE', '2026-11-08 21:29:54', '2026-11-08 21:29:54');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1834, 74, 3, 3, 'AVAILABLE', '2026-11-08 21:29:54', '2026-11-08 21:29:54');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1835, 74, 2, 4, 'UNAVAILABLE', '2026-11-08 21:29:54', '2026-11-08 21:29:54');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1836, 74, 3, 4, 'AVAILABLE', '2026-11-08 21:29:54', '2026-11-08 21:29:54');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1837, 74, 1, 4, 'AVAILABLE', '2026-11-08 21:29:54', '2026-11-08 21:29:54');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1838, 74, 2, 5, 'UNAVAILABLE', '2026-11-08 21:29:54', '2026-11-08 21:29:54');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1839, 74, 3, 5, 'AVAILABLE', '2026-11-08 21:29:54', '2026-11-08 21:29:54');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1840, 74, 1, 5, 'AVAILABLE', '2026-11-08 21:29:54', '2026-11-08 21:29:54');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1841, 74, 2, 6, 'UNAVAILABLE', '2026-11-08 21:29:54', '2026-11-08 21:29:54');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1842, 74, 3, 6, 'AVAILABLE', '2026-11-08 21:29:54', '2026-11-08 21:29:54');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1843, 74, 1, 6, 'AVAILABLE', '2026-11-08 21:29:54', '2026-11-08 21:29:54');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1844, 74, 3, 7, 'UNAVAILABLE', '2026-11-08 21:29:54', '2026-11-08 21:29:54');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1845, 74, 2, 7, 'AVAILABLE', '2026-11-08 21:29:54', '2026-11-08 21:29:54');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1846, 74, 1, 7, 'AVAILABLE', '2026-11-08 21:29:54', '2026-11-08 21:29:54');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1847, 75, 2, 1, 'UNAVAILABLE', '2026-11-08 21:29:54', '2026-11-08 21:29:54');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1848, 75, 3, 1, 'AVAILABLE', '2026-11-08 21:29:54', '2026-11-08 21:29:54');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1849, 75, 1, 1, 'AVAILABLE', '2026-11-08 21:29:54', '2026-11-08 21:29:54');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1850, 75, 1, 2, 'UNAVAILABLE', '2026-11-08 21:29:54', '2026-11-08 21:29:54');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1851, 75, 3, 2, 'AVAILABLE', '2026-11-08 21:29:54', '2026-11-08 21:29:54');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1852, 75, 2, 2, 'AVAILABLE', '2026-11-08 21:29:54', '2026-11-08 21:29:54');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1853, 75, 1, 3, 'UNAVAILABLE', '2026-11-08 21:29:54', '2026-11-08 21:29:54');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1854, 75, 2, 3, 'AVAILABLE', '2026-11-08 21:29:54', '2026-11-08 21:29:54');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1855, 75, 3, 3, 'AVAILABLE', '2026-11-08 21:29:54', '2026-11-08 21:29:54');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1856, 75, 2, 4, 'UNAVAILABLE', '2026-11-08 21:29:54', '2026-11-08 21:29:54');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1857, 75, 1, 4, 'AVAILABLE', '2026-11-08 21:29:54', '2026-11-08 21:29:54');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1858, 75, 3, 4, 'AVAILABLE', '2026-11-08 21:29:54', '2026-11-08 21:29:54');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1859, 75, 2, 5, 'UNAVAILABLE', '2026-11-08 21:29:54', '2026-11-08 21:29:54');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1860, 75, 3, 5, 'AVAILABLE', '2026-11-08 21:29:54', '2026-11-08 21:29:54');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1861, 75, 1, 5, 'AVAILABLE', '2026-11-08 21:29:54', '2026-11-08 21:29:54');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1862, 75, 1, 6, 'UNAVAILABLE', '2026-11-08 21:29:54', '2026-11-08 21:29:54');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1863, 75, 3, 6, 'AVAILABLE', '2026-11-08 21:29:54', '2026-11-08 21:29:54');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1864, 75, 2, 6, 'AVAILABLE', '2026-11-08 21:29:54', '2026-11-08 21:29:54');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1865, 75, 2, 7, 'UNAVAILABLE', '2026-11-08 21:29:54', '2026-11-08 21:29:54');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1866, 75, 1, 7, 'AVAILABLE', '2026-11-08 21:29:54', '2026-11-08 21:29:54');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1867, 75, 3, 7, 'AVAILABLE', '2026-11-08 21:29:54', '2026-11-08 21:29:54');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1868, 76, 1, 1, 'UNAVAILABLE', '2026-11-08 21:29:54', '2026-11-08 21:29:54');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1869, 76, 2, 1, 'AVAILABLE', '2026-11-08 21:29:54', '2026-11-08 21:29:54');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1870, 76, 3, 1, 'AVAILABLE', '2026-11-08 21:29:54', '2026-11-08 21:29:54');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1871, 76, 2, 2, 'UNAVAILABLE', '2026-11-08 21:29:54', '2026-11-08 21:29:54');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1872, 76, 3, 2, 'AVAILABLE', '2026-11-08 21:29:54', '2026-11-08 21:29:54');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1873, 76, 1, 2, 'AVAILABLE', '2026-11-08 21:29:54', '2026-11-08 21:29:54');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1874, 76, 1, 3, 'UNAVAILABLE', '2026-11-08 21:29:54', '2026-11-08 21:29:54');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1875, 76, 3, 3, 'AVAILABLE', '2026-11-08 21:29:54', '2026-11-08 21:29:54');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1876, 76, 2, 3, 'AVAILABLE', '2026-11-08 21:29:54', '2026-11-08 21:29:54');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1877, 76, 1, 4, 'UNAVAILABLE', '2026-11-08 21:29:54', '2026-11-08 21:29:54');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1878, 76, 3, 4, 'AVAILABLE', '2026-11-08 21:29:54', '2026-11-08 21:29:54');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1879, 76, 2, 4, 'AVAILABLE', '2026-11-08 21:29:54', '2026-11-08 21:29:54');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1880, 76, 2, 5, 'UNAVAILABLE', '2026-11-08 21:29:54', '2026-11-08 21:29:54');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1881, 76, 1, 5, 'AVAILABLE', '2026-11-08 21:29:54', '2026-11-08 21:29:54');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1882, 76, 3, 5, 'AVAILABLE', '2026-11-08 21:29:54', '2026-11-08 21:29:54');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1883, 76, 1, 6, 'UNAVAILABLE', '2026-11-08 21:29:54', '2026-11-08 21:29:54');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1884, 76, 2, 6, 'AVAILABLE', '2026-11-08 21:29:54', '2026-11-08 21:29:54');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1885, 76, 3, 6, 'AVAILABLE', '2026-11-08 21:29:54', '2026-11-08 21:29:54');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1886, 76, 2, 7, 'UNAVAILABLE', '2026-11-08 21:29:54', '2026-11-08 21:29:54');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1887, 76, 3, 7, 'AVAILABLE', '2026-11-08 21:29:54', '2026-11-08 21:29:54');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1888, 76, 1, 7, 'AVAILABLE', '2026-11-08 21:29:54', '2026-11-08 21:29:54');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1889, 77, 1, 1, 'UNAVAILABLE', '2026-11-08 21:29:54', '2026-11-08 21:29:54');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1890, 77, 2, 1, 'AVAILABLE', '2026-11-08 21:29:54', '2026-11-08 21:29:54');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1891, 77, 3, 1, 'AVAILABLE', '2026-11-08 21:29:54', '2026-11-08 21:29:54');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1892, 77, 2, 2, 'UNAVAILABLE', '2026-11-08 21:29:54', '2026-11-08 21:29:54');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1893, 77, 3, 2, 'AVAILABLE', '2026-11-08 21:29:54', '2026-11-08 21:29:54');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1894, 77, 1, 2, 'AVAILABLE', '2026-11-08 21:29:54', '2026-11-08 21:29:54');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1895, 77, 2, 3, 'UNAVAILABLE', '2026-11-08 21:29:54', '2026-11-08 21:29:54');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1896, 77, 3, 3, 'AVAILABLE', '2026-11-08 21:29:54', '2026-11-08 21:29:54');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1897, 77, 1, 3, 'AVAILABLE', '2026-11-08 21:29:54', '2026-11-08 21:29:54');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1898, 77, 2, 4, 'UNAVAILABLE', '2026-11-08 21:29:54', '2026-11-08 21:29:54');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1899, 77, 3, 4, 'AVAILABLE', '2026-11-08 21:29:54', '2026-11-08 21:29:54');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1900, 77, 1, 4, 'AVAILABLE', '2026-11-08 21:29:54', '2026-11-08 21:29:54');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1901, 77, 1, 5, 'UNAVAILABLE', '2026-11-08 21:29:54', '2026-11-08 21:29:54');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1902, 77, 3, 5, 'AVAILABLE', '2026-11-08 21:29:54', '2026-11-08 21:29:54');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1903, 77, 2, 5, 'AVAILABLE', '2026-11-08 21:29:54', '2026-11-08 21:29:54');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1904, 77, 1, 6, 'UNAVAILABLE', '2026-11-08 21:29:54', '2026-11-08 21:29:54');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1905, 77, 3, 6, 'AVAILABLE', '2026-11-08 21:29:54', '2026-11-08 21:29:54');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1906, 77, 2, 6, 'AVAILABLE', '2026-11-08 21:29:54', '2026-11-08 21:29:54');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1907, 77, 1, 7, 'UNAVAILABLE', '2026-11-08 21:29:54', '2026-11-08 21:29:54');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1908, 77, 3, 7, 'AVAILABLE', '2026-11-08 21:29:54', '2026-11-08 21:29:54');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1909, 77, 2, 7, 'AVAILABLE', '2026-11-08 21:29:54', '2026-11-08 21:29:54');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1910, 78, 1, 1, 'UNAVAILABLE', '2026-11-08 21:29:54', '2026-11-08 21:29:54');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1911, 78, 2, 1, 'AVAILABLE', '2026-11-08 21:29:54', '2026-11-08 21:29:54');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1912, 78, 3, 1, 'AVAILABLE', '2026-11-08 21:29:54', '2026-11-08 21:29:54');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1913, 78, 1, 2, 'UNAVAILABLE', '2026-11-08 21:29:54', '2026-11-08 21:29:54');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1914, 78, 2, 2, 'AVAILABLE', '2026-11-08 21:29:54', '2026-11-08 21:29:54');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1915, 78, 3, 2, 'AVAILABLE', '2026-11-08 21:29:54', '2026-11-08 21:29:54');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1916, 78, 2, 3, 'UNAVAILABLE', '2026-11-08 21:29:54', '2026-11-08 21:29:54');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1917, 78, 1, 3, 'AVAILABLE', '2026-11-08 21:29:54', '2026-11-08 21:29:54');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1918, 78, 3, 3, 'AVAILABLE', '2026-11-08 21:29:54', '2026-11-08 21:29:54');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1919, 78, 3, 4, 'UNAVAILABLE', '2026-11-08 21:29:54', '2026-11-08 21:29:54');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1920, 78, 1, 4, 'AVAILABLE', '2026-11-08 21:29:54', '2026-11-08 21:29:54');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1921, 78, 2, 4, 'AVAILABLE', '2026-11-08 21:29:54', '2026-11-08 21:29:54');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1922, 78, 1, 5, 'UNAVAILABLE', '2026-11-08 21:29:54', '2026-11-08 21:29:54');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1923, 78, 3, 5, 'AVAILABLE', '2026-11-08 21:29:54', '2026-11-08 21:29:54');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1924, 78, 2, 5, 'AVAILABLE', '2026-11-08 21:29:54', '2026-11-08 21:29:54');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1925, 78, 3, 6, 'UNAVAILABLE', '2026-11-08 21:29:54', '2026-11-08 21:29:54');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1926, 78, 1, 6, 'AVAILABLE', '2026-11-08 21:29:54', '2026-11-08 21:29:54');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1927, 78, 2, 6, 'AVAILABLE', '2026-11-08 21:29:54', '2026-11-08 21:29:54');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1928, 78, 1, 7, 'UNAVAILABLE', '2026-11-08 21:29:54', '2026-11-08 21:29:54');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1929, 78, 2, 7, 'AVAILABLE', '2026-11-08 21:29:54', '2026-11-08 21:29:54');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1930, 78, 3, 7, 'AVAILABLE', '2026-11-08 21:29:54', '2026-11-08 21:29:54');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1931, 79, 2, 1, 'UNAVAILABLE', '2026-11-08 21:29:54', '2026-11-08 21:29:54');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1932, 79, 1, 1, 'AVAILABLE', '2026-11-08 21:29:54', '2026-11-08 21:29:54');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1933, 79, 3, 1, 'AVAILABLE', '2026-11-08 21:29:54', '2026-11-08 21:29:54');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1934, 79, 1, 2, 'UNAVAILABLE', '2026-11-08 21:29:54', '2026-11-08 21:29:54');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1935, 79, 2, 2, 'AVAILABLE', '2026-11-08 21:29:54', '2026-11-08 21:29:54');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1936, 79, 3, 2, 'AVAILABLE', '2026-11-08 21:29:54', '2026-11-08 21:29:54');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1937, 79, 3, 3, 'UNAVAILABLE', '2026-11-08 21:29:54', '2026-11-08 21:29:54');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1938, 79, 2, 3, 'AVAILABLE', '2026-11-08 21:29:54', '2026-11-08 21:29:54');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1939, 79, 1, 3, 'AVAILABLE', '2026-11-08 21:29:54', '2026-11-08 21:29:54');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1940, 79, 3, 4, 'UNAVAILABLE', '2026-11-08 21:29:54', '2026-11-08 21:29:54');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1941, 79, 2, 4, 'AVAILABLE', '2026-11-08 21:29:54', '2026-11-08 21:29:54');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1942, 79, 1, 4, 'AVAILABLE', '2026-11-08 21:29:54', '2026-11-08 21:29:54');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1943, 79, 1, 5, 'UNAVAILABLE', '2026-11-08 21:29:54', '2026-11-08 21:29:54');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1944, 79, 2, 5, 'AVAILABLE', '2026-11-08 21:29:54', '2026-11-08 21:29:54');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1945, 79, 3, 5, 'AVAILABLE', '2026-11-08 21:29:54', '2026-11-08 21:29:54');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1946, 79, 2, 6, 'UNAVAILABLE', '2026-11-08 21:29:54', '2026-11-08 21:29:54');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1947, 79, 1, 6, 'AVAILABLE', '2026-11-08 21:29:54', '2026-11-08 21:29:54');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1948, 79, 3, 6, 'AVAILABLE', '2026-11-08 21:29:54', '2026-11-08 21:29:54');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1949, 79, 2, 7, 'UNAVAILABLE', '2026-11-08 21:29:54', '2026-11-08 21:29:54');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1950, 79, 3, 7, 'AVAILABLE', '2026-11-08 21:29:54', '2026-11-08 21:29:54');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1951, 79, 1, 7, 'AVAILABLE', '2026-11-08 21:29:54', '2026-11-08 21:29:54');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1952, 80, 2, 1, 'UNAVAILABLE', '2026-11-08 21:29:54', '2026-11-08 21:29:54');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1953, 80, 1, 1, 'AVAILABLE', '2026-11-08 21:29:54', '2026-11-08 21:29:54');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1954, 80, 3, 1, 'AVAILABLE', '2026-11-08 21:29:54', '2026-11-08 21:29:54');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1955, 80, 1, 2, 'UNAVAILABLE', '2026-11-08 21:29:54', '2026-11-08 21:29:54');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1956, 80, 2, 2, 'AVAILABLE', '2026-11-08 21:29:54', '2026-11-08 21:29:54');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1957, 80, 3, 2, 'AVAILABLE', '2026-11-08 21:29:54', '2026-11-08 21:29:54');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1958, 80, 1, 3, 'UNAVAILABLE', '2026-11-08 21:29:54', '2026-11-08 21:29:54');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1959, 80, 3, 3, 'AVAILABLE', '2026-11-08 21:29:54', '2026-11-08 21:29:54');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1960, 80, 2, 3, 'AVAILABLE', '2026-11-08 21:29:54', '2026-11-08 21:29:54');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1961, 80, 3, 4, 'UNAVAILABLE', '2026-11-08 21:29:54', '2026-11-08 21:29:54');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1962, 80, 1, 4, 'AVAILABLE', '2026-11-08 21:29:54', '2026-11-08 21:29:54');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1963, 80, 2, 4, 'AVAILABLE', '2026-11-08 21:29:54', '2026-11-08 21:29:54');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1964, 80, 3, 5, 'UNAVAILABLE', '2026-11-08 21:29:54', '2026-11-08 21:29:54');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1965, 80, 2, 5, 'AVAILABLE', '2026-11-08 21:29:54', '2026-11-08 21:29:54');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1966, 80, 1, 5, 'AVAILABLE', '2026-11-08 21:29:54', '2026-11-08 21:29:54');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1967, 80, 1, 6, 'UNAVAILABLE', '2026-11-08 21:29:54', '2026-11-08 21:29:54');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1968, 80, 3, 6, 'AVAILABLE', '2026-11-08 21:29:54', '2026-11-08 21:29:54');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1969, 80, 2, 6, 'AVAILABLE', '2026-11-08 21:29:54', '2026-11-08 21:29:54');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1970, 80, 3, 7, 'UNAVAILABLE', '2026-11-08 21:29:54', '2026-11-08 21:29:54');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1971, 80, 1, 7, 'AVAILABLE', '2026-11-08 21:29:54', '2026-11-08 21:29:54');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1972, 80, 2, 7, 'AVAILABLE', '2026-11-08 21:29:54', '2026-11-08 21:29:54');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1973, 81, 1, 1, 'UNAVAILABLE', '2026-11-08 21:29:54', '2026-11-08 21:29:54');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1974, 81, 3, 1, 'AVAILABLE', '2026-11-08 21:29:54', '2026-11-08 21:29:54');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1975, 81, 2, 1, 'AVAILABLE', '2026-11-08 21:29:54', '2026-11-08 21:29:54');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1976, 81, 1, 2, 'UNAVAILABLE', '2026-11-08 21:29:54', '2026-11-08 21:29:54');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1977, 81, 2, 2, 'AVAILABLE', '2026-11-08 21:29:54', '2026-11-08 21:29:54');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1978, 81, 3, 2, 'AVAILABLE', '2026-11-08 21:29:54', '2026-11-08 21:29:54');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1979, 81, 2, 3, 'UNAVAILABLE', '2026-11-08 21:29:54', '2026-11-08 21:29:54');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1980, 81, 1, 3, 'AVAILABLE', '2026-11-08 21:29:54', '2026-11-08 21:29:54');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1981, 81, 3, 3, 'AVAILABLE', '2026-11-08 21:29:54', '2026-11-08 21:29:54');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1982, 81, 1, 4, 'UNAVAILABLE', '2026-11-08 21:29:54', '2026-11-08 21:29:54');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1983, 81, 3, 4, 'AVAILABLE', '2026-11-08 21:29:54', '2026-11-08 21:29:54');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1984, 81, 2, 4, 'AVAILABLE', '2026-11-08 21:29:54', '2026-11-08 21:29:54');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1985, 81, 3, 5, 'UNAVAILABLE', '2026-11-08 21:29:54', '2026-11-08 21:29:54');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1986, 81, 1, 5, 'AVAILABLE', '2026-11-08 21:29:54', '2026-11-08 21:29:54');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1987, 81, 2, 5, 'AVAILABLE', '2026-11-08 21:29:54', '2026-11-08 21:29:54');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1988, 81, 1, 6, 'UNAVAILABLE', '2026-11-08 21:29:54', '2026-11-08 21:29:54');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1989, 81, 2, 6, 'AVAILABLE', '2026-11-08 21:29:54', '2026-11-08 21:29:54');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1990, 81, 3, 6, 'AVAILABLE', '2026-11-08 21:29:54', '2026-11-08 21:29:54');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1991, 81, 2, 7, 'UNAVAILABLE', '2026-11-08 21:29:54', '2026-11-08 21:29:54');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1992, 81, 3, 7, 'AVAILABLE', '2026-11-08 21:29:54', '2026-11-08 21:29:54');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1993, 81, 1, 7, 'AVAILABLE', '2026-11-08 21:29:54', '2026-11-08 21:29:54');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1994, 82, 3, 1, 'UNAVAILABLE', '2026-11-08 21:29:54', '2026-11-08 21:29:54');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1995, 82, 2, 1, 'AVAILABLE', '2026-11-08 21:29:54', '2026-11-08 21:29:54');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1996, 82, 1, 1, 'AVAILABLE', '2026-11-08 21:29:54', '2026-11-08 21:29:54');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1997, 82, 1, 2, 'UNAVAILABLE', '2026-11-08 21:29:54', '2026-11-08 21:29:54');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1998, 82, 2, 2, 'AVAILABLE', '2026-11-08 21:29:54', '2026-11-08 21:29:54');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (1999, 82, 3, 2, 'AVAILABLE', '2026-11-08 21:29:54', '2026-11-08 21:29:54');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (2000, 82, 3, 3, 'UNAVAILABLE', '2026-11-08 21:29:54', '2026-11-08 21:29:54');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (2001, 82, 2, 3, 'AVAILABLE', '2026-11-08 21:29:54', '2026-11-08 21:29:54');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (2002, 82, 1, 3, 'AVAILABLE', '2026-11-08 21:29:54', '2026-11-08 21:29:54');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (2003, 82, 2, 4, 'UNAVAILABLE', '2026-11-08 21:29:54', '2026-11-08 21:29:54');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (2004, 82, 1, 4, 'AVAILABLE', '2026-11-08 21:29:54', '2026-11-08 21:29:54');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (2005, 82, 3, 4, 'AVAILABLE', '2026-11-08 21:29:54', '2026-11-08 21:29:54');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (2006, 82, 3, 5, 'UNAVAILABLE', '2026-11-08 21:29:54', '2026-11-08 21:29:54');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (2007, 82, 1, 5, 'AVAILABLE', '2026-11-08 21:29:54', '2026-11-08 21:29:54');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (2008, 82, 2, 5, 'AVAILABLE', '2026-11-08 21:29:54', '2026-11-08 21:29:54');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (2009, 82, 1, 6, 'UNAVAILABLE', '2026-11-08 21:29:54', '2026-11-08 21:29:54');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (2010, 82, 2, 6, 'AVAILABLE', '2026-11-08 21:29:54', '2026-11-08 21:29:54');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (2011, 82, 3, 6, 'AVAILABLE', '2026-11-08 21:29:54', '2026-11-08 21:29:54');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (2012, 82, 3, 7, 'UNAVAILABLE', '2026-11-08 21:29:54', '2026-11-08 21:29:54');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (2013, 82, 1, 7, 'AVAILABLE', '2026-11-08 21:29:54', '2026-11-08 21:29:54');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (2014, 82, 2, 7, 'AVAILABLE', '2026-11-08 21:29:54', '2026-11-08 21:29:54');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (2015, 83, 2, 1, 'UNAVAILABLE', '2026-11-08 21:29:54', '2026-11-08 21:29:54');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (2016, 83, 3, 1, 'AVAILABLE', '2026-11-08 21:29:54', '2026-11-08 21:29:54');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (2017, 83, 1, 1, 'AVAILABLE', '2026-11-08 21:29:54', '2026-11-08 21:29:54');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (2018, 83, 2, 2, 'UNAVAILABLE', '2026-11-08 21:29:54', '2026-11-08 21:29:54');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (2019, 83, 3, 2, 'AVAILABLE', '2026-11-08 21:29:54', '2026-11-08 21:29:54');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (2020, 83, 1, 2, 'AVAILABLE', '2026-11-08 21:29:54', '2026-11-08 21:29:54');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (2021, 83, 3, 3, 'UNAVAILABLE', '2026-11-08 21:29:54', '2026-11-08 21:29:54');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (2022, 83, 2, 3, 'AVAILABLE', '2026-11-08 21:29:54', '2026-11-08 21:29:54');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (2023, 83, 1, 3, 'AVAILABLE', '2026-11-08 21:29:54', '2026-11-08 21:29:54');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (2024, 83, 3, 4, 'UNAVAILABLE', '2026-11-08 21:29:54', '2026-11-08 21:29:54');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (2025, 83, 2, 4, 'AVAILABLE', '2026-11-08 21:29:54', '2026-11-08 21:29:54');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (2026, 83, 1, 4, 'AVAILABLE', '2026-11-08 21:29:54', '2026-11-08 21:29:54');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (2027, 83, 2, 5, 'UNAVAILABLE', '2026-11-08 21:29:54', '2026-11-08 21:29:54');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (2028, 83, 3, 5, 'AVAILABLE', '2026-11-08 21:29:54', '2026-11-08 21:29:54');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (2029, 83, 1, 5, 'AVAILABLE', '2026-11-08 21:29:54', '2026-11-08 21:29:54');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (2030, 83, 1, 6, 'UNAVAILABLE', '2026-11-08 21:29:54', '2026-11-08 21:29:54');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (2031, 83, 3, 6, 'AVAILABLE', '2026-11-08 21:29:54', '2026-11-08 21:29:54');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (2032, 83, 2, 6, 'AVAILABLE', '2026-11-08 21:29:54', '2026-11-08 21:29:54');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (2033, 83, 1, 7, 'UNAVAILABLE', '2026-11-08 21:29:54', '2026-11-08 21:29:54');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (2034, 83, 2, 7, 'AVAILABLE', '2026-11-08 21:29:54', '2026-11-08 21:29:54');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (2035, 83, 3, 7, 'AVAILABLE', '2026-11-08 21:29:54', '2026-11-08 21:29:54');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (2036, 84, 2, 1, 'UNAVAILABLE', '2026-11-08 21:29:54', '2026-11-08 21:29:54');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (2037, 84, 3, 1, 'AVAILABLE', '2026-11-08 21:29:54', '2026-11-08 21:29:54');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (2038, 84, 1, 1, 'AVAILABLE', '2026-11-08 21:29:54', '2026-11-08 21:29:54');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (2039, 84, 3, 2, 'UNAVAILABLE', '2026-11-08 21:29:54', '2026-11-08 21:29:54');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (2040, 84, 1, 2, 'AVAILABLE', '2026-11-08 21:29:54', '2026-11-08 21:29:54');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (2041, 84, 2, 2, 'AVAILABLE', '2026-11-08 21:29:54', '2026-11-08 21:29:54');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (2042, 84, 1, 3, 'UNAVAILABLE', '2026-11-08 21:29:54', '2026-11-08 21:29:54');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (2043, 84, 3, 3, 'AVAILABLE', '2026-11-08 21:29:54', '2026-11-08 21:29:54');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (2044, 84, 2, 3, 'AVAILABLE', '2026-11-08 21:29:54', '2026-11-08 21:29:54');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (2045, 84, 1, 4, 'UNAVAILABLE', '2026-11-08 21:29:54', '2026-11-08 21:29:54');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (2046, 84, 2, 4, 'AVAILABLE', '2026-11-08 21:29:54', '2026-11-08 21:29:54');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (2047, 84, 3, 4, 'AVAILABLE', '2026-11-08 21:29:54', '2026-11-08 21:29:54');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (2048, 84, 2, 5, 'UNAVAILABLE', '2026-11-08 21:29:54', '2026-11-08 21:29:54');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (2049, 84, 3, 5, 'AVAILABLE', '2026-11-08 21:29:54', '2026-11-08 21:29:54');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (2050, 84, 1, 5, 'AVAILABLE', '2026-11-08 21:29:54', '2026-11-08 21:29:54');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (2051, 84, 2, 6, 'UNAVAILABLE', '2026-11-08 21:29:54', '2026-11-08 21:29:54');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (2052, 84, 3, 6, 'AVAILABLE', '2026-11-08 21:29:54', '2026-11-08 21:29:54');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (2053, 84, 1, 6, 'AVAILABLE', '2026-11-08 21:29:54', '2026-11-08 21:29:54');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (2054, 84, 2, 7, 'UNAVAILABLE', '2026-11-08 21:29:54', '2026-11-08 21:29:54');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (2055, 84, 1, 7, 'AVAILABLE', '2026-11-08 21:29:54', '2026-11-08 21:29:54');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (2056, 84, 3, 7, 'AVAILABLE', '2026-11-08 21:29:54', '2026-11-08 21:29:54');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (2057, 85, 2, 1, 'UNAVAILABLE', '2026-11-08 21:29:54', '2026-11-08 21:29:54');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (2058, 85, 3, 1, 'AVAILABLE', '2026-11-08 21:29:54', '2026-11-08 21:29:54');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (2059, 85, 1, 1, 'AVAILABLE', '2026-11-08 21:29:54', '2026-11-08 21:29:54');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (2060, 85, 2, 2, 'UNAVAILABLE', '2026-11-08 21:29:54', '2026-11-08 21:29:54');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (2061, 85, 3, 2, 'AVAILABLE', '2026-11-08 21:29:54', '2026-11-08 21:29:54');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (2062, 85, 1, 2, 'AVAILABLE', '2026-11-08 21:29:54', '2026-11-08 21:29:54');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (2063, 85, 3, 3, 'UNAVAILABLE', '2026-11-08 21:29:54', '2026-11-08 21:29:54');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (2064, 85, 2, 3, 'AVAILABLE', '2026-11-08 21:29:54', '2026-11-08 21:29:54');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (2065, 85, 1, 3, 'AVAILABLE', '2026-11-08 21:29:54', '2026-11-08 21:29:54');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (2066, 85, 1, 4, 'UNAVAILABLE', '2026-11-08 21:29:54', '2026-11-08 21:29:54');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (2067, 85, 2, 4, 'AVAILABLE', '2026-11-08 21:29:54', '2026-11-08 21:29:54');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (2068, 85, 3, 4, 'AVAILABLE', '2026-11-08 21:29:54', '2026-11-08 21:29:54');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (2069, 85, 1, 5, 'UNAVAILABLE', '2026-11-08 21:29:54', '2026-11-08 21:29:54');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (2070, 85, 3, 5, 'AVAILABLE', '2026-11-08 21:29:54', '2026-11-08 21:29:54');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (2071, 85, 2, 5, 'AVAILABLE', '2026-11-08 21:29:54', '2026-11-08 21:29:54');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (2072, 85, 3, 6, 'UNAVAILABLE', '2026-11-08 21:29:54', '2026-11-08 21:29:54');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (2073, 85, 1, 6, 'AVAILABLE', '2026-11-08 21:29:54', '2026-11-08 21:29:54');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (2074, 85, 2, 6, 'AVAILABLE', '2026-11-08 21:29:54', '2026-11-08 21:29:54');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (2075, 85, 1, 7, 'UNAVAILABLE', '2026-11-08 21:29:54', '2026-11-08 21:29:54');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (2076, 85, 3, 7, 'AVAILABLE', '2026-11-08 21:29:54', '2026-11-08 21:29:54');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (2077, 85, 2, 7, 'AVAILABLE', '2026-11-08 21:29:54', '2026-11-08 21:29:54');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (2078, 86, 1, 1, 'UNAVAILABLE', '2026-11-08 21:29:54', '2026-11-08 21:29:54');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (2079, 86, 2, 1, 'AVAILABLE', '2026-11-08 21:29:54', '2026-11-08 21:29:54');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (2080, 86, 3, 1, 'AVAILABLE', '2026-11-08 21:29:54', '2026-11-08 21:29:54');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (2081, 86, 1, 2, 'UNAVAILABLE', '2026-11-08 21:29:54', '2026-11-08 21:29:54');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (2082, 86, 2, 2, 'AVAILABLE', '2026-11-08 21:29:54', '2026-11-08 21:29:54');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (2083, 86, 3, 2, 'AVAILABLE', '2026-11-08 21:29:54', '2026-11-08 21:29:54');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (2084, 86, 1, 3, 'UNAVAILABLE', '2026-11-08 21:29:54', '2026-11-08 21:29:54');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (2085, 86, 2, 3, 'AVAILABLE', '2026-11-08 21:29:54', '2026-11-08 21:29:54');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (2086, 86, 3, 3, 'AVAILABLE', '2026-11-08 21:29:54', '2026-11-08 21:29:54');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (2087, 86, 3, 4, 'UNAVAILABLE', '2026-11-08 21:29:54', '2026-11-08 21:29:54');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (2088, 86, 2, 4, 'AVAILABLE', '2026-11-08 21:29:54', '2026-11-08 21:29:54');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (2089, 86, 1, 4, 'AVAILABLE', '2026-11-08 21:29:54', '2026-11-08 21:29:54');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (2090, 86, 1, 5, 'UNAVAILABLE', '2026-11-08 21:29:54', '2026-11-08 21:29:54');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (2091, 86, 3, 5, 'AVAILABLE', '2026-11-08 21:29:54', '2026-11-08 21:29:54');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (2092, 86, 2, 5, 'AVAILABLE', '2026-11-08 21:29:54', '2026-11-08 21:29:54');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (2093, 86, 2, 6, 'UNAVAILABLE', '2026-11-08 21:29:54', '2026-11-08 21:29:54');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (2094, 86, 1, 6, 'AVAILABLE', '2026-11-08 21:29:54', '2026-11-08 21:29:54');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (2095, 86, 3, 6, 'AVAILABLE', '2026-11-08 21:29:54', '2026-11-08 21:29:54');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (2096, 86, 1, 7, 'UNAVAILABLE', '2026-11-08 21:29:54', '2026-11-08 21:29:54');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (2097, 86, 2, 7, 'AVAILABLE', '2026-11-08 21:29:54', '2026-11-08 21:29:54');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (2098, 86, 3, 7, 'AVAILABLE', '2026-11-08 21:29:54', '2026-11-08 21:29:54');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (2099, 87, 3, 1, 'UNAVAILABLE', '2026-11-08 21:29:54', '2026-11-08 21:29:54');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (2100, 87, 1, 1, 'AVAILABLE', '2026-11-08 21:29:54', '2026-11-08 21:29:54');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (2101, 87, 2, 1, 'AVAILABLE', '2026-11-08 21:29:54', '2026-11-08 21:29:54');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (2102, 87, 2, 2, 'UNAVAILABLE', '2026-11-08 21:29:54', '2026-11-08 21:29:54');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (2103, 87, 1, 2, 'AVAILABLE', '2026-11-08 21:29:54', '2026-11-08 21:29:54');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (2104, 87, 3, 2, 'AVAILABLE', '2026-11-08 21:29:54', '2026-11-08 21:29:54');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (2105, 87, 1, 3, 'UNAVAILABLE', '2026-11-08 21:29:54', '2026-11-08 21:29:54');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (2106, 87, 3, 3, 'AVAILABLE', '2026-11-08 21:29:54', '2026-11-08 21:29:54');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (2107, 87, 2, 3, 'AVAILABLE', '2026-11-08 21:29:54', '2026-11-08 21:29:54');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (2108, 87, 1, 4, 'UNAVAILABLE', '2026-11-08 21:29:54', '2026-11-08 21:29:54');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (2109, 87, 3, 4, 'AVAILABLE', '2026-11-08 21:29:54', '2026-11-08 21:29:54');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (2110, 87, 2, 4, 'AVAILABLE', '2026-11-08 21:29:54', '2026-11-08 21:29:54');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (2111, 87, 2, 5, 'UNAVAILABLE', '2026-11-08 21:29:54', '2026-11-08 21:29:54');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (2112, 87, 1, 5, 'AVAILABLE', '2026-11-08 21:29:54', '2026-11-08 21:29:54');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (2113, 87, 3, 5, 'AVAILABLE', '2026-11-08 21:29:54', '2026-11-08 21:29:54');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (2114, 87, 2, 6, 'UNAVAILABLE', '2026-11-08 21:29:54', '2026-11-08 21:29:54');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (2115, 87, 1, 6, 'AVAILABLE', '2026-11-08 21:29:54', '2026-11-08 21:29:54');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (2116, 87, 3, 6, 'AVAILABLE', '2026-11-08 21:29:54', '2026-11-08 21:29:54');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (2117, 87, 3, 7, 'UNAVAILABLE', '2026-11-08 21:29:54', '2026-11-08 21:29:54');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (2118, 87, 1, 7, 'AVAILABLE', '2026-11-08 21:29:54', '2026-11-08 21:29:54');
+INSERT INTO `dang_ky_ca_kha_dungs` VALUES (2119, 87, 2, 7, 'AVAILABLE', '2026-11-08 21:29:54', '2026-11-08 21:29:54');
+
+-- ----------------------------
+-- Table structure for dang_ky_ca_trongs
+-- ----------------------------
+DROP TABLE IF EXISTS `dang_ky_ca_trongs`;
+CREATE TABLE `dang_ky_ca_trongs`  (
+  `dang_ky_ca_trong_id` bigint UNSIGNED NOT NULL AUTO_INCREMENT,
+  `ca_trong_id` bigint UNSIGNED NOT NULL,
+  `nhan_vien_id` bigint UNSIGNED NOT NULL,
+  `thoi_gian_dang_ky` datetime NOT NULL,
+  `trang_thai` varchar(30) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `ghi_chu` text CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NULL,
+  `ly_do_tu_choi` text CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NULL,
+  `created_at` timestamp NULL DEFAULT NULL,
+  `updated_at` timestamp NULL DEFAULT NULL,
+  PRIMARY KEY (`dang_ky_ca_trong_id`) USING BTREE
+) ENGINE = InnoDB AUTO_INCREMENT = 38 CHARACTER SET = utf8mb4 COLLATE = utf8mb4_unicode_ci ROW_FORMAT = DYNAMIC;
+
+-- ----------------------------
+-- Records of dang_ky_ca_trongs
+-- ----------------------------
+INSERT INTO `dang_ky_ca_trongs` VALUES (1, 1, 2, '2026-10-18 09:01:00', 'PENDING', NULL, NULL, '2026-11-04 07:26:50', '2026-11-04 07:26:50');
+INSERT INTO `dang_ky_ca_trongs` VALUES (2, 2, 3, '2026-10-18 09:02:00', 'PENDING', NULL, NULL, '2026-11-04 07:26:50', '2026-11-04 07:26:50');
+INSERT INTO `dang_ky_ca_trongs` VALUES (3, 3, 4, '2026-10-18 09:03:00', 'APPROVED', NULL, NULL, '2026-11-04 07:26:50', '2026-11-04 07:26:50');
+INSERT INTO `dang_ky_ca_trongs` VALUES (4, 4, 5, '2026-10-18 09:04:00', 'PENDING', NULL, NULL, '2026-11-04 07:26:50', '2026-11-04 07:26:50');
+INSERT INTO `dang_ky_ca_trongs` VALUES (5, 5, 6, '2026-10-18 09:05:00', 'PENDING', NULL, NULL, '2026-11-04 07:26:50', '2026-11-04 07:26:50');
+INSERT INTO `dang_ky_ca_trongs` VALUES (6, 6, 7, '2026-10-18 09:06:00', 'APPROVED', NULL, NULL, '2026-11-04 07:26:50', '2026-11-04 07:26:50');
+INSERT INTO `dang_ky_ca_trongs` VALUES (7, 7, 8, '2026-10-18 09:07:00', 'PENDING', NULL, NULL, '2026-11-04 07:26:50', '2026-11-04 07:26:50');
+INSERT INTO `dang_ky_ca_trongs` VALUES (8, 8, 9, '2026-10-18 09:08:00', 'PENDING', NULL, NULL, '2026-11-04 07:26:50', '2026-11-04 07:26:50');
+INSERT INTO `dang_ky_ca_trongs` VALUES (9, 9, 10, '2026-10-18 09:09:00', 'APPROVED', NULL, NULL, '2026-11-04 07:26:50', '2026-11-04 07:26:50');
+INSERT INTO `dang_ky_ca_trongs` VALUES (10, 10, 11, '2026-10-18 09:10:00', 'PENDING', NULL, NULL, '2026-11-04 07:26:50', '2026-11-04 07:26:50');
+INSERT INTO `dang_ky_ca_trongs` VALUES (11, 11, 12, '2026-10-18 09:11:00', 'PENDING', NULL, NULL, '2026-11-04 07:26:50', '2026-11-04 07:26:50');
+INSERT INTO `dang_ky_ca_trongs` VALUES (12, 12, 13, '2026-10-18 09:12:00', 'APPROVED', NULL, NULL, '2026-11-04 07:26:50', '2026-11-04 07:26:50');
+INSERT INTO `dang_ky_ca_trongs` VALUES (13, 13, 14, '2026-10-18 09:13:00', 'PENDING', NULL, NULL, '2026-11-04 07:26:50', '2026-11-04 08:02:23');
+INSERT INTO `dang_ky_ca_trongs` VALUES (14, 14, 15, '2026-10-18 09:14:00', 'PENDING', NULL, NULL, '2026-11-04 07:26:50', '2026-11-04 07:26:50');
+INSERT INTO `dang_ky_ca_trongs` VALUES (15, 15, 1, '2026-10-18 09:15:00', 'APPROVED', NULL, NULL, '2026-11-04 07:26:50', '2026-11-04 07:26:50');
+INSERT INTO `dang_ky_ca_trongs` VALUES (32, 38, 26, '2026-11-04 11:15:04', 'APPROVED', NULL, NULL, '2026-11-04 11:15:04', '2026-11-04 11:15:25');
+INSERT INTO `dang_ky_ca_trongs` VALUES (33, 43, 4, '2026-11-10 13:53:07', 'APPROVED', NULL, NULL, '2026-11-10 13:53:07', '2026-11-10 14:36:24');
+INSERT INTO `dang_ky_ca_trongs` VALUES (36, 59, 26, '2026-11-12 05:53:21', 'APPROVED', NULL, NULL, '2026-11-12 05:53:21', '2026-11-12 05:53:44');
+INSERT INTO `dang_ky_ca_trongs` VALUES (37, 62, 8, '2026-11-18 12:07:24', 'APPROVED', NULL, NULL, '2026-11-18 12:07:24', '2026-11-18 12:07:56');
+
+-- ----------------------------
+-- Table structure for failed_jobs
+-- ----------------------------
+DROP TABLE IF EXISTS `failed_jobs`;
+CREATE TABLE `failed_jobs`  (
+  `id` bigint UNSIGNED NOT NULL AUTO_INCREMENT,
+  `uuid` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `connection` text CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `queue` text CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `payload` longtext CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `exception` longtext CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `failed_at` timestamp NOT NULL DEFAULT current_timestamp,
+  PRIMARY KEY (`id`) USING BTREE,
+  UNIQUE INDEX `failed_jobs_uuid_unique`(`uuid` ASC) USING BTREE
+) ENGINE = InnoDB AUTO_INCREMENT = 1 CHARACTER SET = utf8mb4 COLLATE = utf8mb4_unicode_ci ROW_FORMAT = DYNAMIC;
+
+-- ----------------------------
+-- Records of failed_jobs
+-- ----------------------------
+
+-- ----------------------------
+-- Table structure for job_batches
+-- ----------------------------
+DROP TABLE IF EXISTS `job_batches`;
+CREATE TABLE `job_batches`  (
+  `id` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `name` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `total_jobs` int NOT NULL,
+  `pending_jobs` int NOT NULL,
+  `failed_jobs` int NOT NULL,
+  `failed_job_ids` longtext CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `options` mediumtext CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NULL,
+  `cancelled_at` int NULL DEFAULT NULL,
+  `created_at` int NOT NULL,
+  `finished_at` int NULL DEFAULT NULL,
+  PRIMARY KEY (`id`) USING BTREE
+) ENGINE = InnoDB CHARACTER SET = utf8mb4 COLLATE = utf8mb4_unicode_ci ROW_FORMAT = DYNAMIC;
+
+-- ----------------------------
+-- Records of job_batches
+-- ----------------------------
+
+-- ----------------------------
+-- Table structure for jobs
+-- ----------------------------
+DROP TABLE IF EXISTS `jobs`;
+CREATE TABLE `jobs`  (
+  `id` bigint UNSIGNED NOT NULL AUTO_INCREMENT,
+  `queue` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `payload` longtext CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `attempts` tinyint UNSIGNED NOT NULL,
+  `reserved_at` int UNSIGNED NULL DEFAULT NULL,
+  `available_at` int UNSIGNED NOT NULL,
+  `created_at` int UNSIGNED NOT NULL,
+  PRIMARY KEY (`id`) USING BTREE,
+  INDEX `jobs_queue_index`(`queue` ASC) USING BTREE
+) ENGINE = InnoDB AUTO_INCREMENT = 1 CHARACTER SET = utf8mb4 COLLATE = utf8mb4_unicode_ci ROW_FORMAT = DYNAMIC;
+
+-- ----------------------------
+-- Records of jobs
+-- ----------------------------
+
+-- ----------------------------
+-- Table structure for lich_lam_viecs
+-- ----------------------------
+DROP TABLE IF EXISTS `lich_lam_viecs`;
+CREATE TABLE `lich_lam_viecs`  (
+  `lich_id` bigint UNSIGNED NOT NULL AUTO_INCREMENT,
+  `tu_ngay` date NOT NULL,
+  `den_ngay` date NOT NULL,
+  `phien_ban` int UNSIGNED NOT NULL DEFAULT 1,
+  `trang_thai` varchar(30) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `tao_boi` bigint UNSIGNED NOT NULL,
+  `created_at` timestamp NULL DEFAULT NULL,
+  `updated_at` timestamp NULL DEFAULT NULL,
+  PRIMARY KEY (`lich_id`) USING BTREE
+) ENGINE = InnoDB AUTO_INCREMENT = 16 CHARACTER SET = utf8mb4 COLLATE = utf8mb4_unicode_ci ROW_FORMAT = DYNAMIC;
+
+-- ----------------------------
+-- Records of lich_lam_viecs
+-- ----------------------------
+INSERT INTO `lich_lam_viecs` VALUES (1, '2026-10-19', '2026-10-25', 1, 'APPROVED', 1, NULL, NULL);
+INSERT INTO `lich_lam_viecs` VALUES (2, '2026-10-26', '2026-11-01', 1, 'DRAFT', 1, NULL, NULL);
+INSERT INTO `lich_lam_viecs` VALUES (3, '2026-11-02', '2026-11-08', 6, 'CONFIRMED', 1, NULL, '2026-11-04 13:29:24');
+INSERT INTO `lich_lam_viecs` VALUES (4, '2026-11-09', '2026-11-15', 5, 'CONFIRMED', 1, NULL, '2026-11-04 13:56:32');
+INSERT INTO `lich_lam_viecs` VALUES (5, '2026-11-16', '2026-11-22', 2, 'CONFIRMED', 1, NULL, '2026-11-12 05:51:32');
+INSERT INTO `lich_lam_viecs` VALUES (6, '2026-11-23', '2026-11-29', 1, 'DRAFT', 1, NULL, NULL);
+INSERT INTO `lich_lam_viecs` VALUES (7, '2026-11-30', '2026-12-06', 1, 'DRAFT', 1, NULL, NULL);
+INSERT INTO `lich_lam_viecs` VALUES (8, '2026-12-07', '2026-12-13', 1, 'DRAFT', 1, NULL, NULL);
+INSERT INTO `lich_lam_viecs` VALUES (9, '2026-12-14', '2026-12-20', 1, 'DRAFT', 1, NULL, NULL);
+INSERT INTO `lich_lam_viecs` VALUES (10, '2026-12-21', '2026-12-27', 1, 'DRAFT', 1, NULL, NULL);
+INSERT INTO `lich_lam_viecs` VALUES (11, '2026-12-28', '2027-01-03', 1, 'DRAFT', 1, NULL, NULL);
+INSERT INTO `lich_lam_viecs` VALUES (12, '2027-01-04', '2027-01-10', 1, 'DRAFT', 1, NULL, NULL);
+INSERT INTO `lich_lam_viecs` VALUES (13, '2027-01-11', '2027-01-17', 1, 'DRAFT', 1, NULL, NULL);
+INSERT INTO `lich_lam_viecs` VALUES (14, '2027-01-18', '2027-01-24', 1, 'DRAFT', 1, NULL, NULL);
+INSERT INTO `lich_lam_viecs` VALUES (15, '2027-01-25', '2027-01-31', 1, 'DRAFT', 1, NULL, NULL);
+
+-- ----------------------------
+-- Table structure for migrations
+-- ----------------------------
+DROP TABLE IF EXISTS `migrations`;
+CREATE TABLE `migrations`  (
+  `id` int UNSIGNED NOT NULL AUTO_INCREMENT,
+  `migration` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `batch` int NOT NULL,
+  PRIMARY KEY (`id`) USING BTREE
+) ENGINE = InnoDB AUTO_INCREMENT = 38 CHARACTER SET = utf8mb4 COLLATE = utf8mb4_unicode_ci ROW_FORMAT = DYNAMIC;
+
+-- ----------------------------
+-- Records of migrations
+-- ----------------------------
+INSERT INTO `migrations` VALUES (1, '0001_01_01_000000_create_users_table', 1);
+INSERT INTO `migrations` VALUES (2, '0001_01_01_000001_create_cache_table', 1);
+INSERT INTO `migrations` VALUES (3, '0001_01_01_000002_create_jobs_table', 1);
+INSERT INTO `migrations` VALUES (4, '2026_09_20_105318_create_personal_access_tokens_table', 1);
+INSERT INTO `migrations` VALUES (5, '2026_10_13_140456_create_tai_khoans_table', 1);
+INSERT INTO `migrations` VALUES (6, '2026_10_13_140508_create_nhan_viens_table', 1);
+INSERT INTO `migrations` VALUES (7, '2026_10_13_140537_create_nhu_cau_cas_table', 1);
+INSERT INTO `migrations` VALUES (8, '2026_10_13_140548_create_phan_cong_cas_table', 1);
+INSERT INTO `migrations` VALUES (9, '2026_10_13_140605_create_lich_lam_viecs_table', 1);
+INSERT INTO `migrations` VALUES (10, '2026_10_13_140626_create_dang_ky_ca_kha_dungs_table', 1);
+INSERT INTO `migrations` VALUES (11, '2026_10_13_140642_create_role_tags_table', 1);
+INSERT INTO `migrations` VALUES (12, '2026_10_13_140658_create_ca_maus_table', 1);
+INSERT INTO `migrations` VALUES (13, '2026_10_13_140710_create_bang_luongs_table', 1);
+INSERT INTO `migrations` VALUES (14, '2026_10_13_140722_create_cham_congs_table', 1);
+INSERT INTO `migrations` VALUES (15, '2026_10_13_140732_create_ca_trongs_table', 1);
+INSERT INTO `migrations` VALUES (16, '2026_10_13_140744_create_dang_ky_ca_trongs_table', 1);
+INSERT INTO `migrations` VALUES (17, '2026_10_13_140801_create_tuan_dang_kis_table', 1);
+INSERT INTO `migrations` VALUES (18, '2026_10_13_140813_create_yeu_cau_nghis_table', 1);
+INSERT INTO `migrations` VALUES (19, '2026_10_13_140824_create_yeu_cau_doi_cas_table', 1);
+INSERT INTO `migrations` VALUES (20, '2026_10_20_135111_create_rang_buoc_table', 2);
+INSERT INTO `migrations` VALUES (21, '2026_10_20_140206_update_rang_buoc_table', 3);
+INSERT INTO `migrations` VALUES (22, '2026_10_20_215500_add_he_so_luong_to_ca_maus_table', 4);
+INSERT INTO `migrations` VALUES (24, '2026_10_23_153507_update_dang_ky_ca_kha_dungs_table', 5);
+INSERT INTO `migrations` VALUES (25, '2026_11_04_000001_add_must_change_password_to_tai_khoans_table', 6);
+INSERT INTO `migrations` VALUES (28, '2026_11_04_000004_enhance_ca_trongs_and_dang_ky_ca_trongs_table', 7);
+INSERT INTO `migrations` VALUES (29, '2026_11_10_000001_add_dia_chi_to_nhan_viens_table', 8);
+INSERT INTO `migrations` VALUES (30, '2026_11_10_000001_create_thong_baos_table', 9);
+INSERT INTO `migrations` VALUES (31, '2026_11_11_000001_add_index_to_phan_cong_cas_table', 10);
+INSERT INTO `migrations` VALUES (32, '2026_11_11_000002_add_index_to_yeu_cau_nghis_table', 10);
+INSERT INTO `migrations` VALUES (33, '2026_11_12_000001_create_thong_baos_table', 10);
+INSERT INTO `migrations` VALUES (34, '2026_11_12_000002_enhance_bang_luongs_table', 10);
+INSERT INTO `migrations` VALUES (35, '2026_11_11_000001_create_cham_cong_dieu_chinhs_table', 11);
+INSERT INTO `migrations` VALUES (36, '2026_11_12_000001_add_photo_and_antifraud_columns_to_cham_congs_table', 11);
+INSERT INTO `migrations` VALUES (37, '2026_11_18_000001_add_unique_index_to_cham_congs_table', 12);
+
+-- ----------------------------
+-- Table structure for nhan_viens
+-- ----------------------------
+DROP TABLE IF EXISTS `nhan_viens`;
+CREATE TABLE `nhan_viens`  (
+  `nhan_vien_id` bigint UNSIGNED NOT NULL AUTO_INCREMENT,
+  `hinh_anh` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NULL DEFAULT NULL,
+  `role_tag_id` bigint UNSIGNED NOT NULL,
+  `tai_khoan_id` bigint UNSIGNED NULL DEFAULT NULL,
+  `ho_ten` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `so_dien_thoai` varchar(20) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NULL DEFAULT NULL,
+  `dia_chi` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NULL DEFAULT NULL,
+  `ngay_sinh` date NULL DEFAULT NULL,
+  `loai_hop_dong` varchar(50) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `muc_luong_gio` decimal(12, 2) NOT NULL,
+  `trang_thai` varchar(30) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `created_at` timestamp NULL DEFAULT NULL,
+  `updated_at` timestamp NULL DEFAULT NULL,
+  PRIMARY KEY (`nhan_vien_id`) USING BTREE,
+  UNIQUE INDEX `nhan_viens_tai_khoan_id_unique`(`tai_khoan_id` ASC) USING BTREE
+) ENGINE = InnoDB AUTO_INCREMENT = 30 CHARACTER SET = utf8mb4 COLLATE = utf8mb4_unicode_ci ROW_FORMAT = DYNAMIC;
+
+-- ----------------------------
+-- Records of nhan_viens
+-- ----------------------------
+INSERT INTO `nhan_viens` VALUES (1, NULL, 1, 1, 'Nguyễn Minh Quân', '0900000001', NULL, '1991-02-02', 'PART_TIME', 40000.00, 'ACTIVE', NULL, '2026-10-21 04:49:23');
+INSERT INTO `nhan_viens` VALUES (2, NULL, 2, 2, 'Trần Minh Anh', '0900000002', NULL, '1992-03-03', 'PART_TIME', 24000.00, 'ACTIVE', NULL, '2026-11-04 10:50:17');
+INSERT INTO `nhan_viens` VALUES (3, NULL, 3, 3, 'Lê Hoàng Nam', '0900000003', NULL, '1993-04-04', 'PART_TIME', 25000.00, 'ACTIVE', NULL, NULL);
+INSERT INTO `nhan_viens` VALUES (4, NULL, 2, 4, 'Phạm Ngọc Linh', '0900000004', NULL, '1994-05-05', 'PART_TIME', 26000.00, 'ACTIVE', NULL, NULL);
+INSERT INTO `nhan_viens` VALUES (5, NULL, 3, 5, 'Võ Gia Huy', '0900000005', NULL, '1995-06-06', 'PART_TIME', 22000.00, 'ACTIVE', NULL, NULL);
+INSERT INTO `nhan_viens` VALUES (6, NULL, 2, 6, 'Đặng Thu Hà', '0900000006', NULL, '1996-07-07', 'PART_TIME', 23000.00, 'ACTIVE', NULL, NULL);
+INSERT INTO `nhan_viens` VALUES (7, NULL, 3, 7, 'Bùi Quốc Bảo', '0900000007', NULL, '1997-08-08', 'PART_TIME', 24000.00, 'ACTIVE', NULL, NULL);
+INSERT INTO `nhan_viens` VALUES (8, NULL, 2, 8, 'Đỗ Khánh Vy', '0900000008', NULL, '1998-09-09', 'PART_TIME', 25000.00, 'ACTIVE', NULL, NULL);
+INSERT INTO `nhan_viens` VALUES (9, NULL, 3, 9, 'Phan Đức Minh', '0900000009', NULL, '1999-10-10', 'PART_TIME', 26000.00, 'ACTIVE', NULL, NULL);
+INSERT INTO `nhan_viens` VALUES (10, NULL, 2, 10, 'Ngô Thảo My', '0900000010', NULL, '1990-11-11', 'PART_TIME', 22000.00, 'ACTIVE', NULL, NULL);
+INSERT INTO `nhan_viens` VALUES (11, NULL, 3, 11, 'Huỳnh Nhật Long', '0900000011', NULL, '1991-12-12', 'PART_TIME', 23000.00, 'ACTIVE', NULL, '2026-11-04 11:08:04');
+INSERT INTO `nhan_viens` VALUES (12, NULL, 2, 12, 'Dương Bảo Trân', '0900000012', NULL, '1992-01-13', 'PART_TIME', 24000.00, 'ACTIVE', NULL, NULL);
+INSERT INTO `nhan_viens` VALUES (13, NULL, 3, 13, 'Trương Thành Đạt', '0900000013', NULL, '1993-02-14', 'PART_TIME', 25000.00, 'ACTIVE', NULL, NULL);
+INSERT INTO `nhan_viens` VALUES (14, NULL, 2, 14, 'Lý Phương Nhi', '0900000014', NULL, '1994-03-15', 'PART_TIME', 26000.00, 'ACTIVE', NULL, '2026-10-21 05:02:20');
+INSERT INTO `nhan_viens` VALUES (15, NULL, 3, 15, 'Mai Anh Tuấn', '0900000015', NULL, '1995-04-16', 'PART_TIME', 22000.00, 'ACTIVE', NULL, NULL);
+INSERT INTO `nhan_viens` VALUES (16, NULL, 4, 21, 'bảo lê', '0988888888', NULL, '2000-10-14', 'PART_TIME', 28000.00, 'ACTIVE', '2026-10-18 16:29:17', '2026-10-21 05:13:24');
+INSERT INTO `nhan_viens` VALUES (17, NULL, 4, 17, 'Nguyễn Văn Test', '0912345678', NULL, '2026-10-21', 'PART_TIME', 25000.00, 'ACTIVE', '2026-10-18 16:31:26', '2026-11-03 13:03:16');
+INSERT INTO `nhan_viens` VALUES (18, NULL, 4, 18, 'Tuấn Lê', '0901112233', 'thôn 4 tân cảnh đăk tô, Kon Tum', '2005-10-08', 'PART_TIME', 28000.00, 'ACTIVE', '2026-10-18 16:40:21', '2026-11-10 10:54:58');
+INSERT INTO `nhan_viens` VALUES (19, NULL, 4, 19, 'Tuấn Lê Hà Đức', '0912345678', NULL, '2000-10-14', 'PART_TIME', 28000.00, 'ACTIVE', '2026-10-20 16:38:36', '2026-10-20 16:38:36');
+INSERT INTO `nhan_viens` VALUES (20, NULL, 4, 22, 'tôi là ai', '0905123458', NULL, '2000-10-20', 'PART_TIME', 28000.00, 'ACTIVE', '2026-10-21 05:14:08', '2026-10-21 05:14:39');
+INSERT INTO `nhan_viens` VALUES (25, NULL, 4, 26, 'Lê Văn C', '0912345677', NULL, '2000-02-22', 'PART_TIME', 20000.00, 'ACTIVE', '2026-11-04 06:45:18', '2026-11-04 06:45:18');
+INSERT INTO `nhan_viens` VALUES (26, NULL, 4, 27, 'Trần Văn A', '0852830905', NULL, '2005-02-22', 'PART_TIME', 28000.00, 'ACTIVE', '2026-11-04 08:11:47', '2026-11-04 08:11:47');
+INSERT INTO `nhan_viens` VALUES (29, NULL, 4, 29, 'Hà THị Nhi', '0912345678', NULL, '2000-10-22', 'PART_TIME', 25000.00, 'ACTIVE', '2026-11-05 05:30:19', '2026-11-05 05:30:46');
+
+-- ----------------------------
+-- Table structure for nhu_cau_cas
+-- ----------------------------
+DROP TABLE IF EXISTS `nhu_cau_cas`;
+CREATE TABLE `nhu_cau_cas`  (
+  `nhu_cau_ca_id` bigint UNSIGNED NOT NULL AUTO_INCREMENT,
+  `ca_mau_id` bigint UNSIGNED NOT NULL,
+  `ngay_lam` date NOT NULL,
+  `so_luong_can` int UNSIGNED NOT NULL,
+  `role_tag_id` bigint UNSIGNED NOT NULL,
+  `ghi_chu` text CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NULL,
+  `created_at` timestamp NULL DEFAULT NULL,
+  `updated_at` timestamp NULL DEFAULT NULL,
+  PRIMARY KEY (`nhu_cau_ca_id`) USING BTREE
+) ENGINE = InnoDB AUTO_INCREMENT = 1000567 CHARACTER SET = utf8mb4 COLLATE = utf8mb4_unicode_ci ROW_FORMAT = DYNAMIC;
+
+-- ----------------------------
+-- Records of nhu_cau_cas
+-- ----------------------------
+INSERT INTO `nhu_cau_cas` VALUES (1, 1, '2026-10-19', 2, 3, 'Nhu cầu nhân sự mẫu #1', NULL, NULL);
+INSERT INTO `nhu_cau_cas` VALUES (2, 2, '2026-10-20', 3, 2, 'Nhu cầu nhân sự mẫu #2', NULL, NULL);
+INSERT INTO `nhu_cau_cas` VALUES (3, 3, '2026-10-21', 1, 3, 'Nhu cầu nhân sự mẫu #3', NULL, NULL);
+INSERT INTO `nhu_cau_cas` VALUES (4, 4, '2026-10-22', 2, 2, 'Nhu cầu nhân sự mẫu #4', NULL, NULL);
+INSERT INTO `nhu_cau_cas` VALUES (5, 5, '2026-10-23', 3, 3, 'Nhu cầu nhân sự mẫu #5', NULL, NULL);
+INSERT INTO `nhu_cau_cas` VALUES (6, 6, '2026-10-24', 1, 2, 'Nhu cầu nhân sự mẫu #6', NULL, NULL);
+INSERT INTO `nhu_cau_cas` VALUES (7, 7, '2026-10-25', 2, 3, 'Nhu cầu nhân sự mẫu #7', NULL, NULL);
+INSERT INTO `nhu_cau_cas` VALUES (8, 8, '2026-10-19', 3, 2, 'Nhu cầu nhân sự mẫu #8', NULL, NULL);
+INSERT INTO `nhu_cau_cas` VALUES (9, 9, '2026-10-20', 1, 3, 'Nhu cầu nhân sự mẫu #9', NULL, NULL);
+INSERT INTO `nhu_cau_cas` VALUES (10, 10, '2026-10-21', 2, 2, 'Nhu cầu nhân sự mẫu #10', NULL, NULL);
+INSERT INTO `nhu_cau_cas` VALUES (11, 11, '2026-10-22', 3, 3, 'Nhu cầu nhân sự mẫu #11', NULL, NULL);
+INSERT INTO `nhu_cau_cas` VALUES (12, 12, '2026-10-23', 1, 2, 'Nhu cầu nhân sự mẫu #12', NULL, NULL);
+INSERT INTO `nhu_cau_cas` VALUES (13, 13, '2026-10-24', 2, 3, 'Nhu cầu nhân sự mẫu #13', NULL, NULL);
+INSERT INTO `nhu_cau_cas` VALUES (14, 14, '2026-10-25', 3, 2, 'Nhu cầu nhân sự mẫu #14', NULL, NULL);
+INSERT INTO `nhu_cau_cas` VALUES (15, 15, '2026-10-19', 1, 3, 'Nhu cầu nhân sự mẫu #15', NULL, NULL);
+INSERT INTO `nhu_cau_cas` VALUES (1000315, 1, '2026-11-09', 2, 4, 'Nhu cầu tuần 2026-11-09 - Ngày thường', '2026-11-04 13:55:32', '2026-11-04 13:55:32');
+INSERT INTO `nhu_cau_cas` VALUES (1000316, 1, '2026-11-09', 2, 2, 'Nhu cầu tuần 2026-11-09 - Ngày thường', '2026-11-04 13:55:32', '2026-11-04 13:55:32');
+INSERT INTO `nhu_cau_cas` VALUES (1000317, 1, '2026-11-09', 1, 3, 'Nhu cầu tuần 2026-11-09 - Ngày thường', '2026-11-04 13:55:33', '2026-11-04 13:55:33');
+INSERT INTO `nhu_cau_cas` VALUES (1000318, 2, '2026-11-09', 3, 4, 'Nhu cầu tuần 2026-11-09 - Ngày thường', '2026-11-04 13:55:33', '2026-11-04 13:55:33');
+INSERT INTO `nhu_cau_cas` VALUES (1000319, 2, '2026-11-09', 2, 2, 'Nhu cầu tuần 2026-11-09 - Ngày thường', '2026-11-04 13:55:33', '2026-11-04 13:55:33');
+INSERT INTO `nhu_cau_cas` VALUES (1000320, 2, '2026-11-09', 1, 3, 'Nhu cầu tuần 2026-11-09 - Ngày thường', '2026-11-04 13:55:33', '2026-11-04 13:55:33');
+INSERT INTO `nhu_cau_cas` VALUES (1000321, 3, '2026-11-09', 3, 4, 'Nhu cầu tuần 2026-11-09 - Ngày thường', '2026-11-04 13:55:33', '2026-11-04 13:55:33');
+INSERT INTO `nhu_cau_cas` VALUES (1000322, 3, '2026-11-09', 2, 2, 'Nhu cầu tuần 2026-11-09 - Ngày thường', '2026-11-04 13:55:33', '2026-11-04 13:55:33');
+INSERT INTO `nhu_cau_cas` VALUES (1000323, 3, '2026-11-09', 1, 3, 'Nhu cầu tuần 2026-11-09 - Ngày thường', '2026-11-04 13:55:33', '2026-11-04 13:55:33');
+INSERT INTO `nhu_cau_cas` VALUES (1000324, 1, '2026-11-10', 2, 4, 'Nhu cầu tuần 2026-11-09 - Ngày thường', '2026-11-04 13:55:33', '2026-11-04 13:55:33');
+INSERT INTO `nhu_cau_cas` VALUES (1000325, 1, '2026-11-10', 2, 2, 'Nhu cầu tuần 2026-11-09 - Ngày thường', '2026-11-04 13:55:33', '2026-11-04 13:55:33');
+INSERT INTO `nhu_cau_cas` VALUES (1000326, 1, '2026-11-10', 1, 3, 'Nhu cầu tuần 2026-11-09 - Ngày thường', '2026-11-04 13:55:33', '2026-11-04 13:55:33');
+INSERT INTO `nhu_cau_cas` VALUES (1000327, 2, '2026-11-10', 3, 4, 'Nhu cầu tuần 2026-11-09 - Ngày thường', '2026-11-04 13:55:33', '2026-11-04 13:55:33');
+INSERT INTO `nhu_cau_cas` VALUES (1000328, 2, '2026-11-10', 2, 2, 'Nhu cầu tuần 2026-11-09 - Ngày thường', '2026-11-04 13:55:33', '2026-11-04 13:55:33');
+INSERT INTO `nhu_cau_cas` VALUES (1000329, 2, '2026-11-10', 1, 3, 'Nhu cầu tuần 2026-11-09 - Ngày thường', '2026-11-04 13:55:33', '2026-11-04 13:55:33');
+INSERT INTO `nhu_cau_cas` VALUES (1000330, 3, '2026-11-10', 3, 4, 'Nhu cầu tuần 2026-11-09 - Ngày thường', '2026-11-04 13:55:33', '2026-11-04 13:55:33');
+INSERT INTO `nhu_cau_cas` VALUES (1000331, 3, '2026-11-10', 2, 2, 'Nhu cầu tuần 2026-11-09 - Ngày thường', '2026-11-04 13:55:33', '2026-11-04 13:55:33');
+INSERT INTO `nhu_cau_cas` VALUES (1000332, 3, '2026-11-10', 1, 3, 'Nhu cầu tuần 2026-11-09 - Ngày thường', '2026-11-04 13:55:33', '2026-11-04 13:55:33');
+INSERT INTO `nhu_cau_cas` VALUES (1000333, 1, '2026-11-11', 2, 4, 'Nhu cầu tuần 2026-11-09 - Ngày thường', '2026-11-04 13:55:33', '2026-11-04 13:55:33');
+INSERT INTO `nhu_cau_cas` VALUES (1000334, 1, '2026-11-11', 2, 2, 'Nhu cầu tuần 2026-11-09 - Ngày thường', '2026-11-04 13:55:33', '2026-11-04 13:55:33');
+INSERT INTO `nhu_cau_cas` VALUES (1000335, 1, '2026-11-11', 1, 3, 'Nhu cầu tuần 2026-11-09 - Ngày thường', '2026-11-04 13:55:33', '2026-11-04 13:55:33');
+INSERT INTO `nhu_cau_cas` VALUES (1000336, 2, '2026-11-11', 3, 4, 'Nhu cầu tuần 2026-11-09 - Ngày thường', '2026-11-04 13:55:33', '2026-11-04 13:55:33');
+INSERT INTO `nhu_cau_cas` VALUES (1000337, 2, '2026-11-11', 2, 2, 'Nhu cầu tuần 2026-11-09 - Ngày thường', '2026-11-04 13:55:33', '2026-11-04 13:55:33');
+INSERT INTO `nhu_cau_cas` VALUES (1000338, 2, '2026-11-11', 1, 3, 'Nhu cầu tuần 2026-11-09 - Ngày thường', '2026-11-04 13:55:33', '2026-11-04 13:55:33');
+INSERT INTO `nhu_cau_cas` VALUES (1000339, 3, '2026-11-11', 3, 4, 'Nhu cầu tuần 2026-11-09 - Ngày thường', '2026-11-04 13:55:33', '2026-11-04 13:55:33');
+INSERT INTO `nhu_cau_cas` VALUES (1000340, 3, '2026-11-11', 2, 2, 'Nhu cầu tuần 2026-11-09 - Ngày thường', '2026-11-04 13:55:33', '2026-11-04 13:55:33');
+INSERT INTO `nhu_cau_cas` VALUES (1000341, 3, '2026-11-11', 1, 3, 'Nhu cầu tuần 2026-11-09 - Ngày thường', '2026-11-04 13:55:33', '2026-11-04 13:55:33');
+INSERT INTO `nhu_cau_cas` VALUES (1000342, 1, '2026-11-12', 2, 4, 'Nhu cầu tuần 2026-11-09 - Ngày thường', '2026-11-04 13:55:33', '2026-11-04 13:55:33');
+INSERT INTO `nhu_cau_cas` VALUES (1000343, 1, '2026-11-12', 2, 2, 'Nhu cầu tuần 2026-11-09 - Ngày thường', '2026-11-04 13:55:33', '2026-11-04 13:55:33');
+INSERT INTO `nhu_cau_cas` VALUES (1000344, 1, '2026-11-12', 1, 3, 'Nhu cầu tuần 2026-11-09 - Ngày thường', '2026-11-04 13:55:33', '2026-11-04 13:55:33');
+INSERT INTO `nhu_cau_cas` VALUES (1000345, 2, '2026-11-12', 3, 4, 'Nhu cầu tuần 2026-11-09 - Ngày thường', '2026-11-04 13:55:33', '2026-11-04 13:55:33');
+INSERT INTO `nhu_cau_cas` VALUES (1000346, 2, '2026-11-12', 2, 2, 'Nhu cầu tuần 2026-11-09 - Ngày thường', '2026-11-04 13:55:33', '2026-11-04 13:55:33');
+INSERT INTO `nhu_cau_cas` VALUES (1000347, 2, '2026-11-12', 1, 3, 'Nhu cầu tuần 2026-11-09 - Ngày thường', '2026-11-04 13:55:33', '2026-11-04 13:55:33');
+INSERT INTO `nhu_cau_cas` VALUES (1000348, 3, '2026-11-12', 3, 4, 'Nhu cầu tuần 2026-11-09 - Ngày thường', '2026-11-04 13:55:33', '2026-11-04 13:55:33');
+INSERT INTO `nhu_cau_cas` VALUES (1000349, 3, '2026-11-12', 2, 2, 'Nhu cầu tuần 2026-11-09 - Ngày thường', '2026-11-04 13:55:33', '2026-11-04 13:55:33');
+INSERT INTO `nhu_cau_cas` VALUES (1000350, 3, '2026-11-12', 1, 3, 'Nhu cầu tuần 2026-11-09 - Ngày thường', '2026-11-04 13:55:33', '2026-11-04 13:55:33');
+INSERT INTO `nhu_cau_cas` VALUES (1000351, 1, '2026-11-13', 2, 4, 'Nhu cầu tuần 2026-11-09 - Ngày thường', '2026-11-04 13:55:33', '2026-11-04 13:55:33');
+INSERT INTO `nhu_cau_cas` VALUES (1000352, 1, '2026-11-13', 2, 2, 'Nhu cầu tuần 2026-11-09 - Ngày thường', '2026-11-04 13:55:33', '2026-11-04 13:55:33');
+INSERT INTO `nhu_cau_cas` VALUES (1000353, 1, '2026-11-13', 1, 3, 'Nhu cầu tuần 2026-11-09 - Ngày thường', '2026-11-04 13:55:33', '2026-11-04 13:55:33');
+INSERT INTO `nhu_cau_cas` VALUES (1000354, 2, '2026-11-13', 3, 4, 'Nhu cầu tuần 2026-11-09 - Ngày thường', '2026-11-04 13:55:33', '2026-11-04 13:55:33');
+INSERT INTO `nhu_cau_cas` VALUES (1000355, 2, '2026-11-13', 2, 2, 'Nhu cầu tuần 2026-11-09 - Ngày thường', '2026-11-04 13:55:33', '2026-11-04 13:55:33');
+INSERT INTO `nhu_cau_cas` VALUES (1000356, 2, '2026-11-13', 1, 3, 'Nhu cầu tuần 2026-11-09 - Ngày thường', '2026-11-04 13:55:33', '2026-11-04 13:55:33');
+INSERT INTO `nhu_cau_cas` VALUES (1000357, 3, '2026-11-13', 3, 4, 'Nhu cầu tuần 2026-11-09 - Ngày thường', '2026-11-04 13:55:33', '2026-11-04 13:55:33');
+INSERT INTO `nhu_cau_cas` VALUES (1000358, 3, '2026-11-13', 2, 2, 'Nhu cầu tuần 2026-11-09 - Ngày thường', '2026-11-04 13:55:33', '2026-11-04 13:55:33');
+INSERT INTO `nhu_cau_cas` VALUES (1000359, 3, '2026-11-13', 1, 3, 'Nhu cầu tuần 2026-11-09 - Ngày thường', '2026-11-04 13:55:33', '2026-11-04 13:55:33');
+INSERT INTO `nhu_cau_cas` VALUES (1000360, 1, '2026-11-14', 2, 4, 'Nhu cầu tuần 2026-11-09 - Cuối tuần (dùng chung)', '2026-11-04 13:55:33', '2026-11-04 13:55:33');
+INSERT INTO `nhu_cau_cas` VALUES (1000361, 1, '2026-11-14', 2, 2, 'Nhu cầu tuần 2026-11-09 - Cuối tuần (dùng chung)', '2026-11-04 13:55:33', '2026-11-04 13:55:33');
+INSERT INTO `nhu_cau_cas` VALUES (1000362, 1, '2026-11-14', 1, 3, 'Nhu cầu tuần 2026-11-09 - Cuối tuần (dùng chung)', '2026-11-04 13:55:33', '2026-11-04 13:55:33');
+INSERT INTO `nhu_cau_cas` VALUES (1000363, 2, '2026-11-14', 3, 4, 'Nhu cầu tuần 2026-11-09 - Cuối tuần (dùng chung)', '2026-11-04 13:55:33', '2026-11-04 13:55:33');
+INSERT INTO `nhu_cau_cas` VALUES (1000364, 2, '2026-11-14', 2, 2, 'Nhu cầu tuần 2026-11-09 - Cuối tuần (dùng chung)', '2026-11-04 13:55:33', '2026-11-04 13:55:33');
+INSERT INTO `nhu_cau_cas` VALUES (1000365, 2, '2026-11-14', 1, 3, 'Nhu cầu tuần 2026-11-09 - Cuối tuần (dùng chung)', '2026-11-04 13:55:33', '2026-11-04 13:55:33');
+INSERT INTO `nhu_cau_cas` VALUES (1000366, 3, '2026-11-14', 3, 4, 'Nhu cầu tuần 2026-11-09 - Cuối tuần (dùng chung)', '2026-11-04 13:55:33', '2026-11-04 13:55:33');
+INSERT INTO `nhu_cau_cas` VALUES (1000367, 3, '2026-11-14', 2, 2, 'Nhu cầu tuần 2026-11-09 - Cuối tuần (dùng chung)', '2026-11-04 13:55:33', '2026-11-04 13:55:33');
+INSERT INTO `nhu_cau_cas` VALUES (1000368, 3, '2026-11-14', 1, 3, 'Nhu cầu tuần 2026-11-09 - Cuối tuần (dùng chung)', '2026-11-04 13:55:33', '2026-11-04 13:55:33');
+INSERT INTO `nhu_cau_cas` VALUES (1000369, 1, '2026-11-15', 2, 4, 'Nhu cầu tuần 2026-11-09 - Cuối tuần (dùng chung)', '2026-11-04 13:55:33', '2026-11-04 13:55:33');
+INSERT INTO `nhu_cau_cas` VALUES (1000370, 1, '2026-11-15', 2, 2, 'Nhu cầu tuần 2026-11-09 - Cuối tuần (dùng chung)', '2026-11-04 13:55:33', '2026-11-04 13:55:33');
+INSERT INTO `nhu_cau_cas` VALUES (1000371, 1, '2026-11-15', 1, 3, 'Nhu cầu tuần 2026-11-09 - Cuối tuần (dùng chung)', '2026-11-04 13:55:33', '2026-11-04 13:55:33');
+INSERT INTO `nhu_cau_cas` VALUES (1000372, 2, '2026-11-15', 3, 4, 'Nhu cầu tuần 2026-11-09 - Cuối tuần (dùng chung)', '2026-11-04 13:55:33', '2026-11-04 13:55:33');
+INSERT INTO `nhu_cau_cas` VALUES (1000373, 2, '2026-11-15', 2, 2, 'Nhu cầu tuần 2026-11-09 - Cuối tuần (dùng chung)', '2026-11-04 13:55:33', '2026-11-04 13:55:33');
+INSERT INTO `nhu_cau_cas` VALUES (1000374, 2, '2026-11-15', 1, 3, 'Nhu cầu tuần 2026-11-09 - Cuối tuần (dùng chung)', '2026-11-04 13:55:33', '2026-11-04 13:55:33');
+INSERT INTO `nhu_cau_cas` VALUES (1000375, 3, '2026-11-15', 3, 4, 'Nhu cầu tuần 2026-11-09 - Cuối tuần (dùng chung)', '2026-11-04 13:55:33', '2026-11-04 13:55:33');
+INSERT INTO `nhu_cau_cas` VALUES (1000376, 3, '2026-11-15', 2, 2, 'Nhu cầu tuần 2026-11-09 - Cuối tuần (dùng chung)', '2026-11-04 13:55:33', '2026-11-04 13:55:33');
+INSERT INTO `nhu_cau_cas` VALUES (1000377, 3, '2026-11-15', 1, 3, 'Nhu cầu tuần 2026-11-09 - Cuối tuần (dùng chung)', '2026-11-04 13:55:33', '2026-11-04 13:55:33');
+INSERT INTO `nhu_cau_cas` VALUES (1000378, 1, '2026-11-02', 2, 4, 'Nhu cầu tuần 2026-11-02 - Ngày thường', '2026-11-05 11:43:56', '2026-11-05 11:43:56');
+INSERT INTO `nhu_cau_cas` VALUES (1000379, 1, '2026-11-02', 2, 2, 'Nhu cầu tuần 2026-11-02 - Ngày thường', '2026-11-05 11:43:56', '2026-11-05 11:43:56');
+INSERT INTO `nhu_cau_cas` VALUES (1000380, 1, '2026-11-02', 1, 3, 'Nhu cầu tuần 2026-11-02 - Ngày thường', '2026-11-05 11:43:56', '2026-11-05 11:43:56');
+INSERT INTO `nhu_cau_cas` VALUES (1000381, 2, '2026-11-02', 3, 4, 'Nhu cầu tuần 2026-11-02 - Ngày thường', '2026-11-05 11:43:56', '2026-11-05 11:43:56');
+INSERT INTO `nhu_cau_cas` VALUES (1000382, 2, '2026-11-02', 2, 2, 'Nhu cầu tuần 2026-11-02 - Ngày thường', '2026-11-05 11:43:56', '2026-11-05 11:43:56');
+INSERT INTO `nhu_cau_cas` VALUES (1000383, 2, '2026-11-02', 1, 3, 'Nhu cầu tuần 2026-11-02 - Ngày thường', '2026-11-05 11:43:56', '2026-11-05 11:43:56');
+INSERT INTO `nhu_cau_cas` VALUES (1000384, 3, '2026-11-02', 3, 4, 'Nhu cầu tuần 2026-11-02 - Ngày thường', '2026-11-05 11:43:56', '2026-11-05 11:43:56');
+INSERT INTO `nhu_cau_cas` VALUES (1000385, 3, '2026-11-02', 2, 2, 'Nhu cầu tuần 2026-11-02 - Ngày thường', '2026-11-05 11:43:56', '2026-11-05 11:43:56');
+INSERT INTO `nhu_cau_cas` VALUES (1000386, 3, '2026-11-02', 1, 3, 'Nhu cầu tuần 2026-11-02 - Ngày thường', '2026-11-05 11:43:56', '2026-11-05 11:43:56');
+INSERT INTO `nhu_cau_cas` VALUES (1000387, 1, '2026-11-03', 2, 4, 'Nhu cầu tuần 2026-11-02 - Ngày thường', '2026-11-05 11:43:56', '2026-11-05 11:43:56');
+INSERT INTO `nhu_cau_cas` VALUES (1000388, 1, '2026-11-03', 2, 2, 'Nhu cầu tuần 2026-11-02 - Ngày thường', '2026-11-05 11:43:56', '2026-11-05 11:43:56');
+INSERT INTO `nhu_cau_cas` VALUES (1000389, 1, '2026-11-03', 1, 3, 'Nhu cầu tuần 2026-11-02 - Ngày thường', '2026-11-05 11:43:56', '2026-11-05 11:43:56');
+INSERT INTO `nhu_cau_cas` VALUES (1000390, 2, '2026-11-03', 3, 4, 'Nhu cầu tuần 2026-11-02 - Ngày thường', '2026-11-05 11:43:56', '2026-11-05 11:43:56');
+INSERT INTO `nhu_cau_cas` VALUES (1000391, 2, '2026-11-03', 2, 2, 'Nhu cầu tuần 2026-11-02 - Ngày thường', '2026-11-05 11:43:56', '2026-11-05 11:43:56');
+INSERT INTO `nhu_cau_cas` VALUES (1000392, 2, '2026-11-03', 1, 3, 'Nhu cầu tuần 2026-11-02 - Ngày thường', '2026-11-05 11:43:56', '2026-11-05 11:43:56');
+INSERT INTO `nhu_cau_cas` VALUES (1000393, 3, '2026-11-03', 3, 4, 'Nhu cầu tuần 2026-11-02 - Ngày thường', '2026-11-05 11:43:56', '2026-11-05 11:43:56');
+INSERT INTO `nhu_cau_cas` VALUES (1000394, 3, '2026-11-03', 2, 2, 'Nhu cầu tuần 2026-11-02 - Ngày thường', '2026-11-05 11:43:56', '2026-11-05 11:43:56');
+INSERT INTO `nhu_cau_cas` VALUES (1000395, 3, '2026-11-03', 1, 3, 'Nhu cầu tuần 2026-11-02 - Ngày thường', '2026-11-05 11:43:56', '2026-11-05 11:43:56');
+INSERT INTO `nhu_cau_cas` VALUES (1000396, 1, '2026-11-04', 2, 4, 'Nhu cầu tuần 2026-11-02 - Ngày thường', '2026-11-05 11:43:56', '2026-11-05 11:43:56');
+INSERT INTO `nhu_cau_cas` VALUES (1000397, 1, '2026-11-04', 2, 2, 'Nhu cầu tuần 2026-11-02 - Ngày thường', '2026-11-05 11:43:56', '2026-11-05 11:43:56');
+INSERT INTO `nhu_cau_cas` VALUES (1000398, 1, '2026-11-04', 1, 3, 'Nhu cầu tuần 2026-11-02 - Ngày thường', '2026-11-05 11:43:56', '2026-11-05 11:43:56');
+INSERT INTO `nhu_cau_cas` VALUES (1000399, 2, '2026-11-04', 3, 4, 'Nhu cầu tuần 2026-11-02 - Ngày thường', '2026-11-05 11:43:56', '2026-11-05 11:43:56');
+INSERT INTO `nhu_cau_cas` VALUES (1000400, 2, '2026-11-04', 2, 2, 'Nhu cầu tuần 2026-11-02 - Ngày thường', '2026-11-05 11:43:56', '2026-11-05 11:43:56');
+INSERT INTO `nhu_cau_cas` VALUES (1000401, 2, '2026-11-04', 1, 3, 'Nhu cầu tuần 2026-11-02 - Ngày thường', '2026-11-05 11:43:56', '2026-11-05 11:43:56');
+INSERT INTO `nhu_cau_cas` VALUES (1000402, 3, '2026-11-04', 3, 4, 'Nhu cầu tuần 2026-11-02 - Ngày thường', '2026-11-05 11:43:56', '2026-11-05 11:43:56');
+INSERT INTO `nhu_cau_cas` VALUES (1000403, 3, '2026-11-04', 2, 2, 'Nhu cầu tuần 2026-11-02 - Ngày thường', '2026-11-05 11:43:56', '2026-11-05 11:43:56');
+INSERT INTO `nhu_cau_cas` VALUES (1000404, 3, '2026-11-04', 1, 3, 'Nhu cầu tuần 2026-11-02 - Ngày thường', '2026-11-05 11:43:56', '2026-11-05 11:43:56');
+INSERT INTO `nhu_cau_cas` VALUES (1000405, 1, '2026-11-05', 2, 4, 'Nhu cầu tuần 2026-11-02 - Ngày thường', '2026-11-05 11:43:56', '2026-11-05 11:43:56');
+INSERT INTO `nhu_cau_cas` VALUES (1000406, 1, '2026-11-05', 2, 2, 'Nhu cầu tuần 2026-11-02 - Ngày thường', '2026-11-05 11:43:56', '2026-11-05 11:43:56');
+INSERT INTO `nhu_cau_cas` VALUES (1000407, 1, '2026-11-05', 1, 3, 'Nhu cầu tuần 2026-11-02 - Ngày thường', '2026-11-05 11:43:56', '2026-11-05 11:43:56');
+INSERT INTO `nhu_cau_cas` VALUES (1000408, 2, '2026-11-05', 3, 4, 'Nhu cầu tuần 2026-11-02 - Ngày thường', '2026-11-05 11:43:56', '2026-11-05 11:43:56');
+INSERT INTO `nhu_cau_cas` VALUES (1000409, 2, '2026-11-05', 2, 2, 'Nhu cầu tuần 2026-11-02 - Ngày thường', '2026-11-05 11:43:56', '2026-11-05 11:43:56');
+INSERT INTO `nhu_cau_cas` VALUES (1000410, 2, '2026-11-05', 1, 3, 'Nhu cầu tuần 2026-11-02 - Ngày thường', '2026-11-05 11:43:56', '2026-11-05 11:43:56');
+INSERT INTO `nhu_cau_cas` VALUES (1000411, 3, '2026-11-05', 3, 4, 'Nhu cầu tuần 2026-11-02 - Ngày thường', '2026-11-05 11:43:56', '2026-11-05 11:43:56');
+INSERT INTO `nhu_cau_cas` VALUES (1000412, 3, '2026-11-05', 2, 2, 'Nhu cầu tuần 2026-11-02 - Ngày thường', '2026-11-05 11:43:56', '2026-11-05 11:43:56');
+INSERT INTO `nhu_cau_cas` VALUES (1000413, 3, '2026-11-05', 1, 3, 'Nhu cầu tuần 2026-11-02 - Ngày thường', '2026-11-05 11:43:56', '2026-11-05 11:43:56');
+INSERT INTO `nhu_cau_cas` VALUES (1000414, 1, '2026-11-06', 2, 4, 'Nhu cầu tuần 2026-11-02 - Ngày thường', '2026-11-05 11:43:56', '2026-11-05 11:43:56');
+INSERT INTO `nhu_cau_cas` VALUES (1000415, 1, '2026-11-06', 2, 2, 'Nhu cầu tuần 2026-11-02 - Ngày thường', '2026-11-05 11:43:56', '2026-11-05 11:43:56');
+INSERT INTO `nhu_cau_cas` VALUES (1000416, 1, '2026-11-06', 1, 3, 'Nhu cầu tuần 2026-11-02 - Ngày thường', '2026-11-05 11:43:56', '2026-11-05 11:43:56');
+INSERT INTO `nhu_cau_cas` VALUES (1000417, 2, '2026-11-06', 3, 4, 'Nhu cầu tuần 2026-11-02 - Ngày thường', '2026-11-05 11:43:56', '2026-11-05 11:43:56');
+INSERT INTO `nhu_cau_cas` VALUES (1000418, 2, '2026-11-06', 2, 2, 'Nhu cầu tuần 2026-11-02 - Ngày thường', '2026-11-05 11:43:56', '2026-11-05 11:43:56');
+INSERT INTO `nhu_cau_cas` VALUES (1000419, 2, '2026-11-06', 1, 3, 'Nhu cầu tuần 2026-11-02 - Ngày thường', '2026-11-05 11:43:56', '2026-11-05 11:43:56');
+INSERT INTO `nhu_cau_cas` VALUES (1000420, 3, '2026-11-06', 3, 4, 'Nhu cầu tuần 2026-11-02 - Ngày thường', '2026-11-05 11:43:56', '2026-11-05 11:43:56');
+INSERT INTO `nhu_cau_cas` VALUES (1000421, 3, '2026-11-06', 2, 2, 'Nhu cầu tuần 2026-11-02 - Ngày thường', '2026-11-05 11:43:56', '2026-11-05 11:43:56');
+INSERT INTO `nhu_cau_cas` VALUES (1000422, 3, '2026-11-06', 1, 3, 'Nhu cầu tuần 2026-11-02 - Ngày thường', '2026-11-05 11:43:56', '2026-11-05 11:43:56');
+INSERT INTO `nhu_cau_cas` VALUES (1000423, 1, '2026-11-07', 2, 4, 'Nhu cầu tuần 2026-11-02 - Cuối tuần (dùng chung)', '2026-11-05 11:43:56', '2026-11-05 11:43:56');
+INSERT INTO `nhu_cau_cas` VALUES (1000424, 1, '2026-11-07', 2, 2, 'Nhu cầu tuần 2026-11-02 - Cuối tuần (dùng chung)', '2026-11-05 11:43:56', '2026-11-05 11:43:56');
+INSERT INTO `nhu_cau_cas` VALUES (1000425, 1, '2026-11-07', 1, 3, 'Nhu cầu tuần 2026-11-02 - Cuối tuần (dùng chung)', '2026-11-05 11:43:56', '2026-11-05 11:43:56');
+INSERT INTO `nhu_cau_cas` VALUES (1000426, 2, '2026-11-07', 3, 4, 'Nhu cầu tuần 2026-11-02 - Cuối tuần (dùng chung)', '2026-11-05 11:43:56', '2026-11-05 11:43:56');
+INSERT INTO `nhu_cau_cas` VALUES (1000427, 2, '2026-11-07', 2, 2, 'Nhu cầu tuần 2026-11-02 - Cuối tuần (dùng chung)', '2026-11-05 11:43:56', '2026-11-05 11:43:56');
+INSERT INTO `nhu_cau_cas` VALUES (1000428, 2, '2026-11-07', 1, 3, 'Nhu cầu tuần 2026-11-02 - Cuối tuần (dùng chung)', '2026-11-05 11:43:56', '2026-11-05 11:43:56');
+INSERT INTO `nhu_cau_cas` VALUES (1000429, 3, '2026-11-07', 3, 4, 'Nhu cầu tuần 2026-11-02 - Cuối tuần (dùng chung)', '2026-11-05 11:43:56', '2026-11-05 11:43:56');
+INSERT INTO `nhu_cau_cas` VALUES (1000430, 3, '2026-11-07', 2, 2, 'Nhu cầu tuần 2026-11-02 - Cuối tuần (dùng chung)', '2026-11-05 11:43:56', '2026-11-05 11:43:56');
+INSERT INTO `nhu_cau_cas` VALUES (1000431, 3, '2026-11-07', 1, 3, 'Nhu cầu tuần 2026-11-02 - Cuối tuần (dùng chung)', '2026-11-05 11:43:56', '2026-11-05 11:43:56');
+INSERT INTO `nhu_cau_cas` VALUES (1000432, 1, '2026-11-08', 2, 4, 'Nhu cầu tuần 2026-11-02 - Cuối tuần (dùng chung)', '2026-11-05 11:43:56', '2026-11-05 11:43:56');
+INSERT INTO `nhu_cau_cas` VALUES (1000433, 1, '2026-11-08', 2, 2, 'Nhu cầu tuần 2026-11-02 - Cuối tuần (dùng chung)', '2026-11-05 11:43:56', '2026-11-05 11:43:56');
+INSERT INTO `nhu_cau_cas` VALUES (1000434, 1, '2026-11-08', 1, 3, 'Nhu cầu tuần 2026-11-02 - Cuối tuần (dùng chung)', '2026-11-05 11:43:56', '2026-11-05 11:43:56');
+INSERT INTO `nhu_cau_cas` VALUES (1000435, 2, '2026-11-08', 3, 4, 'Nhu cầu tuần 2026-11-02 - Cuối tuần (dùng chung)', '2026-11-05 11:43:56', '2026-11-05 11:43:56');
+INSERT INTO `nhu_cau_cas` VALUES (1000436, 2, '2026-11-08', 2, 2, 'Nhu cầu tuần 2026-11-02 - Cuối tuần (dùng chung)', '2026-11-05 11:43:56', '2026-11-05 11:43:56');
+INSERT INTO `nhu_cau_cas` VALUES (1000437, 2, '2026-11-08', 1, 3, 'Nhu cầu tuần 2026-11-02 - Cuối tuần (dùng chung)', '2026-11-05 11:43:56', '2026-11-05 11:43:56');
+INSERT INTO `nhu_cau_cas` VALUES (1000438, 3, '2026-11-08', 3, 4, 'Nhu cầu tuần 2026-11-02 - Cuối tuần (dùng chung)', '2026-11-05 11:43:56', '2026-11-05 11:43:56');
+INSERT INTO `nhu_cau_cas` VALUES (1000439, 3, '2026-11-08', 2, 2, 'Nhu cầu tuần 2026-11-02 - Cuối tuần (dùng chung)', '2026-11-05 11:43:56', '2026-11-05 11:43:56');
+INSERT INTO `nhu_cau_cas` VALUES (1000440, 3, '2026-11-08', 1, 3, 'Nhu cầu tuần 2026-11-02 - Cuối tuần (dùng chung)', '2026-11-05 11:43:56', '2026-11-05 11:43:56');
+INSERT INTO `nhu_cau_cas` VALUES (1000504, 1, '2026-11-16', 3, 4, 'Nhu cầu tuần 2026-11-16 - Ngày thường', '2026-11-08 14:30:53', '2026-11-08 14:30:53');
+INSERT INTO `nhu_cau_cas` VALUES (1000505, 1, '2026-11-16', 2, 2, 'Nhu cầu tuần 2026-11-16 - Ngày thường', '2026-11-08 14:30:53', '2026-11-08 14:30:53');
+INSERT INTO `nhu_cau_cas` VALUES (1000506, 1, '2026-11-16', 1, 3, 'Nhu cầu tuần 2026-11-16 - Ngày thường', '2026-11-08 14:30:53', '2026-11-08 14:30:53');
+INSERT INTO `nhu_cau_cas` VALUES (1000507, 2, '2026-11-16', 3, 4, 'Nhu cầu tuần 2026-11-16 - Ngày thường', '2026-11-08 14:30:53', '2026-11-08 14:30:53');
+INSERT INTO `nhu_cau_cas` VALUES (1000508, 2, '2026-11-16', 2, 2, 'Nhu cầu tuần 2026-11-16 - Ngày thường', '2026-11-08 14:30:53', '2026-11-08 14:30:53');
+INSERT INTO `nhu_cau_cas` VALUES (1000509, 2, '2026-11-16', 1, 3, 'Nhu cầu tuần 2026-11-16 - Ngày thường', '2026-11-08 14:30:53', '2026-11-08 14:30:53');
+INSERT INTO `nhu_cau_cas` VALUES (1000510, 3, '2026-11-16', 3, 4, 'Nhu cầu tuần 2026-11-16 - Ngày thường', '2026-11-08 14:30:53', '2026-11-08 14:30:53');
+INSERT INTO `nhu_cau_cas` VALUES (1000511, 3, '2026-11-16', 2, 2, 'Nhu cầu tuần 2026-11-16 - Ngày thường', '2026-11-08 14:30:53', '2026-11-08 14:30:53');
+INSERT INTO `nhu_cau_cas` VALUES (1000512, 3, '2026-11-16', 1, 3, 'Nhu cầu tuần 2026-11-16 - Ngày thường', '2026-11-08 14:30:53', '2026-11-08 14:30:53');
+INSERT INTO `nhu_cau_cas` VALUES (1000513, 1, '2026-11-17', 3, 4, 'Nhu cầu tuần 2026-11-16 - Ngày thường', '2026-11-08 14:30:53', '2026-11-08 14:30:53');
+INSERT INTO `nhu_cau_cas` VALUES (1000514, 1, '2026-11-17', 2, 2, 'Nhu cầu tuần 2026-11-16 - Ngày thường', '2026-11-08 14:30:53', '2026-11-08 14:30:53');
+INSERT INTO `nhu_cau_cas` VALUES (1000515, 1, '2026-11-17', 1, 3, 'Nhu cầu tuần 2026-11-16 - Ngày thường', '2026-11-08 14:30:53', '2026-11-08 14:30:53');
+INSERT INTO `nhu_cau_cas` VALUES (1000516, 2, '2026-11-17', 3, 4, 'Nhu cầu tuần 2026-11-16 - Ngày thường', '2026-11-08 14:30:53', '2026-11-08 14:30:53');
+INSERT INTO `nhu_cau_cas` VALUES (1000517, 2, '2026-11-17', 2, 2, 'Nhu cầu tuần 2026-11-16 - Ngày thường', '2026-11-08 14:30:53', '2026-11-08 14:30:53');
+INSERT INTO `nhu_cau_cas` VALUES (1000518, 2, '2026-11-17', 1, 3, 'Nhu cầu tuần 2026-11-16 - Ngày thường', '2026-11-08 14:30:53', '2026-11-08 14:30:53');
+INSERT INTO `nhu_cau_cas` VALUES (1000519, 3, '2026-11-17', 3, 4, 'Nhu cầu tuần 2026-11-16 - Ngày thường', '2026-11-08 14:30:53', '2026-11-08 14:30:53');
+INSERT INTO `nhu_cau_cas` VALUES (1000520, 3, '2026-11-17', 2, 2, 'Nhu cầu tuần 2026-11-16 - Ngày thường', '2026-11-08 14:30:53', '2026-11-08 14:30:53');
+INSERT INTO `nhu_cau_cas` VALUES (1000521, 3, '2026-11-17', 1, 3, 'Nhu cầu tuần 2026-11-16 - Ngày thường', '2026-11-08 14:30:53', '2026-11-08 14:30:53');
+INSERT INTO `nhu_cau_cas` VALUES (1000522, 1, '2026-11-18', 3, 4, 'Nhu cầu tuần 2026-11-16 - Ngày thường', '2026-11-08 14:30:53', '2026-11-08 14:30:53');
+INSERT INTO `nhu_cau_cas` VALUES (1000523, 1, '2026-11-18', 2, 2, 'Nhu cầu tuần 2026-11-16 - Ngày thường', '2026-11-08 14:30:53', '2026-11-08 14:30:53');
+INSERT INTO `nhu_cau_cas` VALUES (1000524, 1, '2026-11-18', 1, 3, 'Nhu cầu tuần 2026-11-16 - Ngày thường', '2026-11-08 14:30:53', '2026-11-08 14:30:53');
+INSERT INTO `nhu_cau_cas` VALUES (1000525, 2, '2026-11-18', 3, 4, 'Nhu cầu tuần 2026-11-16 - Ngày thường', '2026-11-08 14:30:53', '2026-11-08 14:30:53');
+INSERT INTO `nhu_cau_cas` VALUES (1000526, 2, '2026-11-18', 2, 2, 'Nhu cầu tuần 2026-11-16 - Ngày thường', '2026-11-08 14:30:53', '2026-11-08 14:30:53');
+INSERT INTO `nhu_cau_cas` VALUES (1000527, 2, '2026-11-18', 1, 3, 'Nhu cầu tuần 2026-11-16 - Ngày thường', '2026-11-08 14:30:53', '2026-11-08 14:30:53');
+INSERT INTO `nhu_cau_cas` VALUES (1000528, 3, '2026-11-18', 3, 4, 'Nhu cầu tuần 2026-11-16 - Ngày thường', '2026-11-08 14:30:53', '2026-11-08 14:30:53');
+INSERT INTO `nhu_cau_cas` VALUES (1000529, 3, '2026-11-18', 2, 2, 'Nhu cầu tuần 2026-11-16 - Ngày thường', '2026-11-08 14:30:53', '2026-11-08 14:30:53');
+INSERT INTO `nhu_cau_cas` VALUES (1000530, 3, '2026-11-18', 1, 3, 'Nhu cầu tuần 2026-11-16 - Ngày thường', '2026-11-08 14:30:53', '2026-11-08 14:30:53');
+INSERT INTO `nhu_cau_cas` VALUES (1000531, 1, '2026-11-19', 3, 4, 'Nhu cầu tuần 2026-11-16 - Ngày thường', '2026-11-08 14:30:53', '2026-11-08 14:30:53');
+INSERT INTO `nhu_cau_cas` VALUES (1000532, 1, '2026-11-19', 2, 2, 'Nhu cầu tuần 2026-11-16 - Ngày thường', '2026-11-08 14:30:53', '2026-11-08 14:30:53');
+INSERT INTO `nhu_cau_cas` VALUES (1000533, 1, '2026-11-19', 1, 3, 'Nhu cầu tuần 2026-11-16 - Ngày thường', '2026-11-08 14:30:53', '2026-11-08 14:30:53');
+INSERT INTO `nhu_cau_cas` VALUES (1000534, 2, '2026-11-19', 3, 4, 'Nhu cầu tuần 2026-11-16 - Ngày thường', '2026-11-08 14:30:53', '2026-11-08 14:30:53');
+INSERT INTO `nhu_cau_cas` VALUES (1000535, 2, '2026-11-19', 2, 2, 'Nhu cầu tuần 2026-11-16 - Ngày thường', '2026-11-08 14:30:53', '2026-11-08 14:30:53');
+INSERT INTO `nhu_cau_cas` VALUES (1000536, 2, '2026-11-19', 1, 3, 'Nhu cầu tuần 2026-11-16 - Ngày thường', '2026-11-08 14:30:53', '2026-11-08 14:30:53');
+INSERT INTO `nhu_cau_cas` VALUES (1000537, 3, '2026-11-19', 3, 4, 'Nhu cầu tuần 2026-11-16 - Ngày thường', '2026-11-08 14:30:53', '2026-11-08 14:30:53');
+INSERT INTO `nhu_cau_cas` VALUES (1000538, 3, '2026-11-19', 2, 2, 'Nhu cầu tuần 2026-11-16 - Ngày thường', '2026-11-08 14:30:53', '2026-11-08 14:30:53');
+INSERT INTO `nhu_cau_cas` VALUES (1000539, 3, '2026-11-19', 1, 3, 'Nhu cầu tuần 2026-11-16 - Ngày thường', '2026-11-08 14:30:53', '2026-11-08 14:30:53');
+INSERT INTO `nhu_cau_cas` VALUES (1000540, 1, '2026-11-20', 3, 4, 'Nhu cầu tuần 2026-11-16 - Ngày thường', '2026-11-08 14:30:53', '2026-11-08 14:30:53');
+INSERT INTO `nhu_cau_cas` VALUES (1000541, 1, '2026-11-20', 2, 2, 'Nhu cầu tuần 2026-11-16 - Ngày thường', '2026-11-08 14:30:53', '2026-11-08 14:30:53');
+INSERT INTO `nhu_cau_cas` VALUES (1000542, 1, '2026-11-20', 1, 3, 'Nhu cầu tuần 2026-11-16 - Ngày thường', '2026-11-08 14:30:53', '2026-11-08 14:30:53');
+INSERT INTO `nhu_cau_cas` VALUES (1000543, 2, '2026-11-20', 3, 4, 'Nhu cầu tuần 2026-11-16 - Ngày thường', '2026-11-08 14:30:53', '2026-11-08 14:30:53');
+INSERT INTO `nhu_cau_cas` VALUES (1000544, 2, '2026-11-20', 2, 2, 'Nhu cầu tuần 2026-11-16 - Ngày thường', '2026-11-08 14:30:53', '2026-11-08 14:30:53');
+INSERT INTO `nhu_cau_cas` VALUES (1000545, 2, '2026-11-20', 1, 3, 'Nhu cầu tuần 2026-11-16 - Ngày thường', '2026-11-08 14:30:53', '2026-11-08 14:30:53');
+INSERT INTO `nhu_cau_cas` VALUES (1000546, 3, '2026-11-20', 3, 4, 'Nhu cầu tuần 2026-11-16 - Ngày thường', '2026-11-08 14:30:53', '2026-11-08 14:30:53');
+INSERT INTO `nhu_cau_cas` VALUES (1000547, 3, '2026-11-20', 2, 2, 'Nhu cầu tuần 2026-11-16 - Ngày thường', '2026-11-08 14:30:53', '2026-11-08 14:30:53');
+INSERT INTO `nhu_cau_cas` VALUES (1000548, 3, '2026-11-20', 1, 3, 'Nhu cầu tuần 2026-11-16 - Ngày thường', '2026-11-08 14:30:53', '2026-11-08 14:30:53');
+INSERT INTO `nhu_cau_cas` VALUES (1000549, 1, '2026-11-21', 3, 4, 'Nhu cầu tuần 2026-11-16 - Cuối tuần (dùng chung)', '2026-11-08 14:30:53', '2026-11-08 14:30:53');
+INSERT INTO `nhu_cau_cas` VALUES (1000550, 1, '2026-11-21', 2, 2, 'Nhu cầu tuần 2026-11-16 - Cuối tuần (dùng chung)', '2026-11-08 14:30:53', '2026-11-08 14:30:53');
+INSERT INTO `nhu_cau_cas` VALUES (1000551, 1, '2026-11-21', 1, 3, 'Nhu cầu tuần 2026-11-16 - Cuối tuần (dùng chung)', '2026-11-08 14:30:53', '2026-11-08 14:30:53');
+INSERT INTO `nhu_cau_cas` VALUES (1000552, 2, '2026-11-21', 3, 4, 'Nhu cầu tuần 2026-11-16 - Cuối tuần (dùng chung)', '2026-11-08 14:30:53', '2026-11-08 14:30:53');
+INSERT INTO `nhu_cau_cas` VALUES (1000553, 2, '2026-11-21', 2, 2, 'Nhu cầu tuần 2026-11-16 - Cuối tuần (dùng chung)', '2026-11-08 14:30:53', '2026-11-08 14:30:53');
+INSERT INTO `nhu_cau_cas` VALUES (1000554, 2, '2026-11-21', 1, 3, 'Nhu cầu tuần 2026-11-16 - Cuối tuần (dùng chung)', '2026-11-08 14:30:53', '2026-11-08 14:30:53');
+INSERT INTO `nhu_cau_cas` VALUES (1000555, 3, '2026-11-21', 3, 4, 'Nhu cầu tuần 2026-11-16 - Cuối tuần (dùng chung)', '2026-11-08 14:30:53', '2026-11-08 14:30:53');
+INSERT INTO `nhu_cau_cas` VALUES (1000556, 3, '2026-11-21', 2, 2, 'Nhu cầu tuần 2026-11-16 - Cuối tuần (dùng chung)', '2026-11-08 14:30:53', '2026-11-08 14:30:53');
+INSERT INTO `nhu_cau_cas` VALUES (1000557, 3, '2026-11-21', 1, 3, 'Nhu cầu tuần 2026-11-16 - Cuối tuần (dùng chung)', '2026-11-08 14:30:53', '2026-11-08 14:30:53');
+INSERT INTO `nhu_cau_cas` VALUES (1000558, 1, '2026-11-22', 3, 4, 'Nhu cầu tuần 2026-11-16 - Cuối tuần (dùng chung)', '2026-11-08 14:30:53', '2026-11-08 14:30:53');
+INSERT INTO `nhu_cau_cas` VALUES (1000559, 1, '2026-11-22', 2, 2, 'Nhu cầu tuần 2026-11-16 - Cuối tuần (dùng chung)', '2026-11-08 14:30:53', '2026-11-08 14:30:53');
+INSERT INTO `nhu_cau_cas` VALUES (1000560, 1, '2026-11-22', 1, 3, 'Nhu cầu tuần 2026-11-16 - Cuối tuần (dùng chung)', '2026-11-08 14:30:53', '2026-11-08 14:30:53');
+INSERT INTO `nhu_cau_cas` VALUES (1000561, 2, '2026-11-22', 3, 4, 'Nhu cầu tuần 2026-11-16 - Cuối tuần (dùng chung)', '2026-11-08 14:30:53', '2026-11-08 14:30:53');
+INSERT INTO `nhu_cau_cas` VALUES (1000562, 2, '2026-11-22', 2, 2, 'Nhu cầu tuần 2026-11-16 - Cuối tuần (dùng chung)', '2026-11-08 14:30:53', '2026-11-08 14:30:53');
+INSERT INTO `nhu_cau_cas` VALUES (1000563, 2, '2026-11-22', 1, 3, 'Nhu cầu tuần 2026-11-16 - Cuối tuần (dùng chung)', '2026-11-08 14:30:53', '2026-11-08 14:30:53');
+INSERT INTO `nhu_cau_cas` VALUES (1000564, 3, '2026-11-22', 3, 4, 'Nhu cầu tuần 2026-11-16 - Cuối tuần (dùng chung)', '2026-11-08 14:30:53', '2026-11-08 14:30:53');
+INSERT INTO `nhu_cau_cas` VALUES (1000565, 3, '2026-11-22', 2, 2, 'Nhu cầu tuần 2026-11-16 - Cuối tuần (dùng chung)', '2026-11-08 14:30:53', '2026-11-08 14:30:53');
+INSERT INTO `nhu_cau_cas` VALUES (1000566, 3, '2026-11-22', 1, 3, 'Nhu cầu tuần 2026-11-16 - Cuối tuần (dùng chung)', '2026-11-08 14:30:53', '2026-11-08 14:30:53');
+
+-- ----------------------------
+-- Table structure for password_reset_tokens
+-- ----------------------------
+DROP TABLE IF EXISTS `password_reset_tokens`;
+CREATE TABLE `password_reset_tokens`  (
+  `email` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `token` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `created_at` timestamp NULL DEFAULT NULL,
+  PRIMARY KEY (`email`) USING BTREE
+) ENGINE = InnoDB CHARACTER SET = utf8mb4 COLLATE = utf8mb4_unicode_ci ROW_FORMAT = DYNAMIC;
+
+-- ----------------------------
+-- Records of password_reset_tokens
+-- ----------------------------
+
+-- ----------------------------
+-- Table structure for personal_access_tokens
+-- ----------------------------
+DROP TABLE IF EXISTS `personal_access_tokens`;
+CREATE TABLE `personal_access_tokens`  (
+  `id` bigint UNSIGNED NOT NULL AUTO_INCREMENT,
+  `tokenable_type` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `tokenable_id` bigint UNSIGNED NOT NULL,
+  `name` text CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `token` varchar(64) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `abilities` text CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NULL,
+  `last_used_at` timestamp NULL DEFAULT NULL,
+  `expires_at` timestamp NULL DEFAULT NULL,
+  `created_at` timestamp NULL DEFAULT NULL,
+  `updated_at` timestamp NULL DEFAULT NULL,
+  PRIMARY KEY (`id`) USING BTREE,
+  UNIQUE INDEX `personal_access_tokens_token_unique`(`token` ASC) USING BTREE,
+  INDEX `personal_access_tokens_tokenable_type_tokenable_id_index`(`tokenable_type` ASC, `tokenable_id` ASC) USING BTREE,
+  INDEX `personal_access_tokens_expires_at_index`(`expires_at` ASC) USING BTREE
+) ENGINE = InnoDB AUTO_INCREMENT = 139 CHARACTER SET = utf8mb4 COLLATE = utf8mb4_unicode_ci ROW_FORMAT = DYNAMIC;
+
+-- ----------------------------
+-- Records of personal_access_tokens
+-- ----------------------------
+INSERT INTO `personal_access_tokens` VALUES (1, 'App\\Models\\TaiKhoan', 1, 'token_auth', '9b2f6fc755a7ee1372eee226a6fbc400742d39ecd4a49d24259c2d8556a037bc', '[\"*\"]', NULL, NULL, '2026-10-18 16:34:49', '2026-10-18 16:34:49');
+INSERT INTO `personal_access_tokens` VALUES (3, 'App\\Models\\TaiKhoan', 2, 'token_auth', 'ee0fb6ea9fb4cc554ea94d816a693d802d2b140e13f2e620c94c7e6fca4c8bda', '[\"*\"]', '2026-10-20 13:06:33', NULL, '2026-10-20 13:06:33', '2026-10-20 13:06:33');
+INSERT INTO `personal_access_tokens` VALUES (4, 'App\\Models\\TaiKhoan', 1, 'token_auth', '00b0a381cd8cf404253b97eb31d535ac7191b69814fcb21526b2bbc0d388072d', '[\"*\"]', '2026-10-20 13:06:34', NULL, '2026-10-20 13:06:34', '2026-10-20 13:06:34');
+INSERT INTO `personal_access_tokens` VALUES (6, 'App\\Models\\TaiKhoan', 1, 'token_auth', '60a6b9a5ecf694874cf48a815c5f3c587accd77620535392d52e4537750d3c33', '[\"*\"]', '2026-10-20 15:03:52', NULL, '2026-10-20 15:03:48', '2026-10-20 15:03:52');
+INSERT INTO `personal_access_tokens` VALUES (7, 'App\\Models\\TaiKhoan', 1, 'token_auth', 'fb0271096bf9bb65b4edfd120c235569ad9e4f15c3460a4c0d048a780b957d92', '[\"*\"]', '2026-10-20 15:05:20', NULL, '2026-10-20 15:05:19', '2026-10-20 15:05:20');
+INSERT INTO `personal_access_tokens` VALUES (8, 'App\\Models\\TaiKhoan', 1, 'token_auth', 'e6ea23204bd572beae800e6a94194ae4c9691de8a5eec760954116351681b5f2', '[\"*\"]', '2026-10-20 15:05:53', NULL, '2026-10-20 15:05:52', '2026-10-20 15:05:53');
+INSERT INTO `personal_access_tokens` VALUES (11, 'App\\Models\\TaiKhoan', 1, 'token_auth', '8c13601d0aeeda36d058dfce5cc4796a589e1aab4c768df47c453053e37863b0', '[\"*\"]', '2026-10-20 16:47:31', NULL, '2026-10-20 16:24:14', '2026-10-20 16:47:31');
+INSERT INTO `personal_access_tokens` VALUES (12, 'App\\Models\\TaiKhoan', 1, 'token_auth', 'c589a702380d99872b942394f46233023be5f31486a303b09ab2aecbeb4d5c55', '[\"*\"]', '2026-10-20 17:14:20', NULL, '2026-10-20 16:48:39', '2026-10-20 17:14:20');
+INSERT INTO `personal_access_tokens` VALUES (13, 'App\\Models\\TaiKhoan', 23, 'token_auth', '5d54defb2eb66c2bbc57df89231f910850a36651af6908daeadff7b0db878471', '[\"*\"]', NULL, NULL, '2026-10-21 05:19:01', '2026-10-21 05:19:01');
+INSERT INTO `personal_access_tokens` VALUES (15, 'App\\Models\\TaiKhoan', 1, 'token_auth', 'bdde02c6fbb6b93edc7a0dc6a5e3122c89d05c4b864d176fd9c16bf9854d1274', '[\"*\"]', '2026-10-23 02:43:58', NULL, '2026-10-23 02:14:03', '2026-10-23 02:43:58');
+INSERT INTO `personal_access_tokens` VALUES (17, 'App\\Models\\TaiKhoan', 1, 'token_auth', '70286f6f84738b5991aa15b74c799bddbadf9f7bd9a372f73fa52f85ce5a72c2', '[\"*\"]', '2026-10-24 14:28:28', NULL, '2026-10-23 15:28:24', '2026-10-24 14:28:28');
+INSERT INTO `personal_access_tokens` VALUES (18, 'App\\Models\\TaiKhoan', 1, 'token_auth', '7e1b60d8103f635770f206fbcd9c5e10404a18c76a08feb93738bb8ea6c58548', '[\"*\"]', NULL, NULL, '2026-11-03 13:03:13', '2026-11-03 13:03:13');
+INSERT INTO `personal_access_tokens` VALUES (19, 'App\\Models\\TaiKhoan', 18, 'token_auth', 'bae8f86bbe6093f095ed10995631bc2c1255cd84018af1a9b78321233e2b18a7', '[\"*\"]', NULL, NULL, '2026-11-03 13:03:14', '2026-11-03 13:03:14');
+INSERT INTO `personal_access_tokens` VALUES (21, 'App\\Models\\TaiKhoan', 18, 'token_auth', '4eee28604f68f87a54bb297b8d81e92fa5c33cfe71027c0645580d5f14d4cca3', '[\"*\"]', NULL, NULL, '2026-11-03 13:03:15', '2026-11-03 13:03:15');
+INSERT INTO `personal_access_tokens` VALUES (22, 'App\\Models\\TaiKhoan', 18, 'token_auth', 'a7a8067102be74468178dd9c5d5d1875fd353e9061e4b805b7d05205793ad277', '[\"*\"]', NULL, NULL, '2026-11-03 13:03:16', '2026-11-03 13:03:16');
+INSERT INTO `personal_access_tokens` VALUES (23, 'App\\Models\\TaiKhoan', 1, 'token_auth', '7aac3ed1805f56d4a24db37411800213fa47293995b98b3b458d751ed5bd4170', '[\"*\"]', NULL, NULL, '2026-11-03 13:04:58', '2026-11-03 13:04:58');
+INSERT INTO `personal_access_tokens` VALUES (24, 'App\\Models\\TaiKhoan', 18, 'token_auth', 'b1b2436b8464bf92e2f63b484c03d202685690b9cb3223471544bf9ae644afbc', '[\"*\"]', NULL, NULL, '2026-11-03 13:04:59', '2026-11-03 13:04:59');
+INSERT INTO `personal_access_tokens` VALUES (26, 'App\\Models\\TaiKhoan', 18, 'token_auth', 'e56c14b0215ccec29c408d39741f01363f5a517f96d745aa08ae5d94026844f2', '[\"*\"]', NULL, NULL, '2026-11-03 13:04:59', '2026-11-03 13:04:59');
+INSERT INTO `personal_access_tokens` VALUES (27, 'App\\Models\\TaiKhoan', 18, 'token_auth', '9ae25ab5cff833ff33a1a8a4bc84a6e1c1bc99c93542929bf2bb335ce99d54d4', '[\"*\"]', '2026-11-03 13:05:01', NULL, '2026-11-03 13:05:01', '2026-11-03 13:05:01');
+INSERT INTO `personal_access_tokens` VALUES (30, 'App\\Models\\TaiKhoan', 1, 'token_auth', 'a9405d81f42dbf62e60c4c3fb43c45ec1eef7b574405e2435c55c8a667f40c80', '[\"*\"]', '2026-11-03 16:21:31', NULL, '2026-11-03 13:11:13', '2026-11-03 16:21:31');
+INSERT INTO `personal_access_tokens` VALUES (31, 'App\\Models\\TaiKhoan', 7, 'token_auth', 'cd8bd206ed63368528d1160591b37d37849853e99c0904e4ec7a1d07fc16bf6c', '[\"*\"]', '2026-11-03 14:45:30', NULL, '2026-11-03 13:15:55', '2026-11-03 14:45:30');
+INSERT INTO `personal_access_tokens` VALUES (32, 'App\\Models\\TaiKhoan', 1, 'test_mgr', '2ed6152b13bcdc5ccb732b4ec278d8152fda4d1427503d5d649e7eb8e12a1bae', '[\"*\"]', NULL, NULL, '2026-11-03 13:47:12', '2026-11-03 13:47:12');
+INSERT INTO `personal_access_tokens` VALUES (33, 'App\\Models\\TaiKhoan', 2, 'test_staff', '12e242e7878a4e8ed537943deec42ff916a2c2748715a2aa564d3690827ca848', '[\"*\"]', NULL, NULL, '2026-11-03 13:47:12', '2026-11-03 13:47:12');
+INSERT INTO `personal_access_tokens` VALUES (34, 'App\\Models\\TaiKhoan', 1, 'live_mgr', 'e64d8cfa864e3bc0685ae81346bf824b5d5e4bf56652e242471d072874816b14', '[\"*\"]', NULL, NULL, '2026-11-03 14:21:04', '2026-11-03 14:21:04');
+INSERT INTO `personal_access_tokens` VALUES (35, 'App\\Models\\TaiKhoan', 2, 'live_staff', 'b564bafaa6c5feefeae7fda424e109e251d141505f686eba9ef63c90f4419362', '[\"*\"]', NULL, NULL, '2026-11-03 14:21:04', '2026-11-03 14:21:04');
+INSERT INTO `personal_access_tokens` VALUES (36, 'App\\Models\\TaiKhoan', 1, 'live_mgr', 'd1ecbb5fc7a241c0c039a3d0c0e6822547ca2977fe73f8d7ac7a68e428202f04', '[\"*\"]', NULL, NULL, '2026-11-03 14:21:24', '2026-11-03 14:21:24');
+INSERT INTO `personal_access_tokens` VALUES (37, 'App\\Models\\TaiKhoan', 2, 'live_staff', '3d906465eca05827f628f483cc964de350cbc51fcf163ea1e5f6d9c0862f19be', '[\"*\"]', NULL, NULL, '2026-11-03 14:21:24', '2026-11-03 14:21:24');
+INSERT INTO `personal_access_tokens` VALUES (38, 'App\\Models\\TaiKhoan', 1, 'live_mgr', '204bbbed9763bf447fcaff346360d3135f38a168d9d8f8eac2c0991cd6eec85b', '[\"*\"]', NULL, NULL, '2026-11-03 14:22:03', '2026-11-03 14:22:03');
+INSERT INTO `personal_access_tokens` VALUES (39, 'App\\Models\\TaiKhoan', 2, 'live_staff', '51bc654b9d639556857613cc22f84f9d21c67005597b0c43e22b13ecd0964d6d', '[\"*\"]', NULL, NULL, '2026-11-03 14:22:03', '2026-11-03 14:22:03');
+INSERT INTO `personal_access_tokens` VALUES (40, 'App\\Models\\TaiKhoan', 1, 'live_mgr', 'd98b0248f3cd1a66217c3bf62f21a8e8b0bd260dda9ac374afbe9dd7e0a75d11', '[\"*\"]', NULL, NULL, '2026-11-03 14:22:38', '2026-11-03 14:22:38');
+INSERT INTO `personal_access_tokens` VALUES (41, 'App\\Models\\TaiKhoan', 2, 'live_staff', '7cf0f6d9595b03a20f297bf922d90335c28f3d668faf608fdd12a535359f9c05', '[\"*\"]', NULL, NULL, '2026-11-03 14:22:38', '2026-11-03 14:22:38');
+INSERT INTO `personal_access_tokens` VALUES (42, 'App\\Models\\TaiKhoan', 1, 'live_mgr', '5fc790d11c0fc7a24dde9d79f051af49fab3b35c568fa58cce3e08fe2e954bd9', '[\"*\"]', NULL, NULL, '2026-11-03 14:26:15', '2026-11-03 14:26:15');
+INSERT INTO `personal_access_tokens` VALUES (43, 'App\\Models\\TaiKhoan', 2, 'live_staff', 'c8809fca901ae5fe41c8072644ab0ef0179768a633e4878f0459ae25a272a6af', '[\"*\"]', NULL, NULL, '2026-11-03 14:26:15', '2026-11-03 14:26:15');
+INSERT INTO `personal_access_tokens` VALUES (44, 'App\\Models\\TaiKhoan', 1, 'test_mgr', '892c7af89418b95056f1c4f4b3cbcea421e4d02b532673a4ac4534752fed3200', '[\"*\"]', NULL, NULL, '2026-11-03 14:44:24', '2026-11-03 14:44:24');
+INSERT INTO `personal_access_tokens` VALUES (45, 'App\\Models\\TaiKhoan', 2, 'token_auth', 'e3b3b634ec3a6ce87162aab0b4483697c51d2d4e8aa8aab789530c70768ec948', '[\"*\"]', '2026-11-03 15:17:44', NULL, '2026-11-03 15:16:57', '2026-11-03 15:17:44');
+INSERT INTO `personal_access_tokens` VALUES (46, 'App\\Models\\TaiKhoan', 1, 'token_auth', 'fe3291944a2b2e0727185b7bc0b773f9a2cfc8174790eac6e39e6f9ecec8d94c', '[\"*\"]', '2026-11-03 17:23:20', NULL, '2026-11-03 16:22:09', '2026-11-03 17:23:20');
+INSERT INTO `personal_access_tokens` VALUES (47, 'App\\Models\\TaiKhoan', 1, 'token_auth', '7948296873e9a689751dbc164246166deb4765f4bd07d7f25c124af9680ed9a6', '[\"*\"]', '2026-11-03 18:41:24', NULL, '2026-11-03 17:25:39', '2026-11-03 18:41:24');
+INSERT INTO `personal_access_tokens` VALUES (48, 'App\\Models\\TaiKhoan', 15, 'token_auth', 'afbb723562fe7a736e8833a889fbf638738554ee04c209b6706f88512f6e587f', '[\"*\"]', '2026-11-03 18:37:59', NULL, '2026-11-03 18:37:41', '2026-11-03 18:37:59');
+INSERT INTO `personal_access_tokens` VALUES (50, 'App\\Models\\TaiKhoan', 1, 'token_auth', 'd84527f7432fc61db96aed347f8a0497ac818603706facb3e61d21b8703b2f98', '[\"*\"]', '2026-11-04 13:59:32', NULL, '2026-11-04 05:47:11', '2026-11-04 13:59:32');
+INSERT INTO `personal_access_tokens` VALUES (51, 'App\\Models\\TaiKhoan', 24, 'token_auth', 'a78a4c267226a4cf830d03d7e0f6c517291e94b8de183806f8c929d56fcc86ed', '[\"*\"]', NULL, NULL, '2026-11-04 06:38:13', '2026-11-04 06:38:13');
+INSERT INTO `personal_access_tokens` VALUES (52, 'App\\Models\\TaiKhoan', 24, 'token_auth', '02dfe4e6ca33aba0941950d2139447ce44743507e118d93829f96f8933273189', '[\"*\"]', NULL, NULL, '2026-11-04 06:38:15', '2026-11-04 06:38:15');
+INSERT INTO `personal_access_tokens` VALUES (56, 'App\\Models\\TaiKhoan', 1, 'token_auth', 'cbbb12cb8e32b049736775280eb265c8a23cba7942e670c0ca58bd75b5b4d06a', '[\"*\"]', '2026-11-04 11:34:55', NULL, '2026-11-04 10:57:23', '2026-11-04 11:34:55');
+INSERT INTO `personal_access_tokens` VALUES (57, 'App\\Models\\TaiKhoan', 27, 'token_auth', '6a78daa53f805139fa1f6eb789ccb6a8e72dc7bf3d600207838af203f0d77a9a', '[\"*\"]', '2026-11-04 16:49:55', NULL, '2026-11-04 11:14:54', '2026-11-04 16:49:55');
+INSERT INTO `personal_access_tokens` VALUES (58, 'App\\Models\\TaiKhoan', 18, 'token_auth', '5986d1af038eb9223104fcae6b8d574404c7e9480ad153a0aaa150df27f4f3ef', '[\"*\"]', '2026-11-05 11:42:54', NULL, '2026-11-05 03:47:40', '2026-11-05 11:42:54');
+INSERT INTO `personal_access_tokens` VALUES (59, 'App\\Models\\TaiKhoan', 1, 'token_auth', 'fb9d43a3d1e18733267ae8c5f9bf5b5b91481591611dca2a2cbfb9deb0d17cf0', '[\"*\"]', '2026-11-05 14:02:25', NULL, '2026-11-05 03:49:53', '2026-11-05 14:02:25');
+INSERT INTO `personal_access_tokens` VALUES (60, 'App\\Models\\TaiKhoan', 17, 'token_auth', 'b8440c6c42b88323534c181211f5f0b9f4804b0c8d7bda3cbb4e007272af74d8', '[\"*\"]', '2026-11-05 11:43:10', NULL, '2026-11-05 04:47:14', '2026-11-05 11:43:10');
+INSERT INTO `personal_access_tokens` VALUES (61, 'App\\Models\\TaiKhoan', 27, 'token_auth', '62b72642388c94212323762b5fbd61912862db832093d3c5547283eb28c5ac46', '[\"*\"]', '2026-11-05 05:38:44', NULL, '2026-11-05 05:38:39', '2026-11-05 05:38:44');
+INSERT INTO `personal_access_tokens` VALUES (63, 'App\\Models\\TaiKhoan', 1, 'token_auth', '0a78ad32f86dcaba4567ca6f5428edcc08cd9bfeb4b46afc3df403ece98980e0', '[\"*\"]', '2026-11-06 15:21:42', NULL, '2026-11-06 11:23:54', '2026-11-06 15:21:42');
+INSERT INTO `personal_access_tokens` VALUES (64, 'App\\Models\\TaiKhoan', 1, 'token_auth', '67050141ce01d6d331804f36af3ac0835a41b338bcadb12d7624dee99635b482', '[\"*\"]', '2026-11-06 16:57:17', NULL, '2026-11-06 14:03:16', '2026-11-06 16:57:17');
+INSERT INTO `personal_access_tokens` VALUES (65, 'App\\Models\\TaiKhoan', 2, 'token_auth', '59c8128e5dbf472562b3d1c7a5d079e888411ab5aa20b0ee9cc7a74b47dafb2d', '[\"*\"]', '2026-11-06 16:57:32', NULL, '2026-11-06 15:25:59', '2026-11-06 16:57:32');
+INSERT INTO `personal_access_tokens` VALUES (66, 'App\\Models\\TaiKhoan', 1, 'token_auth', '9a41d83522b5c6c75af888c3e8fd12aebcb0dd4d9a19b951055387b05a1d81fb', '[\"*\"]', '2026-11-08 03:23:25', NULL, '2026-11-08 02:00:27', '2026-11-08 03:23:25');
+INSERT INTO `personal_access_tokens` VALUES (67, 'App\\Models\\TaiKhoan', 2, 'token_auth', '4fe3f78f83c88ac98e9795946c50d178c2961bdb054613f00918f153b67bc8eb', '[\"*\"]', '2026-11-08 02:39:13', NULL, '2026-11-08 02:01:21', '2026-11-08 02:39:13');
+INSERT INTO `personal_access_tokens` VALUES (68, 'App\\Models\\TaiKhoan', 1, 'token_auth', 'e2b54daa34110b0a5f39d6f5201fbc9333e58871288cd2bf09999fdf7d3e92de', '[\"*\"]', '2026-11-08 14:31:19', NULL, '2026-11-08 14:17:14', '2026-11-08 14:31:19');
+INSERT INTO `personal_access_tokens` VALUES (69, 'App\\Models\\TaiKhoan', 1, 'token_auth', '9fe881e3921bbe34d277b7e0cd91b746a56cc2007cd2c859e9bc725daf824f1f', '[\"*\"]', '2026-11-09 10:09:08', NULL, '2026-11-09 08:39:28', '2026-11-09 10:09:08');
+INSERT INTO `personal_access_tokens` VALUES (70, 'App\\Models\\TaiKhoan', 2, 'token_auth', '2664b46500cbb643b673a074b8529af1d799e033226b52dc4571d28aaf61353e', '[\"*\"]', '2026-11-09 08:40:25', NULL, '2026-11-09 08:40:04', '2026-11-09 08:40:25');
+INSERT INTO `personal_access_tokens` VALUES (71, 'App\\Models\\TaiKhoan', 1, 'token_auth', '3bb8b112eac5747f19c794d2ece1ffe5e40dac15c3a121de7c867bfee7d526c7', '[\"*\"]', '2026-11-09 12:35:57', NULL, '2026-11-09 12:09:24', '2026-11-09 12:35:57');
+INSERT INTO `personal_access_tokens` VALUES (72, 'App\\Models\\TaiKhoan', 2, 'token_auth', 'ed21829610da9e8f24361c527f864891674961b26fa8ce4f9b13d0d9612c960f', '[\"*\"]', '2026-11-09 12:49:30', NULL, '2026-11-09 12:24:51', '2026-11-09 12:49:30');
+INSERT INTO `personal_access_tokens` VALUES (73, 'App\\Models\\TaiKhoan', 1, 'token_auth', '3e64d46bb45cf592ef43e7cd02151e05733655684057796667009d6c3cb1e9b8', '[\"*\"]', '2026-11-10 13:42:33', NULL, '2026-11-10 10:22:53', '2026-11-10 13:42:33');
+INSERT INTO `personal_access_tokens` VALUES (75, 'App\\Models\\TaiKhoan', 18, 'token_auth', '6049269129c0a8ace4370ce248eecdc8dab6f2f16c1165447ca9a3b2473a3ab4', '[\"*\"]', '2026-11-10 10:48:41', NULL, '2026-11-10 10:48:40', '2026-11-10 10:48:41');
+INSERT INTO `personal_access_tokens` VALUES (76, 'App\\Models\\TaiKhoan', 2, 'token_auth', '6c73285f2bde286a890aa4264631f5bc9e3ee94189c9b560ceb5e3697500c8bc', '[\"*\"]', NULL, NULL, '2026-11-10 10:48:41', '2026-11-10 10:48:41');
+INSERT INTO `personal_access_tokens` VALUES (78, 'App\\Models\\TaiKhoan', 1, 'token_auth', 'ed98424cfef946a5d7600b746e444c85f8c13ff0e131ed3db65419d11c661b13', '[\"*\"]', NULL, NULL, '2026-11-10 10:48:45', '2026-11-10 10:48:45');
+INSERT INTO `personal_access_tokens` VALUES (79, 'App\\Models\\TaiKhoan', 18, 'token_auth', '225c1c56922f1e35c3eb0b39c488027c48c898faf6b1588562c22f17f511b80d', '[\"*\"]', NULL, NULL, '2026-11-10 10:48:46', '2026-11-10 10:48:46');
+INSERT INTO `personal_access_tokens` VALUES (80, 'App\\Models\\TaiKhoan', 2, 'test', '7e1493e845de6787924e3d26e61f8fb7ba565e5cf72134a947fb8e7fd7f89769', '[\"*\"]', '2026-11-10 10:49:11', NULL, '2026-11-10 10:49:11', '2026-11-10 10:49:11');
+INSERT INTO `personal_access_tokens` VALUES (82, 'App\\Models\\TaiKhoan', 1, 'test', '1060545a96a8445fac37358dadd1fba99dab9c780623edf7e690fb448c186a33', '[\"*\"]', '2026-11-10 10:49:11', NULL, '2026-11-10 10:49:11', '2026-11-10 10:49:11');
+INSERT INTO `personal_access_tokens` VALUES (83, 'App\\Models\\TaiKhoan', 18, 'token_auth', 'ce0c7ba190d38bf33419443dbe3da149adbedbecfdb0aca5fc7220b9839bc3f0', '[\"*\"]', '2026-11-10 10:49:49', NULL, '2026-11-10 10:49:46', '2026-11-10 10:49:49');
+INSERT INTO `personal_access_tokens` VALUES (84, 'App\\Models\\TaiKhoan', 2, 'token_auth', '79bdd7202893a665e4e645c2db464005247725fa8c7100740365f2bd75800b14', '[\"*\"]', '2026-11-10 10:49:47', NULL, '2026-11-10 10:49:46', '2026-11-10 10:49:47');
+INSERT INTO `personal_access_tokens` VALUES (86, 'App\\Models\\TaiKhoan', 1, 'token_auth', '6bff8819f48b02af1c91092af05a1ce03b068b99c09e32bfd8234dd5daa666df', '[\"*\"]', '2026-11-10 10:49:50', NULL, '2026-11-10 10:49:50', '2026-11-10 10:49:50');
+INSERT INTO `personal_access_tokens` VALUES (87, 'App\\Models\\TaiKhoan', 18, 'token_auth', '8d8aa3e5273cf7ee79d6dd950fdc60c547ec614bc70897e48b095733ca04c78d', '[\"*\"]', NULL, NULL, '2026-11-10 10:49:51', '2026-11-10 10:49:51');
+INSERT INTO `personal_access_tokens` VALUES (88, 'App\\Models\\TaiKhoan', 18, 'token_auth', '2b67639c7456bd680f66c86c646204d4c411a65ae6d37a99b149211b5b6106e9', '[\"*\"]', '2026-11-10 11:21:45', NULL, '2026-11-10 10:54:04', '2026-11-10 11:21:45');
+INSERT INTO `personal_access_tokens` VALUES (91, 'App\\Models\\TaiKhoan', 7, 'token_auth', 'accc2be6ed401ea250fbc7fadf7e7e19b0a8bf9ff58f314dc7b41c1083c1221d', '[\"*\"]', '2026-11-10 13:17:09', NULL, '2026-11-10 12:32:00', '2026-11-10 13:17:09');
+INSERT INTO `personal_access_tokens` VALUES (92, 'App\\Models\\TaiKhoan', 12, 'token_auth', 'd1e25c32bbed5ea3809739e80950379a7bfed9d4f07c915299306b7bf0232567', '[\"*\"]', '2026-11-10 13:17:07', NULL, '2026-11-10 12:34:47', '2026-11-10 13:17:07');
+INSERT INTO `personal_access_tokens` VALUES (93, 'App\\Models\\TaiKhoan', 12, 'token_auth', '690562e60864f7bb02c4837a4a309760cdad4cbf08b703022de2c27f173c59ca', '[\"*\"]', '2026-11-10 13:17:52', NULL, '2026-11-10 13:17:38', '2026-11-10 13:17:52');
+INSERT INTO `personal_access_tokens` VALUES (94, 'App\\Models\\TaiKhoan', 12, 'token_auth', '534d393348e96bebfa30ef76b8199ea6a6415d3592883cca5a760cf36a7ac7a2', '[\"*\"]', '2026-11-10 13:45:21', NULL, '2026-11-10 13:17:53', '2026-11-10 13:45:21');
+INSERT INTO `personal_access_tokens` VALUES (95, 'App\\Models\\TaiKhoan', 2, 'token_auth', '9005e48af3f444d0976ea3d5bba56dc18ba74e4602fa2378cee8acae59cca0db', '[\"*\"]', '2026-11-10 13:45:23', NULL, '2026-11-10 13:22:43', '2026-11-10 13:45:23');
+INSERT INTO `personal_access_tokens` VALUES (96, 'App\\Models\\TaiKhoan', 1, 'token_auth', '85737dbf2e0d659ad26cb9bf9c225911d0d772073b3adde6804c135c1d8b0126', '[\"*\"]', '2026-11-10 14:48:26', NULL, '2026-11-10 13:42:47', '2026-11-10 14:48:26');
+INSERT INTO `personal_access_tokens` VALUES (100, 'App\\Models\\TaiKhoan', 4, 'token_auth', '6b6b801c62301772fbb7a140b2b5d57ddb76fa95e5d85d5eb12ec568afdd723a', '[\"*\"]', '2026-11-10 13:57:57', NULL, '2026-11-10 13:52:40', '2026-11-10 13:57:57');
+INSERT INTO `personal_access_tokens` VALUES (102, 'App\\Models\\TaiKhoan', 4, 'token_auth', 'da7713bd73a189253ee89380bb60560ecb9794d619aef3c55443751eab3bbb8e', '[\"*\"]', '2026-11-10 14:44:11', NULL, '2026-11-10 14:41:10', '2026-11-10 14:44:11');
+INSERT INTO `personal_access_tokens` VALUES (103, 'App\\Models\\TaiKhoan', 29, 'token_auth', 'd573fe7dec6026b2f6bf3864597c566cd0d1f491efba097b3218ee237b8f31f3', '[\"*\"]', '2026-11-10 14:48:49', NULL, '2026-11-10 14:44:26', '2026-11-10 14:48:49');
+INSERT INTO `personal_access_tokens` VALUES (104, 'App\\Models\\TaiKhoan', 18, 'token_auth', '72e6298ad864b88252dfff03e67733b4b471b8adb51fe303529223b1e3b4e768', '[\"*\"]', '2026-11-10 14:51:11', NULL, '2026-11-10 14:49:33', '2026-11-10 14:51:11');
+INSERT INTO `personal_access_tokens` VALUES (105, 'App\\Models\\TaiKhoan', 18, 'token_auth', '8ff3c9a673f68e68483c48ab0692ef804513a20cb8e471c0cb8e3217482e474f', '[\"*\"]', NULL, NULL, '2026-11-10 14:51:53', '2026-11-10 14:51:53');
+INSERT INTO `personal_access_tokens` VALUES (106, 'App\\Models\\TaiKhoan', 18, 'token_auth', '96d8458140223ab261be481604181003ebe978db489defe46b4154d194c80416', '[\"*\"]', NULL, NULL, '2026-11-10 14:52:21', '2026-11-10 14:52:21');
+INSERT INTO `personal_access_tokens` VALUES (107, 'App\\Models\\TaiKhoan', 1, 'token_auth', '9acd4f896d8832b620b095855934e63b28f31ecd91cbe0d64d0b02d3e900bc68', '[\"*\"]', '2026-11-10 17:11:53', NULL, '2026-11-10 14:52:47', '2026-11-10 17:11:53');
+INSERT INTO `personal_access_tokens` VALUES (109, 'App\\Models\\TaiKhoan', 29, 'token_auth', '0c53ca6ca21e6381375b11661189fc997bb3b1fe4c927b5f851942646c7f61f7', '[\"*\"]', '2026-11-10 17:11:15', NULL, '2026-11-10 14:56:11', '2026-11-10 17:11:15');
+INSERT INTO `personal_access_tokens` VALUES (110, 'App\\Models\\TaiKhoan', 27, 'token_auth', 'b95a9a17c905ea0aaabb3d51b58b20d9b6ae92c7b06298b351fdf32325e5e8f0', '[\"*\"]', '2026-11-10 17:11:51', NULL, '2026-11-10 15:27:03', '2026-11-10 17:11:51');
+INSERT INTO `personal_access_tokens` VALUES (111, 'App\\Models\\TaiKhoan', 12, 'token_auth', '1b8c337b808c133d4c682f4dd3eaec59b6bfd5fd5832182d052c1a6f55ccbe27', '[\"*\"]', '2026-11-11 07:37:29', NULL, '2026-11-11 06:36:28', '2026-11-11 07:37:29');
+INSERT INTO `personal_access_tokens` VALUES (112, 'App\\Models\\TaiKhoan', 1, 'token_auth', '8b6dc884c545897f16f68dd3d0311b2a9c1295142866422f899883c96f952772', '[\"*\"]', '2026-11-11 06:46:42', NULL, '2026-11-11 06:36:38', '2026-11-11 06:46:42');
+INSERT INTO `personal_access_tokens` VALUES (114, 'App\\Models\\TaiKhoan', 1, 'token_auth', 'df8684b08b12cdc8a5308cc44142b28bc6df7417a0baa94ca0c889d4ed8952d5', '[\"*\"]', '2026-11-12 05:53:52', NULL, '2026-11-12 05:47:39', '2026-11-12 05:53:52');
+INSERT INTO `personal_access_tokens` VALUES (116, 'App\\Models\\TaiKhoan', 27, 'token_auth', '701e1d9d4b263bf5d4d7d391fe46c46375e4cdd38557b547455f537a7e341974', '[\"*\"]', '2026-11-12 05:54:06', NULL, '2026-11-12 05:53:02', '2026-11-12 05:54:06');
+INSERT INTO `personal_access_tokens` VALUES (117, 'App\\Models\\TaiKhoan', 12, 'token_auth', '487afb86bb196d340066d5de0e4d52f60a51567c3e4c5f3e4f1bf2b8f184d38e', '[\"*\"]', '2026-11-12 11:29:56', NULL, '2026-11-12 08:02:42', '2026-11-12 11:29:56');
+INSERT INTO `personal_access_tokens` VALUES (118, 'App\\Models\\TaiKhoan', 1, 'token_auth', '6ccbc4abe8a109b8128f5ca510aa49dc7d489f71b2d876745c5644a0f5590a95', '[\"*\"]', '2026-11-12 11:29:54', NULL, '2026-11-12 08:03:02', '2026-11-12 11:29:54');
+INSERT INTO `personal_access_tokens` VALUES (120, 'App\\Models\\TaiKhoan', 10, 'token_auth', '113d3280f434e6cdc974cf66b307e5974c745167baa504a4d3cbaef3a993769d', '[\"*\"]', '2026-11-12 11:29:56', NULL, '2026-11-12 08:13:33', '2026-11-12 11:29:56');
+INSERT INTO `personal_access_tokens` VALUES (121, 'App\\Models\\TaiKhoan', 1, 'token_auth', '42f710e7b604195595dd71c0d34572474a424f714cac327fc9c9081ab9ab9287', '[\"*\"]', '2026-11-12 14:38:52', NULL, '2026-11-12 11:41:12', '2026-11-12 14:38:52');
+INSERT INTO `personal_access_tokens` VALUES (122, 'App\\Models\\TaiKhoan', 12, 'token_auth', 'f9b39c1dc139ef54019ed722fd0b9a6b7efdf41f5437925fbdfcd7ca1d1fa322', '[\"*\"]', '2026-11-13 15:31:18', NULL, '2026-11-13 14:45:11', '2026-11-13 15:31:18');
+INSERT INTO `personal_access_tokens` VALUES (123, 'App\\Models\\TaiKhoan', 1, 'token_auth', '4bd34e7a0eb2a49ec1e8f47c5cc0f1657fc193a874047dc2a0c477b62dcde916', '[\"*\"]', '2026-11-13 17:00:41', NULL, '2026-11-13 14:45:20', '2026-11-13 17:00:41');
+INSERT INTO `personal_access_tokens` VALUES (124, 'App\\Models\\TaiKhoan', 12, 'token_auth', '916a320c0cb180d0589d42d7a2aea64446070eb9967b14941442bdf89e1ab434', '[\"*\"]', '2026-11-16 02:39:48', NULL, '2026-11-16 02:39:34', '2026-11-16 02:39:48');
+INSERT INTO `personal_access_tokens` VALUES (125, 'App\\Models\\TaiKhoan', 1, 'token_auth', 'fc4606d28d04006210b687c0083ef01383903811429a23880d83696667b38b8e', '[\"*\"]', '2026-11-16 02:57:19', NULL, '2026-11-16 02:40:30', '2026-11-16 02:57:19');
+INSERT INTO `personal_access_tokens` VALUES (126, 'App\\Models\\TaiKhoan', 12, 'token_auth', 'febed258ac8905cd608b710f684a9d43a0e79909048d6cc649f0bd7f3f812eb7', '[\"*\"]', '2026-11-18 14:11:54', NULL, '2026-11-18 11:47:35', '2026-11-18 14:11:54');
+INSERT INTO `personal_access_tokens` VALUES (127, 'App\\Models\\TaiKhoan', 1, 'token_auth', '1b2e131a4f32e69229c38a6e589ae36ffadfb4da392b5f62c997080214b30c80', '[\"*\"]', '2026-11-18 14:08:06', NULL, '2026-11-18 11:48:10', '2026-11-18 14:08:06');
+INSERT INTO `personal_access_tokens` VALUES (130, 'App\\Models\\TaiKhoan', 12, 'token_auth', 'e20fd9ea2e92b53b237925c86d79255dfd656450a7e2f183c2da255011b6a3e2', '[\"*\"]', '2026-11-18 14:07:34', NULL, '2026-11-18 14:07:27', '2026-11-18 14:07:34');
+INSERT INTO `personal_access_tokens` VALUES (131, 'App\\Models\\TaiKhoan', 1, 'token_auth', '4eecf257f5cc64031de1b7594922e6e5ba8513382be64bbc61c7230461b47bbb', '[\"*\"]', '2026-11-18 14:25:59', NULL, '2026-11-18 14:23:04', '2026-11-18 14:25:59');
+INSERT INTO `personal_access_tokens` VALUES (132, 'App\\Models\\TaiKhoan', 3, 'token_auth', '696ec2919925ab1ae97bca02b0d846747ba959bb9257f20ce8780b5a198b581d', '[\"*\"]', '2026-11-18 23:36:33', NULL, '2026-11-18 14:24:46', '2026-11-18 23:36:33');
+INSERT INTO `personal_access_tokens` VALUES (133, 'App\\Models\\TaiKhoan', 2, 'token_auth', '1f3012356b5d4e9a7c65d8ecbdaf39802e2b1acc84f168ac1dfd2e014d6216c1', '[\"*\"]', '2026-11-18 22:19:13', NULL, '2026-11-18 22:19:10', '2026-11-18 22:19:13');
+INSERT INTO `personal_access_tokens` VALUES (134, 'App\\Models\\TaiKhoan', 2, 'token_auth', '72e49df4c0b428c0ad65be57a6c79abf868d5a21d0426e90fdbfd5ec5e83d983', '[\"*\"]', '2026-11-18 22:20:29', NULL, '2026-11-18 22:20:24', '2026-11-18 22:20:29');
+INSERT INTO `personal_access_tokens` VALUES (135, 'App\\Models\\TaiKhoan', 2, 'token_auth', '09945083599ffdc0837e35de665613cfcbceae8d69335c3e2988ad4bf43c4ac8', '[\"*\"]', '2026-11-18 22:22:35', NULL, '2026-11-18 22:21:57', '2026-11-18 22:22:35');
+INSERT INTO `personal_access_tokens` VALUES (136, 'App\\Models\\TaiKhoan', 2, 'token_auth', '850e2ba37d5c6c5a2ee7b3c2edf1721f8ae15c86d884617045eddf5b5a857b19', '[\"*\"]', '2026-11-18 22:24:38', NULL, '2026-11-18 22:24:34', '2026-11-18 22:24:38');
+INSERT INTO `personal_access_tokens` VALUES (137, 'App\\Models\\TaiKhoan', 12, 'token_auth', '93c75ecf972e35403219171aacffdc8b02582d15b5f95147c0a7e958e44cebb2', '[\"*\"]', '2026-11-18 18:07:48', NULL, '2026-11-18 18:00:45', '2026-11-18 18:07:48');
+INSERT INTO `personal_access_tokens` VALUES (138, 'App\\Models\\TaiKhoan', 1, 'token_auth', '97d5468d34cea4eedfad712c4db7215f5c012be6c2f2920b2de345cf095c26b2', '[\"*\"]', '2026-11-18 18:07:18', NULL, '2026-11-18 18:06:32', '2026-11-18 18:07:18');
+
+-- ----------------------------
+-- Table structure for phan_cong_cas
+-- ----------------------------
+DROP TABLE IF EXISTS `phan_cong_cas`;
+CREATE TABLE `phan_cong_cas`  (
+  `phan_cong_ca_id` bigint UNSIGNED NOT NULL AUTO_INCREMENT,
+  `lich_id` bigint UNSIGNED NOT NULL,
+  `nhu_cau_ca_id` bigint UNSIGNED NOT NULL,
+  `nhan_vien_id` bigint UNSIGNED NOT NULL,
+  `ca_mau_id` bigint UNSIGNED NOT NULL,
+  `ngay_lam` date NOT NULL,
+  `trang_thai` varchar(30) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `xac_nhan` tinyint(1) NOT NULL DEFAULT 0,
+  `created_at` timestamp NULL DEFAULT NULL,
+  `updated_at` timestamp NULL DEFAULT NULL,
+  PRIMARY KEY (`phan_cong_ca_id`) USING BTREE,
+  INDEX `idx_pcc_nhanvien_ngaylam`(`nhan_vien_id` ASC, `ngay_lam` ASC) USING BTREE
+) ENGINE = InnoDB AUTO_INCREMENT = 1644 CHARACTER SET = utf8mb4 COLLATE = utf8mb4_unicode_ci ROW_FORMAT = DYNAMIC;
+
+-- ----------------------------
+-- Records of phan_cong_cas
+-- ----------------------------
+INSERT INTO `phan_cong_cas` VALUES (1, 1, 1, 1, 1, '2026-10-19', 'ASSIGNED', 0, NULL, NULL);
+INSERT INTO `phan_cong_cas` VALUES (2, 1, 2, 2, 2, '2026-10-20', 'ASSIGNED', 1, NULL, NULL);
+INSERT INTO `phan_cong_cas` VALUES (3, 1, 3, 3, 3, '2026-10-21', 'ASSIGNED', 0, NULL, NULL);
+INSERT INTO `phan_cong_cas` VALUES (4, 1, 4, 4, 4, '2026-10-22', 'ASSIGNED', 1, NULL, NULL);
+INSERT INTO `phan_cong_cas` VALUES (5, 1, 5, 5, 5, '2026-10-23', 'ASSIGNED', 0, NULL, NULL);
+INSERT INTO `phan_cong_cas` VALUES (6, 1, 6, 6, 6, '2026-10-24', 'ASSIGNED', 1, NULL, NULL);
+INSERT INTO `phan_cong_cas` VALUES (7, 1, 7, 7, 7, '2026-10-25', 'ASSIGNED', 0, NULL, NULL);
+INSERT INTO `phan_cong_cas` VALUES (8, 1, 8, 8, 8, '2026-10-19', 'ASSIGNED', 1, NULL, NULL);
+INSERT INTO `phan_cong_cas` VALUES (9, 1, 9, 9, 9, '2026-10-20', 'ASSIGNED', 0, NULL, NULL);
+INSERT INTO `phan_cong_cas` VALUES (10, 1, 10, 10, 10, '2026-10-21', 'ASSIGNED', 1, NULL, NULL);
+INSERT INTO `phan_cong_cas` VALUES (11, 1, 11, 11, 11, '2026-10-22', 'ASSIGNED', 0, NULL, NULL);
+INSERT INTO `phan_cong_cas` VALUES (12, 1, 12, 12, 12, '2026-10-23', 'ASSIGNED', 1, NULL, NULL);
+INSERT INTO `phan_cong_cas` VALUES (13, 1, 13, 13, 13, '2026-10-24', 'ASSIGNED', 0, NULL, NULL);
+INSERT INTO `phan_cong_cas` VALUES (14, 1, 14, 14, 14, '2026-10-25', 'ASSIGNED', 1, NULL, NULL);
+INSERT INTO `phan_cong_cas` VALUES (15, 1, 15, 15, 15, '2026-10-19', 'ASSIGNED', 0, NULL, NULL);
+INSERT INTO `phan_cong_cas` VALUES (1138, 3, 1000130, 2, 2, '2026-11-02', 'ASSIGNED', 0, '2026-11-04 13:29:07', '2026-11-04 13:29:07');
+INSERT INTO `phan_cong_cas` VALUES (1139, 3, 1000136, 2, 1, '2026-11-03', 'ASSIGNED', 0, '2026-11-04 13:29:07', '2026-11-04 13:29:07');
+INSERT INTO `phan_cong_cas` VALUES (1140, 3, 1000145, 2, 1, '2026-11-04', 'ASSIGNED', 0, '2026-11-04 13:29:07', '2026-11-04 13:29:07');
+INSERT INTO `phan_cong_cas` VALUES (1141, 3, 1000154, 2, 1, '2026-11-05', 'ASSIGNED', 0, '2026-11-04 13:29:07', '2026-11-04 13:29:07');
+INSERT INTO `phan_cong_cas` VALUES (1142, 3, 1000163, 2, 1, '2026-11-06', 'ASSIGNED', 0, '2026-11-04 13:29:07', '2026-11-04 13:29:07');
+INSERT INTO `phan_cong_cas` VALUES (1143, 3, 1000181, 2, 1, '2026-11-08', 'ASSIGNED', 0, '2026-11-04 13:29:07', '2026-11-04 13:29:07');
+INSERT INTO `phan_cong_cas` VALUES (1144, 3, 1000128, 3, 1, '2026-11-02', 'ASSIGNED', 0, '2026-11-04 13:29:07', '2026-11-04 13:29:07');
+INSERT INTO `phan_cong_cas` VALUES (1145, 3, 1000137, 3, 1, '2026-11-03', 'ASSIGNED', 0, '2026-11-04 13:29:07', '2026-11-04 13:29:07');
+INSERT INTO `phan_cong_cas` VALUES (1146, 3, 1000149, 3, 2, '2026-11-04', 'ASSIGNED', 0, '2026-11-04 13:29:07', '2026-11-04 13:29:07');
+INSERT INTO `phan_cong_cas` VALUES (1147, 3, 1000152, 3, 3, '2026-11-04', 'ASSIGNED', 0, '2026-11-04 13:29:07', '2026-11-04 13:29:07');
+INSERT INTO `phan_cong_cas` VALUES (1148, 3, 1000158, 3, 2, '2026-11-05', 'ASSIGNED', 0, '2026-11-04 13:29:07', '2026-11-04 13:29:07');
+INSERT INTO `phan_cong_cas` VALUES (1149, 3, 1000127, 4, 1, '2026-11-02', 'ASSIGNED', 0, '2026-11-04 13:29:07', '2026-11-04 13:29:07');
+INSERT INTO `phan_cong_cas` VALUES (1150, 3, 1000142, 4, 3, '2026-11-03', 'ASSIGNED', 0, '2026-11-04 13:29:07', '2026-11-04 13:29:07');
+INSERT INTO `phan_cong_cas` VALUES (1151, 3, 1000148, 4, 2, '2026-11-04', 'ASSIGNED', 0, '2026-11-04 13:29:07', '2026-11-04 13:29:07');
+INSERT INTO `phan_cong_cas` VALUES (1152, 3, 1000169, 4, 3, '2026-11-06', 'ASSIGNED', 0, '2026-11-04 13:29:07', '2026-11-04 13:29:07');
+INSERT INTO `phan_cong_cas` VALUES (1153, 3, 1000175, 4, 2, '2026-11-07', 'ASSIGNED', 0, '2026-11-04 13:29:07', '2026-11-04 13:29:07');
+INSERT INTO `phan_cong_cas` VALUES (1154, 3, 1000178, 4, 3, '2026-11-07', 'ASSIGNED', 0, '2026-11-04 13:29:07', '2026-11-04 13:29:07');
+INSERT INTO `phan_cong_cas` VALUES (1155, 3, 1000140, 5, 2, '2026-11-03', 'ASSIGNED', 0, '2026-11-04 13:29:07', '2026-11-04 13:29:07');
+INSERT INTO `phan_cong_cas` VALUES (1156, 3, 1000164, 5, 1, '2026-11-06', 'ASSIGNED', 0, '2026-11-04 13:29:07', '2026-11-04 13:29:07');
+INSERT INTO `phan_cong_cas` VALUES (1157, 3, 1000179, 5, 3, '2026-11-07', 'ASSIGNED', 0, '2026-11-04 13:29:07', '2026-11-04 13:29:07');
+INSERT INTO `phan_cong_cas` VALUES (1158, 3, 1000136, 6, 1, '2026-11-03', 'ASSIGNED', 0, '2026-11-04 13:29:07', '2026-11-04 13:29:07');
+INSERT INTO `phan_cong_cas` VALUES (1159, 3, 1000145, 6, 1, '2026-11-04', 'ASSIGNED', 0, '2026-11-04 13:29:07', '2026-11-04 13:29:07');
+INSERT INTO `phan_cong_cas` VALUES (1160, 3, 1000157, 6, 2, '2026-11-05', 'ASSIGNED', 0, '2026-11-04 13:29:07', '2026-11-04 13:29:07');
+INSERT INTO `phan_cong_cas` VALUES (1161, 3, 1000163, 6, 1, '2026-11-06', 'ASSIGNED', 0, '2026-11-04 13:29:07', '2026-11-04 13:29:07');
+INSERT INTO `phan_cong_cas` VALUES (1162, 3, 1000172, 6, 1, '2026-11-07', 'ASSIGNED', 0, '2026-11-04 13:29:07', '2026-11-04 13:29:07');
+INSERT INTO `phan_cong_cas` VALUES (1163, 3, 1000181, 6, 1, '2026-11-08', 'ASSIGNED', 0, '2026-11-04 13:29:07', '2026-11-04 13:29:07');
+INSERT INTO `phan_cong_cas` VALUES (1164, 3, 1000146, 7, 1, '2026-11-04', 'ASSIGNED', 0, '2026-11-04 13:29:07', '2026-11-04 13:29:07');
+INSERT INTO `phan_cong_cas` VALUES (1165, 3, 1000173, 7, 1, '2026-11-07', 'ASSIGNED', 0, '2026-11-04 13:29:07', '2026-11-04 13:29:07');
+INSERT INTO `phan_cong_cas` VALUES (1166, 3, 1000182, 7, 1, '2026-11-08', 'ASSIGNED', 0, '2026-11-04 13:29:07', '2026-11-04 13:29:07');
+INSERT INTO `phan_cong_cas` VALUES (1167, 3, 1000133, 8, 3, '2026-11-02', 'ASSIGNED', 0, '2026-11-04 13:29:07', '2026-11-04 13:29:07');
+INSERT INTO `phan_cong_cas` VALUES (1168, 3, 1000151, 8, 3, '2026-11-04', 'ASSIGNED', 0, '2026-11-04 13:29:07', '2026-11-04 13:29:07');
+INSERT INTO `phan_cong_cas` VALUES (1169, 3, 1000160, 8, 3, '2026-11-05', 'ASSIGNED', 0, '2026-11-04 13:29:07', '2026-11-04 13:29:07');
+INSERT INTO `phan_cong_cas` VALUES (1170, 3, 1000166, 8, 2, '2026-11-06', 'ASSIGNED', 0, '2026-11-04 13:29:07', '2026-11-05 11:33:35');
+INSERT INTO `phan_cong_cas` VALUES (1171, 3, 1000172, 8, 1, '2026-11-07', 'ASSIGNED', 0, '2026-11-04 13:29:07', '2026-11-04 13:29:07');
+INSERT INTO `phan_cong_cas` VALUES (1172, 3, 1000184, 8, 2, '2026-11-08', 'ASSIGNED', 0, '2026-11-04 13:29:07', '2026-11-04 13:29:07');
+INSERT INTO `phan_cong_cas` VALUES (1173, 3, 1000130, 10, 2, '2026-11-02', 'ASSIGNED', 0, '2026-11-04 13:29:07', '2026-11-04 13:29:07');
+INSERT INTO `phan_cong_cas` VALUES (1174, 3, 1000133, 10, 3, '2026-11-02', 'ASSIGNED', 0, '2026-11-04 13:29:07', '2026-11-04 13:29:07');
+INSERT INTO `phan_cong_cas` VALUES (1175, 3, 1000142, 10, 3, '2026-11-03', 'ASSIGNED', 0, '2026-11-04 13:29:07', '2026-11-04 13:29:07');
+INSERT INTO `phan_cong_cas` VALUES (1176, 3, 1000154, 10, 1, '2026-11-05', 'ASSIGNED', 0, '2026-11-04 13:29:07', '2026-11-04 13:29:07');
+INSERT INTO `phan_cong_cas` VALUES (1177, 3, 1000166, 10, 2, '2026-11-06', 'ASSIGNED', 0, '2026-11-04 13:29:07', '2026-11-04 13:29:07');
+INSERT INTO `phan_cong_cas` VALUES (1178, 3, 1000187, 10, 3, '2026-11-08', 'ASSIGNED', 0, '2026-11-04 13:29:07', '2026-11-04 13:29:07');
+INSERT INTO `phan_cong_cas` VALUES (1179, 3, 1000139, 12, 2, '2026-11-03', 'ASSIGNED', 0, '2026-11-04 13:29:07', '2026-11-04 13:29:07');
+INSERT INTO `phan_cong_cas` VALUES (1180, 3, 1000148, 12, 2, '2026-11-04', 'ASSIGNED', 0, '2026-11-04 13:29:07', '2026-11-04 13:29:07');
+INSERT INTO `phan_cong_cas` VALUES (1181, 3, 1000157, 12, 2, '2026-11-05', 'ASSIGNED', 0, '2026-11-04 13:29:07', '2026-11-04 13:29:07');
+INSERT INTO `phan_cong_cas` VALUES (1182, 3, 1000160, 12, 3, '2026-11-05', 'ASSIGNED', 0, '2026-11-04 13:29:07', '2026-11-04 13:29:07');
+INSERT INTO `phan_cong_cas` VALUES (1183, 3, 1000175, 12, 2, '2026-11-07', 'ASSIGNED', 0, '2026-11-04 13:29:07', '2026-11-04 13:29:07');
+INSERT INTO `phan_cong_cas` VALUES (1184, 3, 1000178, 12, 3, '2026-11-07', 'ASSIGNED', 0, '2026-11-04 13:29:07', '2026-11-04 13:29:07');
+INSERT INTO `phan_cong_cas` VALUES (1185, 3, 1000131, 13, 2, '2026-11-02', 'ASSIGNED', 0, '2026-11-04 13:29:07', '2026-11-04 13:29:07');
+INSERT INTO `phan_cong_cas` VALUES (1186, 3, 1000143, 13, 3, '2026-11-03', 'ASSIGNED', 0, '2026-11-04 13:29:07', '2026-11-04 13:29:07');
+INSERT INTO `phan_cong_cas` VALUES (1187, 3, 1000161, 13, 3, '2026-11-05', 'ASSIGNED', 0, '2026-11-04 13:29:07', '2026-11-04 13:29:07');
+INSERT INTO `phan_cong_cas` VALUES (1188, 3, 1000176, 13, 2, '2026-11-07', 'ASSIGNED', 0, '2026-11-04 13:29:07', '2026-11-04 13:29:07');
+INSERT INTO `phan_cong_cas` VALUES (1189, 3, 1000185, 13, 2, '2026-11-08', 'ASSIGNED', 0, '2026-11-04 13:29:07', '2026-11-04 13:29:07');
+INSERT INTO `phan_cong_cas` VALUES (1190, 3, 1000127, 14, 1, '2026-11-02', 'ASSIGNED', 0, '2026-11-04 13:29:07', '2026-11-04 13:29:07');
+INSERT INTO `phan_cong_cas` VALUES (1191, 3, 1000139, 14, 2, '2026-11-03', 'ASSIGNED', 0, '2026-11-04 13:29:07', '2026-11-04 13:29:07');
+INSERT INTO `phan_cong_cas` VALUES (1192, 3, 1000151, 14, 3, '2026-11-04', 'ASSIGNED', 0, '2026-11-04 13:29:07', '2026-11-04 13:29:07');
+INSERT INTO `phan_cong_cas` VALUES (1193, 3, 1000169, 14, 3, '2026-11-06', 'ASSIGNED', 0, '2026-11-04 13:29:07', '2026-11-04 13:29:07');
+INSERT INTO `phan_cong_cas` VALUES (1194, 3, 1000184, 14, 2, '2026-11-08', 'ASSIGNED', 0, '2026-11-04 13:29:07', '2026-11-04 13:29:07');
+INSERT INTO `phan_cong_cas` VALUES (1195, 3, 1000187, 14, 3, '2026-11-08', 'ASSIGNED', 0, '2026-11-04 13:29:07', '2026-11-04 13:29:07');
+INSERT INTO `phan_cong_cas` VALUES (1196, 3, 1000134, 15, 3, '2026-11-02', 'ASSIGNED', 0, '2026-11-04 13:29:07', '2026-11-04 13:29:07');
+INSERT INTO `phan_cong_cas` VALUES (1197, 3, 1000155, 15, 1, '2026-11-05', 'ASSIGNED', 0, '2026-11-04 13:29:07', '2026-11-04 13:29:07');
+INSERT INTO `phan_cong_cas` VALUES (1198, 3, 1000167, 15, 2, '2026-11-06', 'ASSIGNED', 0, '2026-11-04 13:29:07', '2026-11-04 13:29:07');
+INSERT INTO `phan_cong_cas` VALUES (1199, 3, 1000170, 15, 3, '2026-11-06', 'ASSIGNED', 0, '2026-11-04 13:29:07', '2026-11-04 13:29:07');
+INSERT INTO `phan_cong_cas` VALUES (1200, 3, 1000188, 15, 3, '2026-11-08', 'ASSIGNED', 0, '2026-11-04 13:29:07', '2026-11-04 13:29:07');
+INSERT INTO `phan_cong_cas` VALUES (1201, 3, 1000129, 16, 2, '2026-11-02', 'ASSIGNED', 0, '2026-11-04 13:29:07', '2026-11-04 13:29:07');
+INSERT INTO `phan_cong_cas` VALUES (1202, 3, 1000132, 16, 3, '2026-11-02', 'ASSIGNED', 0, '2026-11-04 13:29:07', '2026-11-04 13:29:07');
+INSERT INTO `phan_cong_cas` VALUES (1203, 3, 1000138, 16, 2, '2026-11-03', 'ASSIGNED', 0, '2026-11-04 13:29:07', '2026-11-04 13:29:07');
+INSERT INTO `phan_cong_cas` VALUES (1204, 3, 1000144, 16, 1, '2026-11-04', 'ASSIGNED', 0, '2026-11-04 13:29:07', '2026-11-04 13:29:07');
+INSERT INTO `phan_cong_cas` VALUES (1205, 3, 1000156, 16, 2, '2026-11-05', 'ASSIGNED', 0, '2026-11-04 13:29:07', '2026-11-04 13:29:07');
+INSERT INTO `phan_cong_cas` VALUES (1206, 3, 1000162, 16, 1, '2026-11-06', 'ASSIGNED', 0, '2026-11-04 13:29:07', '2026-11-04 13:29:07');
+INSERT INTO `phan_cong_cas` VALUES (1207, 3, 1000174, 16, 2, '2026-11-07', 'ASSIGNED', 0, '2026-11-04 13:29:07', '2026-11-04 13:29:07');
+INSERT INTO `phan_cong_cas` VALUES (1208, 3, 1000177, 16, 3, '2026-11-07', 'ASSIGNED', 0, '2026-11-04 13:29:07', '2026-11-04 13:29:07');
+INSERT INTO `phan_cong_cas` VALUES (1209, 3, 1000129, 17, 2, '2026-11-02', 'ASSIGNED', 0, '2026-11-04 13:29:07', '2026-11-04 13:29:07');
+INSERT INTO `phan_cong_cas` VALUES (1210, 3, 1000132, 17, 3, '2026-11-02', 'ASSIGNED', 0, '2026-11-04 13:29:07', '2026-11-04 13:29:07');
+INSERT INTO `phan_cong_cas` VALUES (1211, 3, 1000141, 17, 3, '2026-11-03', 'ASSIGNED', 0, '2026-11-04 13:29:07', '2026-11-04 13:29:07');
+INSERT INTO `phan_cong_cas` VALUES (1212, 3, 1000147, 17, 2, '2026-11-04', 'ASSIGNED', 0, '2026-11-04 13:29:07', '2026-11-04 13:29:07');
+INSERT INTO `phan_cong_cas` VALUES (1213, 3, 1000150, 17, 3, '2026-11-04', 'ASSIGNED', 0, '2026-11-04 13:29:07', '2026-11-04 13:29:07');
+INSERT INTO `phan_cong_cas` VALUES (1214, 3, 1000165, 17, 2, '2026-11-06', 'ASSIGNED', 0, '2026-11-04 13:29:07', '2026-11-04 13:29:07');
+INSERT INTO `phan_cong_cas` VALUES (1215, 3, 1000168, 29, 3, '2026-11-06', 'ASSIGNED', 0, '2026-11-04 13:29:07', '2026-11-05 11:37:51');
+INSERT INTO `phan_cong_cas` VALUES (1216, 3, 1000183, 17, 2, '2026-11-08', 'ASSIGNED', 0, '2026-11-04 13:29:07', '2026-11-04 13:29:07');
+INSERT INTO `phan_cong_cas` VALUES (1217, 3, 1000186, 17, 3, '2026-11-08', 'ASSIGNED', 0, '2026-11-04 13:29:07', '2026-11-04 13:29:07');
+INSERT INTO `phan_cong_cas` VALUES (1218, 3, 1000138, 18, 2, '2026-11-03', 'ASSIGNED', 0, '2026-11-04 13:29:07', '2026-11-04 13:29:07');
+INSERT INTO `phan_cong_cas` VALUES (1219, 3, 1000141, 18, 3, '2026-11-03', 'ASSIGNED', 0, '2026-11-04 13:29:07', '2026-11-04 13:29:07');
+INSERT INTO `phan_cong_cas` VALUES (1220, 3, 1000147, 18, 2, '2026-11-04', 'ASSIGNED', 0, '2026-11-04 13:29:07', '2026-11-04 13:29:07');
+INSERT INTO `phan_cong_cas` VALUES (1221, 3, 1000150, 18, 3, '2026-11-04', 'ASSIGNED', 0, '2026-11-04 13:29:07', '2026-11-04 13:29:07');
+INSERT INTO `phan_cong_cas` VALUES (1222, 3, 1000159, 17, 3, '2026-11-05', 'ASSIGNED', 0, '2026-11-04 13:29:07', '2026-11-05 04:48:16');
+INSERT INTO `phan_cong_cas` VALUES (1223, 3, 1000165, 18, 2, '2026-11-06', 'ASSIGNED', 0, '2026-11-04 13:29:07', '2026-11-04 13:29:07');
+INSERT INTO `phan_cong_cas` VALUES (1224, 3, 1000168, 18, 3, '2026-11-06', 'ASSIGNED', 0, '2026-11-04 13:29:07', '2026-11-04 13:29:07');
+INSERT INTO `phan_cong_cas` VALUES (1225, 3, 1000174, 18, 2, '2026-11-07', 'ASSIGNED', 0, '2026-11-04 13:29:07', '2026-11-04 13:29:07');
+INSERT INTO `phan_cong_cas` VALUES (1226, 3, 1000177, 18, 3, '2026-11-07', 'ASSIGNED', 0, '2026-11-04 13:29:07', '2026-11-04 13:29:07');
+INSERT INTO `phan_cong_cas` VALUES (1227, 3, 1000132, 19, 3, '2026-11-02', 'ASSIGNED', 0, '2026-11-04 13:29:07', '2026-11-04 13:29:07');
+INSERT INTO `phan_cong_cas` VALUES (1228, 3, 1000144, 19, 1, '2026-11-04', 'ASSIGNED', 0, '2026-11-04 13:29:07', '2026-11-04 13:29:07');
+INSERT INTO `phan_cong_cas` VALUES (1229, 3, 1000156, 19, 2, '2026-11-05', 'ASSIGNED', 0, '2026-11-04 13:29:07', '2026-11-04 13:29:07');
+INSERT INTO `phan_cong_cas` VALUES (1230, 3, 1000159, 19, 3, '2026-11-05', 'ASSIGNED', 0, '2026-11-04 13:29:07', '2026-11-04 13:29:07');
+INSERT INTO `phan_cong_cas` VALUES (1231, 3, 1000165, 19, 2, '2026-11-06', 'ASSIGNED', 0, '2026-11-04 13:29:07', '2026-11-04 13:29:07');
+INSERT INTO `phan_cong_cas` VALUES (1232, 3, 1000168, 19, 3, '2026-11-06', 'ASSIGNED', 0, '2026-11-04 13:29:07', '2026-11-04 13:29:07');
+INSERT INTO `phan_cong_cas` VALUES (1233, 3, 1000174, 19, 2, '2026-11-07', 'ASSIGNED', 0, '2026-11-04 13:29:07', '2026-11-04 13:29:07');
+INSERT INTO `phan_cong_cas` VALUES (1234, 3, 1000180, 19, 1, '2026-11-08', 'ASSIGNED', 0, '2026-11-04 13:29:07', '2026-11-04 13:29:07');
+INSERT INTO `phan_cong_cas` VALUES (1235, 3, 1000129, 20, 2, '2026-11-02', 'ASSIGNED', 0, '2026-11-04 13:29:07', '2026-11-04 13:29:07');
+INSERT INTO `phan_cong_cas` VALUES (1236, 3, 1000138, 20, 2, '2026-11-03', 'ASSIGNED', 0, '2026-11-04 13:29:07', '2026-11-04 13:29:07');
+INSERT INTO `phan_cong_cas` VALUES (1237, 3, 1000141, 20, 3, '2026-11-03', 'ASSIGNED', 0, '2026-11-04 13:29:07', '2026-11-04 13:29:07');
+INSERT INTO `phan_cong_cas` VALUES (1238, 3, 1000150, 20, 3, '2026-11-04', 'ASSIGNED', 0, '2026-11-04 13:29:07', '2026-11-04 13:29:07');
+INSERT INTO `phan_cong_cas` VALUES (1239, 3, 1000156, 20, 2, '2026-11-05', 'ASSIGNED', 0, '2026-11-04 13:29:07', '2026-11-04 13:29:07');
+INSERT INTO `phan_cong_cas` VALUES (1240, 3, 1000159, 20, 3, '2026-11-05', 'ASSIGNED', 0, '2026-11-04 13:29:07', '2026-11-04 13:29:07');
+INSERT INTO `phan_cong_cas` VALUES (1241, 3, 1000177, 20, 3, '2026-11-07', 'ASSIGNED', 0, '2026-11-04 13:29:07', '2026-11-04 13:29:07');
+INSERT INTO `phan_cong_cas` VALUES (1242, 3, 1000183, 20, 2, '2026-11-08', 'ASSIGNED', 0, '2026-11-04 13:29:07', '2026-11-04 13:29:07');
+INSERT INTO `phan_cong_cas` VALUES (1243, 3, 1000186, 20, 3, '2026-11-08', 'ASSIGNED', 0, '2026-11-04 13:29:07', '2026-11-04 13:29:07');
+INSERT INTO `phan_cong_cas` VALUES (1244, 3, 1000126, 25, 1, '2026-11-02', 'ASSIGNED', 0, '2026-11-04 13:29:07', '2026-11-04 13:29:07');
+INSERT INTO `phan_cong_cas` VALUES (1245, 3, 1000135, 25, 1, '2026-11-03', 'ASSIGNED', 0, '2026-11-04 13:29:07', '2026-11-04 13:29:07');
+INSERT INTO `phan_cong_cas` VALUES (1246, 3, 1000147, 25, 2, '2026-11-04', 'ASSIGNED', 0, '2026-11-04 13:29:07', '2026-11-04 13:29:07');
+INSERT INTO `phan_cong_cas` VALUES (1247, 3, 1000153, 25, 1, '2026-11-05', 'ASSIGNED', 0, '2026-11-04 13:29:07', '2026-11-04 13:29:07');
+INSERT INTO `phan_cong_cas` VALUES (1248, 3, 1000171, 25, 1, '2026-11-07', 'ASSIGNED', 0, '2026-11-04 13:29:07', '2026-11-04 13:29:07');
+INSERT INTO `phan_cong_cas` VALUES (1249, 3, 1000183, 25, 2, '2026-11-08', 'ASSIGNED', 0, '2026-11-04 13:29:07', '2026-11-04 13:29:07');
+INSERT INTO `phan_cong_cas` VALUES (1250, 3, 1000186, 25, 3, '2026-11-08', 'ASSIGNED', 0, '2026-11-04 13:29:07', '2026-11-04 13:29:07');
+INSERT INTO `phan_cong_cas` VALUES (1251, 3, 1000126, 26, 1, '2026-11-02', 'ASSIGNED', 0, '2026-11-04 13:29:07', '2026-11-04 13:29:07');
+INSERT INTO `phan_cong_cas` VALUES (1252, 3, 1000135, 26, 1, '2026-11-03', 'ASSIGNED', 0, '2026-11-04 13:29:07', '2026-11-04 13:29:07');
+INSERT INTO `phan_cong_cas` VALUES (1253, 3, 1000153, 26, 1, '2026-11-05', 'ASSIGNED', 0, '2026-11-04 13:29:07', '2026-11-04 13:29:07');
+INSERT INTO `phan_cong_cas` VALUES (1254, 3, 1000162, 26, 1, '2026-11-06', 'ASSIGNED', 0, '2026-11-04 13:29:07', '2026-11-04 13:29:07');
+INSERT INTO `phan_cong_cas` VALUES (1255, 3, 1000171, 26, 1, '2026-11-07', 'ASSIGNED', 0, '2026-11-04 13:29:07', '2026-11-04 13:29:07');
+INSERT INTO `phan_cong_cas` VALUES (1256, 3, 1000180, 26, 1, '2026-11-08', 'ASSIGNED', 0, '2026-11-04 13:29:07', '2026-11-04 13:29:07');
+INSERT INTO `phan_cong_cas` VALUES (1376, 4, 1000319, 2, 2, '2026-11-09', 'ASSIGNED', 0, '2026-11-04 13:56:24', '2026-11-04 13:56:24');
+INSERT INTO `phan_cong_cas` VALUES (1377, 4, 1000328, 2, 2, '2026-11-10', 'ASSIGNED', 0, '2026-11-04 13:56:24', '2026-11-04 13:56:24');
+INSERT INTO `phan_cong_cas` VALUES (1378, 4, 1000334, 2, 1, '2026-11-11', 'ASSIGNED', 0, '2026-11-04 13:56:24', '2026-11-04 13:56:24');
+INSERT INTO `phan_cong_cas` VALUES (1379, 4, 1000349, 2, 3, '2026-11-12', 'ASSIGNED', 0, '2026-11-04 13:56:24', '2026-11-04 13:56:24');
+INSERT INTO `phan_cong_cas` VALUES (1380, 4, 1000361, 2, 1, '2026-11-14', 'ASSIGNED', 0, '2026-11-04 13:56:24', '2026-11-04 13:56:24');
+INSERT INTO `phan_cong_cas` VALUES (1381, 4, 1000376, 12, 3, '2026-11-15', 'ASSIGNED', 0, '2026-11-04 13:56:24', '2026-11-10 11:59:57');
+INSERT INTO `phan_cong_cas` VALUES (1382, 4, 1000335, 7, 1, '2026-11-11', 'ASSIGNED', 0, '2026-11-04 13:56:24', '2026-11-10 13:09:24');
+INSERT INTO `phan_cong_cas` VALUES (1383, 4, 1000359, 3, 3, '2026-11-13', 'ASSIGNED', 0, '2026-11-04 13:56:24', '2026-11-04 13:56:24');
+INSERT INTO `phan_cong_cas` VALUES (1384, 4, 1000365, 3, 2, '2026-11-14', 'ASSIGNED', 0, '2026-11-04 13:56:24', '2026-11-04 13:56:24');
+INSERT INTO `phan_cong_cas` VALUES (1385, 4, 1000316, 4, 1, '2026-11-09', 'ASSIGNED', 0, '2026-11-04 13:56:24', '2026-11-04 13:56:24');
+INSERT INTO `phan_cong_cas` VALUES (1386, 4, 1000331, 4, 3, '2026-11-10', 'ASSIGNED', 0, '2026-11-04 13:56:24', '2026-11-04 13:56:24');
+INSERT INTO `phan_cong_cas` VALUES (1387, 4, 1000343, 4, 1, '2026-11-12', 'ASSIGNED', 0, '2026-11-04 13:56:24', '2026-11-04 13:56:24');
+INSERT INTO `phan_cong_cas` VALUES (1388, 4, 1000352, 4, 1, '2026-11-13', 'ASSIGNED', 0, '2026-11-04 13:56:24', '2026-11-04 13:56:24');
+INSERT INTO `phan_cong_cas` VALUES (1389, 4, 1000367, 4, 3, '2026-11-14', 'ASSIGNED', 0, '2026-11-04 13:56:24', '2026-11-04 13:56:24');
+INSERT INTO `phan_cong_cas` VALUES (1390, 4, 1000376, 4, 3, '2026-11-15', 'ASSIGNED', 0, '2026-11-04 13:56:24', '2026-11-04 13:56:24');
+INSERT INTO `phan_cong_cas` VALUES (1391, 4, 1000332, 5, 3, '2026-11-10', 'ASSIGNED', 0, '2026-11-04 13:56:24', '2026-11-04 13:56:24');
+INSERT INTO `phan_cong_cas` VALUES (1392, 4, 1000344, 5, 1, '2026-11-12', 'ASSIGNED', 0, '2026-11-04 13:56:24', '2026-11-04 13:56:24');
+INSERT INTO `phan_cong_cas` VALUES (1393, 4, 1000374, 5, 2, '2026-11-15', 'ASSIGNED', 0, '2026-11-04 13:56:24', '2026-11-04 13:56:24');
+INSERT INTO `phan_cong_cas` VALUES (1394, 4, 1000325, 6, 1, '2026-11-10', 'ASSIGNED', 0, '2026-11-04 13:56:24', '2026-11-04 13:56:24');
+INSERT INTO `phan_cong_cas` VALUES (1395, 4, 1000337, 6, 2, '2026-11-11', 'ASSIGNED', 0, '2026-11-04 13:56:24', '2026-11-04 13:56:24');
+INSERT INTO `phan_cong_cas` VALUES (1396, 4, 1000343, 6, 1, '2026-11-12', 'ASSIGNED', 0, '2026-11-04 13:56:24', '2026-11-04 13:56:24');
+INSERT INTO `phan_cong_cas` VALUES (1397, 4, 1000358, 6, 3, '2026-11-13', 'ASSIGNED', 0, '2026-11-04 13:56:24', '2026-11-04 13:56:24');
+INSERT INTO `phan_cong_cas` VALUES (1398, 4, 1000367, 6, 3, '2026-11-14', 'ASSIGNED', 0, '2026-11-04 13:56:24', '2026-11-04 13:56:24');
+INSERT INTO `phan_cong_cas` VALUES (1399, 4, 1000373, 6, 2, '2026-11-15', 'ASSIGNED', 0, '2026-11-04 13:56:24', '2026-11-04 13:56:24');
+INSERT INTO `phan_cong_cas` VALUES (1400, 4, 1000320, 7, 2, '2026-11-09', 'ASSIGNED', 0, '2026-11-04 13:56:24', '2026-11-04 13:56:24');
+INSERT INTO `phan_cong_cas` VALUES (1401, 4, 1000350, 7, 3, '2026-11-12', 'ASSIGNED', 0, '2026-11-04 13:56:24', '2026-11-04 13:56:24');
+INSERT INTO `phan_cong_cas` VALUES (1402, 4, 1000362, 7, 1, '2026-11-14', 'ASSIGNED', 0, '2026-11-04 13:56:24', '2026-11-04 13:56:24');
+INSERT INTO `phan_cong_cas` VALUES (1403, 4, 1000316, 8, 1, '2026-11-09', 'ASSIGNED', 0, '2026-11-04 13:56:24', '2026-11-04 13:56:24');
+INSERT INTO `phan_cong_cas` VALUES (1404, 4, 1000331, 8, 3, '2026-11-10', 'ASSIGNED', 0, '2026-11-04 13:56:24', '2026-11-04 13:56:24');
+INSERT INTO `phan_cong_cas` VALUES (1405, 4, 1000340, 8, 3, '2026-11-11', 'ASSIGNED', 0, '2026-11-04 13:56:24', '2026-11-04 13:56:24');
+INSERT INTO `phan_cong_cas` VALUES (1406, 4, 1000346, 8, 2, '2026-11-12', 'ASSIGNED', 0, '2026-11-04 13:56:24', '2026-11-04 13:56:24');
+INSERT INTO `phan_cong_cas` VALUES (1407, 4, 1000352, 8, 1, '2026-11-13', 'ASSIGNED', 0, '2026-11-04 13:56:24', '2026-11-04 13:56:24');
+INSERT INTO `phan_cong_cas` VALUES (1408, 4, 1000373, 8, 2, '2026-11-15', 'ASSIGNED', 0, '2026-11-04 13:56:24', '2026-11-04 13:56:24');
+INSERT INTO `phan_cong_cas` VALUES (1409, 4, 1000323, 9, 3, '2026-11-09', 'ASSIGNED', 0, '2026-11-04 13:56:24', '2026-11-04 13:56:24');
+INSERT INTO `phan_cong_cas` VALUES (1410, 4, 1000338, 9, 2, '2026-11-11', 'ASSIGNED', 0, '2026-11-04 13:56:24', '2026-11-04 13:56:24');
+INSERT INTO `phan_cong_cas` VALUES (1411, 4, 1000371, 9, 1, '2026-11-15', 'ASSIGNED', 0, '2026-11-04 13:56:24', '2026-11-04 13:56:24');
+INSERT INTO `phan_cong_cas` VALUES (1412, 4, 1000319, 10, 2, '2026-11-09', 'ASSIGNED', 0, '2026-11-04 13:56:24', '2026-11-04 13:56:24');
+INSERT INTO `phan_cong_cas` VALUES (1413, 4, 1000322, 10, 3, '2026-11-09', 'ASSIGNED', 0, '2026-11-04 13:56:24', '2026-11-04 13:56:24');
+INSERT INTO `phan_cong_cas` VALUES (1414, 4, 1000328, 10, 2, '2026-11-10', 'ASSIGNED', 0, '2026-11-04 13:56:24', '2026-11-04 13:56:24');
+INSERT INTO `phan_cong_cas` VALUES (1415, 4, 1000337, 10, 2, '2026-11-11', 'ASSIGNED', 0, '2026-11-04 13:56:24', '2026-11-04 13:56:24');
+INSERT INTO `phan_cong_cas` VALUES (1416, 4, 1000364, 10, 2, '2026-11-14', 'ASSIGNED', 0, '2026-11-04 13:56:24', '2026-11-04 13:56:24');
+INSERT INTO `phan_cong_cas` VALUES (1417, 4, 1000370, 10, 1, '2026-11-15', 'ASSIGNED', 0, '2026-11-04 13:56:24', '2026-11-04 13:56:24');
+INSERT INTO `phan_cong_cas` VALUES (1418, 4, 1000326, 11, 1, '2026-11-10', 'ASSIGNED', 0, '2026-11-04 13:56:24', '2026-11-04 13:56:24');
+INSERT INTO `phan_cong_cas` VALUES (1419, 4, 1000347, 11, 2, '2026-11-12', 'ASSIGNED', 0, '2026-11-04 13:56:24', '2026-11-04 13:56:24');
+INSERT INTO `phan_cong_cas` VALUES (1420, 4, 1000377, 11, 3, '2026-11-15', 'ASSIGNED', 0, '2026-11-04 13:56:24', '2026-11-04 13:56:24');
+INSERT INTO `phan_cong_cas` VALUES (1421, 4, 1000325, 12, 1, '2026-11-10', 'ASSIGNED', 0, '2026-11-04 13:56:24', '2026-11-04 13:56:24');
+INSERT INTO `phan_cong_cas` VALUES (1422, 4, 1000340, 4, 3, '2026-11-11', 'ASSIGNED', 1, '2026-11-04 13:56:24', '2026-11-10 14:36:24');
+INSERT INTO `phan_cong_cas` VALUES (1423, 4, 1000346, 12, 2, '2026-11-12', 'ASSIGNED', 0, '2026-11-04 13:56:24', '2026-11-04 13:56:24');
+INSERT INTO `phan_cong_cas` VALUES (1424, 4, 1000349, 12, 3, '2026-11-12', 'ASSIGNED', 0, '2026-11-04 13:56:24', '2026-11-04 13:56:24');
+INSERT INTO `phan_cong_cas` VALUES (1425, 4, 1000355, 10, 2, '2026-11-13', 'ASSIGNED', 0, '2026-11-04 13:56:24', '2026-11-12 08:14:08');
+INSERT INTO `phan_cong_cas` VALUES (1426, 4, 1000361, 12, 1, '2026-11-14', 'ASSIGNED', 0, '2026-11-04 13:56:24', '2026-11-04 13:56:24');
+INSERT INTO `phan_cong_cas` VALUES (1427, 4, 1000329, 13, 2, '2026-11-10', 'ASSIGNED', 0, '2026-11-04 13:56:24', '2026-11-04 13:56:24');
+INSERT INTO `phan_cong_cas` VALUES (1428, 4, 1000353, 13, 1, '2026-11-13', 'ASSIGNED', 0, '2026-11-04 13:56:24', '2026-11-04 13:56:24');
+INSERT INTO `phan_cong_cas` VALUES (1429, 4, 1000368, 13, 3, '2026-11-14', 'ASSIGNED', 0, '2026-11-04 13:56:24', '2026-11-04 13:56:24');
+INSERT INTO `phan_cong_cas` VALUES (1430, 4, 1000322, 14, 3, '2026-11-09', 'ASSIGNED', 0, '2026-11-04 13:56:24', '2026-11-04 13:56:24');
+INSERT INTO `phan_cong_cas` VALUES (1431, 4, 1000334, 14, 1, '2026-11-11', 'ASSIGNED', 0, '2026-11-04 13:56:24', '2026-11-04 13:56:24');
+INSERT INTO `phan_cong_cas` VALUES (1432, 4, 1000355, 14, 2, '2026-11-13', 'ASSIGNED', 0, '2026-11-04 13:56:24', '2026-11-04 13:56:24');
+INSERT INTO `phan_cong_cas` VALUES (1433, 4, 1000358, 14, 3, '2026-11-13', 'ASSIGNED', 0, '2026-11-04 13:56:24', '2026-11-04 13:56:24');
+INSERT INTO `phan_cong_cas` VALUES (1434, 4, 1000364, 14, 2, '2026-11-14', 'ASSIGNED', 0, '2026-11-04 13:56:24', '2026-11-04 13:56:24');
+INSERT INTO `phan_cong_cas` VALUES (1435, 4, 1000370, 14, 1, '2026-11-15', 'ASSIGNED', 0, '2026-11-04 13:56:24', '2026-11-04 13:56:24');
+INSERT INTO `phan_cong_cas` VALUES (1436, 4, 1000317, 15, 1, '2026-11-09', 'ASSIGNED', 0, '2026-11-04 13:56:24', '2026-11-04 13:56:24');
+INSERT INTO `phan_cong_cas` VALUES (1437, 4, 1000341, 15, 3, '2026-11-11', 'ASSIGNED', 0, '2026-11-04 13:56:24', '2026-11-04 13:56:24');
+INSERT INTO `phan_cong_cas` VALUES (1438, 4, 1000356, 15, 2, '2026-11-13', 'ASSIGNED', 0, '2026-11-04 13:56:24', '2026-11-04 13:56:24');
+INSERT INTO `phan_cong_cas` VALUES (1439, 4, 1000324, 16, 1, '2026-11-10', 'ASSIGNED', 0, '2026-11-04 13:56:24', '2026-11-04 13:56:24');
+INSERT INTO `phan_cong_cas` VALUES (1440, 4, 1000336, 16, 2, '2026-11-11', 'ASSIGNED', 0, '2026-11-04 13:56:24', '2026-11-04 13:56:24');
+INSERT INTO `phan_cong_cas` VALUES (1441, 4, 1000339, 16, 3, '2026-11-11', 'ASSIGNED', 0, '2026-11-04 13:56:24', '2026-11-04 13:56:24');
+INSERT INTO `phan_cong_cas` VALUES (1442, 4, 1000345, 16, 2, '2026-11-12', 'ASSIGNED', 0, '2026-11-04 13:56:24', '2026-11-04 13:56:24');
+INSERT INTO `phan_cong_cas` VALUES (1443, 4, 1000351, 16, 1, '2026-11-13', 'ASSIGNED', 0, '2026-11-04 13:56:24', '2026-11-04 13:56:24');
+INSERT INTO `phan_cong_cas` VALUES (1444, 4, 1000366, 16, 3, '2026-11-14', 'ASSIGNED', 0, '2026-11-04 13:56:24', '2026-11-04 13:56:24');
+INSERT INTO `phan_cong_cas` VALUES (1445, 4, 1000372, 16, 2, '2026-11-15', 'ASSIGNED', 0, '2026-11-04 13:56:24', '2026-11-04 13:56:24');
+INSERT INTO `phan_cong_cas` VALUES (1446, 4, 1000375, 16, 3, '2026-11-15', 'ASSIGNED', 0, '2026-11-04 13:56:24', '2026-11-04 13:56:24');
+INSERT INTO `phan_cong_cas` VALUES (1447, 4, 1000321, 17, 3, '2026-11-09', 'ASSIGNED', 0, '2026-11-04 13:56:24', '2026-11-04 13:56:24');
+INSERT INTO `phan_cong_cas` VALUES (1448, 4, 1000327, 17, 2, '2026-11-10', 'ASSIGNED', 0, '2026-11-04 13:56:24', '2026-11-04 13:56:24');
+INSERT INTO `phan_cong_cas` VALUES (1449, 4, 1000330, 17, 3, '2026-11-10', 'ASSIGNED', 0, '2026-11-04 13:56:24', '2026-11-04 13:56:24');
+INSERT INTO `phan_cong_cas` VALUES (1450, 4, 1000336, 17, 2, '2026-11-11', 'ASSIGNED', 0, '2026-11-04 13:56:24', '2026-11-04 13:56:24');
+INSERT INTO `phan_cong_cas` VALUES (1451, 4, 1000339, 17, 3, '2026-11-11', 'ASSIGNED', 0, '2026-11-04 13:56:24', '2026-11-04 13:56:24');
+INSERT INTO `phan_cong_cas` VALUES (1452, 4, 1000357, 17, 3, '2026-11-13', 'ASSIGNED', 0, '2026-11-04 13:56:24', '2026-11-04 13:56:24');
+INSERT INTO `phan_cong_cas` VALUES (1453, 4, 1000366, 17, 3, '2026-11-14', 'ASSIGNED', 0, '2026-11-04 13:56:24', '2026-11-04 13:56:24');
+INSERT INTO `phan_cong_cas` VALUES (1454, 4, 1000372, 17, 2, '2026-11-15', 'ASSIGNED', 0, '2026-11-04 13:56:24', '2026-11-04 13:56:24');
+INSERT INTO `phan_cong_cas` VALUES (1455, 4, 1000375, 17, 3, '2026-11-15', 'ASSIGNED', 0, '2026-11-04 13:56:24', '2026-11-04 13:56:24');
+INSERT INTO `phan_cong_cas` VALUES (1456, 4, 1000318, 18, 2, '2026-11-09', 'ASSIGNED', 0, '2026-11-04 13:56:24', '2026-11-04 13:56:24');
+INSERT INTO `phan_cong_cas` VALUES (1457, 4, 1000321, 18, 3, '2026-11-09', 'ASSIGNED', 0, '2026-11-04 13:56:24', '2026-11-04 13:56:24');
+INSERT INTO `phan_cong_cas` VALUES (1458, 4, 1000327, 18, 2, '2026-11-10', 'ASSIGNED', 0, '2026-11-04 13:56:24', '2026-11-04 13:56:24');
+INSERT INTO `phan_cong_cas` VALUES (1459, 4, 1000333, 18, 1, '2026-11-11', 'ASSIGNED', 0, '2026-11-04 13:56:24', '2026-11-04 13:56:24');
+INSERT INTO `phan_cong_cas` VALUES (1460, 4, 1000342, 29, 1, '2026-11-12', 'ASSIGNED', 0, '2026-11-04 13:56:24', '2026-11-10 14:59:44');
+INSERT INTO `phan_cong_cas` VALUES (1461, 4, 1000357, 18, 3, '2026-11-13', 'ASSIGNED', 0, '2026-11-04 13:56:24', '2026-11-04 13:56:24');
+INSERT INTO `phan_cong_cas` VALUES (1462, 4, 1000363, 18, 2, '2026-11-14', 'ASSIGNED', 0, '2026-11-04 13:56:24', '2026-11-04 13:56:24');
+INSERT INTO `phan_cong_cas` VALUES (1463, 4, 1000366, 18, 3, '2026-11-14', 'ASSIGNED', 0, '2026-11-04 13:56:24', '2026-11-04 13:56:24');
+INSERT INTO `phan_cong_cas` VALUES (1464, 4, 1000318, 19, 2, '2026-11-09', 'ASSIGNED', 0, '2026-11-04 13:56:24', '2026-11-04 13:56:24');
+INSERT INTO `phan_cong_cas` VALUES (1465, 4, 1000321, 19, 3, '2026-11-09', 'ASSIGNED', 0, '2026-11-04 13:56:24', '2026-11-04 13:56:24');
+INSERT INTO `phan_cong_cas` VALUES (1466, 4, 1000333, 19, 1, '2026-11-11', 'ASSIGNED', 0, '2026-11-04 13:56:24', '2026-11-04 13:56:24');
+INSERT INTO `phan_cong_cas` VALUES (1467, 4, 1000348, 19, 3, '2026-11-12', 'ASSIGNED', 0, '2026-11-04 13:56:24', '2026-11-04 13:56:24');
+INSERT INTO `phan_cong_cas` VALUES (1468, 4, 1000354, 19, 2, '2026-11-13', 'ASSIGNED', 0, '2026-11-04 13:56:24', '2026-11-04 13:56:24');
+INSERT INTO `phan_cong_cas` VALUES (1469, 4, 1000357, 19, 3, '2026-11-13', 'ASSIGNED', 0, '2026-11-04 13:56:24', '2026-11-04 13:56:24');
+INSERT INTO `phan_cong_cas` VALUES (1470, 4, 1000363, 19, 2, '2026-11-14', 'ASSIGNED', 0, '2026-11-04 13:56:24', '2026-11-04 13:56:24');
+INSERT INTO `phan_cong_cas` VALUES (1471, 4, 1000369, 19, 1, '2026-11-15', 'ASSIGNED', 0, '2026-11-04 13:56:24', '2026-11-04 13:56:24');
+INSERT INTO `phan_cong_cas` VALUES (1472, 4, 1000315, 20, 1, '2026-11-09', 'ASSIGNED', 0, '2026-11-04 13:56:24', '2026-11-04 13:56:24');
+INSERT INTO `phan_cong_cas` VALUES (1473, 4, 1000330, 20, 3, '2026-11-10', 'ASSIGNED', 0, '2026-11-04 13:56:24', '2026-11-04 13:56:24');
+INSERT INTO `phan_cong_cas` VALUES (1474, 4, 1000336, 20, 2, '2026-11-11', 'ASSIGNED', 0, '2026-11-04 13:56:24', '2026-11-04 13:56:24');
+INSERT INTO `phan_cong_cas` VALUES (1475, 4, 1000339, 20, 3, '2026-11-11', 'ASSIGNED', 0, '2026-11-04 13:56:24', '2026-11-04 13:56:24');
+INSERT INTO `phan_cong_cas` VALUES (1476, 4, 1000345, 20, 2, '2026-11-12', 'ASSIGNED', 0, '2026-11-04 13:56:24', '2026-11-04 13:56:24');
+INSERT INTO `phan_cong_cas` VALUES (1477, 4, 1000348, 20, 3, '2026-11-12', 'ASSIGNED', 0, '2026-11-04 13:56:24', '2026-11-04 13:56:24');
+INSERT INTO `phan_cong_cas` VALUES (1478, 4, 1000354, 20, 2, '2026-11-13', 'ASSIGNED', 0, '2026-11-04 13:56:24', '2026-11-04 13:56:24');
+INSERT INTO `phan_cong_cas` VALUES (1479, 4, 1000360, 20, 1, '2026-11-14', 'ASSIGNED', 0, '2026-11-04 13:56:24', '2026-11-04 13:56:24');
+INSERT INTO `phan_cong_cas` VALUES (1480, 4, 1000315, 25, 1, '2026-11-09', 'ASSIGNED', 0, '2026-11-04 13:56:24', '2026-11-04 13:56:24');
+INSERT INTO `phan_cong_cas` VALUES (1481, 4, 1000324, 25, 1, '2026-11-10', 'ASSIGNED', 0, '2026-11-04 13:56:24', '2026-11-04 13:56:24');
+INSERT INTO `phan_cong_cas` VALUES (1482, 4, 1000342, 25, 1, '2026-11-12', 'ASSIGNED', 0, '2026-11-04 13:56:24', '2026-11-04 13:56:24');
+INSERT INTO `phan_cong_cas` VALUES (1483, 4, 1000351, 25, 1, '2026-11-13', 'ASSIGNED', 0, '2026-11-04 13:56:24', '2026-11-04 13:56:24');
+INSERT INTO `phan_cong_cas` VALUES (1484, 4, 1000360, 25, 1, '2026-11-14', 'ASSIGNED', 0, '2026-11-04 13:56:24', '2026-11-04 13:56:24');
+INSERT INTO `phan_cong_cas` VALUES (1485, 4, 1000372, 25, 2, '2026-11-15', 'ASSIGNED', 0, '2026-11-04 13:56:24', '2026-11-04 13:56:24');
+INSERT INTO `phan_cong_cas` VALUES (1486, 4, 1000375, 25, 3, '2026-11-15', 'ASSIGNED', 0, '2026-11-04 13:56:24', '2026-11-04 13:56:24');
+INSERT INTO `phan_cong_cas` VALUES (1487, 4, 1000318, 26, 2, '2026-11-09', 'ASSIGNED', 0, '2026-11-04 13:56:24', '2026-11-04 13:56:24');
+INSERT INTO `phan_cong_cas` VALUES (1488, 4, 1000327, 26, 2, '2026-11-10', 'ASSIGNED', 0, '2026-11-04 13:56:24', '2026-11-04 13:56:24');
+INSERT INTO `phan_cong_cas` VALUES (1489, 4, 1000330, 26, 3, '2026-11-10', 'ASSIGNED', 0, '2026-11-04 13:56:24', '2026-11-04 13:56:24');
+INSERT INTO `phan_cong_cas` VALUES (1490, 4, 1000345, 26, 2, '2026-11-12', 'ASSIGNED', 0, '2026-11-04 13:56:24', '2026-11-04 13:56:24');
+INSERT INTO `phan_cong_cas` VALUES (1491, 4, 1000348, 26, 3, '2026-11-12', 'ASSIGNED', 0, '2026-11-04 13:56:24', '2026-11-04 13:56:24');
+INSERT INTO `phan_cong_cas` VALUES (1492, 4, 1000354, 26, 2, '2026-11-13', 'ASSIGNED', 0, '2026-11-04 13:56:24', '2026-11-04 13:56:24');
+INSERT INTO `phan_cong_cas` VALUES (1493, 4, 1000363, 29, 2, '2026-11-14', 'ASSIGNED', 0, '2026-11-04 13:56:24', '2026-11-10 16:47:09');
+INSERT INTO `phan_cong_cas` VALUES (1494, 4, 1000369, 26, 1, '2026-11-15', 'ASSIGNED', 0, '2026-11-04 13:56:24', '2026-11-04 13:56:24');
+INSERT INTO `phan_cong_cas` VALUES (1495, 5, 1000511, 2, 3, '2026-11-16', 'CONFIRMED', 1, '2026-11-08 14:31:18', '2026-11-12 05:51:32');
+INSERT INTO `phan_cong_cas` VALUES (1496, 5, 1000517, 2, 2, '2026-11-17', 'CONFIRMED', 1, '2026-11-08 14:31:18', '2026-11-12 05:51:32');
+INSERT INTO `phan_cong_cas` VALUES (1497, 5, 1000532, 2, 1, '2026-11-19', 'CONFIRMED', 1, '2026-11-08 14:31:18', '2026-11-12 05:51:32');
+INSERT INTO `phan_cong_cas` VALUES (1498, 5, 1000541, 2, 1, '2026-11-20', 'CONFIRMED', 1, '2026-11-08 14:31:18', '2026-11-12 05:51:32');
+INSERT INTO `phan_cong_cas` VALUES (1499, 5, 1000553, 2, 2, '2026-11-21', 'CONFIRMED', 1, '2026-11-08 14:31:18', '2026-11-12 05:51:32');
+INSERT INTO `phan_cong_cas` VALUES (1500, 5, 1000565, 2, 3, '2026-11-22', 'CONFIRMED', 1, '2026-11-08 14:31:18', '2026-11-12 05:51:32');
+INSERT INTO `phan_cong_cas` VALUES (1501, 5, 1000530, 3, 3, '2026-11-18', 'CONFIRMED', 1, '2026-11-08 14:31:18', '2026-11-12 05:51:32');
+INSERT INTO `phan_cong_cas` VALUES (1502, 5, 1000545, 3, 2, '2026-11-20', 'CONFIRMED', 1, '2026-11-08 14:31:18', '2026-11-12 05:51:32');
+INSERT INTO `phan_cong_cas` VALUES (1503, 5, 1000551, 3, 1, '2026-11-21', 'CONFIRMED', 1, '2026-11-08 14:31:18', '2026-11-12 05:51:32');
+INSERT INTO `phan_cong_cas` VALUES (1504, 5, 1000505, 4, 1, '2026-11-16', 'CONFIRMED', 1, '2026-11-08 14:31:18', '2026-11-12 05:51:32');
+INSERT INTO `phan_cong_cas` VALUES (1505, 5, 1000523, 4, 1, '2026-11-18', 'CONFIRMED', 1, '2026-11-08 14:31:18', '2026-11-12 05:51:32');
+INSERT INTO `phan_cong_cas` VALUES (1506, 5, 1000532, 4, 1, '2026-11-19', 'CONFIRMED', 1, '2026-11-08 14:31:18', '2026-11-12 05:51:32');
+INSERT INTO `phan_cong_cas` VALUES (1507, 5, 1000547, 4, 3, '2026-11-20', 'CONFIRMED', 1, '2026-11-08 14:31:18', '2026-11-12 05:51:32');
+INSERT INTO `phan_cong_cas` VALUES (1508, 5, 1000556, 4, 3, '2026-11-21', 'CONFIRMED', 1, '2026-11-08 14:31:18', '2026-11-12 05:51:32');
+INSERT INTO `phan_cong_cas` VALUES (1509, 5, 1000565, 4, 3, '2026-11-22', 'CONFIRMED', 1, '2026-11-08 14:31:18', '2026-11-12 05:51:32');
+INSERT INTO `phan_cong_cas` VALUES (1510, 5, 1000512, 5, 3, '2026-11-16', 'CONFIRMED', 1, '2026-11-08 14:31:18', '2026-11-12 05:51:32');
+INSERT INTO `phan_cong_cas` VALUES (1511, 5, 1000554, 5, 2, '2026-11-21', 'CONFIRMED', 1, '2026-11-08 14:31:18', '2026-11-12 05:51:32');
+INSERT INTO `phan_cong_cas` VALUES (1512, 5, 1000560, 5, 1, '2026-11-22', 'CONFIRMED', 1, '2026-11-08 14:31:18', '2026-11-12 05:51:32');
+INSERT INTO `phan_cong_cas` VALUES (1513, 5, 1000508, 6, 2, '2026-11-16', 'CONFIRMED', 1, '2026-11-08 14:31:18', '2026-11-12 05:51:32');
+INSERT INTO `phan_cong_cas` VALUES (1514, 5, 1000520, 6, 3, '2026-11-17', 'CONFIRMED', 1, '2026-11-08 14:31:18', '2026-11-12 05:51:32');
+INSERT INTO `phan_cong_cas` VALUES (1515, 5, 1000526, 6, 2, '2026-11-18', 'CONFIRMED', 1, '2026-11-08 14:31:18', '2026-11-12 05:51:32');
+INSERT INTO `phan_cong_cas` VALUES (1516, 5, 1000529, 6, 3, '2026-11-18', 'CONFIRMED', 1, '2026-11-08 14:31:18', '2026-11-12 05:51:32');
+INSERT INTO `phan_cong_cas` VALUES (1517, 5, 1000541, 6, 1, '2026-11-20', 'CONFIRMED', 1, '2026-11-08 14:31:18', '2026-11-12 05:51:32');
+INSERT INTO `phan_cong_cas` VALUES (1518, 5, 1000559, 6, 1, '2026-11-22', 'CONFIRMED', 1, '2026-11-08 14:31:18', '2026-11-12 05:51:32');
+INSERT INTO `phan_cong_cas` VALUES (1519, 5, 1000509, 7, 2, '2026-11-16', 'CONFIRMED', 1, '2026-11-08 14:31:18', '2026-11-12 05:51:32');
+INSERT INTO `phan_cong_cas` VALUES (1520, 5, 1000524, 7, 1, '2026-11-18', 'CONFIRMED', 1, '2026-11-08 14:31:18', '2026-11-12 05:51:32');
+INSERT INTO `phan_cong_cas` VALUES (1521, 5, 1000557, 7, 3, '2026-11-21', 'CONFIRMED', 1, '2026-11-08 14:31:18', '2026-11-12 05:51:32');
+INSERT INTO `phan_cong_cas` VALUES (1522, 5, 1000505, 8, 1, '2026-11-16', 'CONFIRMED', 1, '2026-11-08 14:31:18', '2026-11-12 05:51:32');
+INSERT INTO `phan_cong_cas` VALUES (1523, 5, 1000514, 8, 1, '2026-11-17', 'CONFIRMED', 1, '2026-11-08 14:31:18', '2026-11-12 05:51:32');
+INSERT INTO `phan_cong_cas` VALUES (1524, 5, 1000535, 8, 2, '2026-11-19', 'CONFIRMED', 1, '2026-11-08 14:31:18', '2026-11-12 05:51:32');
+INSERT INTO `phan_cong_cas` VALUES (1525, 5, 1000544, 8, 2, '2026-11-20', 'CONFIRMED', 1, '2026-11-08 14:31:18', '2026-11-12 05:51:32');
+INSERT INTO `phan_cong_cas` VALUES (1526, 5, 1000547, 8, 3, '2026-11-20', 'CONFIRMED', 1, '2026-11-08 14:31:18', '2026-11-12 05:51:32');
+INSERT INTO `phan_cong_cas` VALUES (1527, 5, 1000556, 8, 3, '2026-11-21', 'CONFIRMED', 1, '2026-11-08 14:31:18', '2026-11-12 05:51:32');
+INSERT INTO `phan_cong_cas` VALUES (1528, 5, 1000521, 9, 3, '2026-11-17', 'CONFIRMED', 1, '2026-11-08 14:31:18', '2026-11-12 05:51:32');
+INSERT INTO `phan_cong_cas` VALUES (1529, 5, 1000536, 9, 2, '2026-11-19', 'CONFIRMED', 1, '2026-11-08 14:31:18', '2026-11-12 05:51:32');
+INSERT INTO `phan_cong_cas` VALUES (1530, 5, 1000542, 9, 1, '2026-11-20', 'CONFIRMED', 1, '2026-11-08 14:31:18', '2026-11-12 05:51:32');
+INSERT INTO `phan_cong_cas` VALUES (1531, 5, 1000508, 10, 2, '2026-11-16', 'CONFIRMED', 1, '2026-11-08 14:31:18', '2026-11-12 05:51:32');
+INSERT INTO `phan_cong_cas` VALUES (1532, 5, 1000511, 10, 3, '2026-11-16', 'CONFIRMED', 1, '2026-11-08 14:31:18', '2026-11-12 05:51:32');
+INSERT INTO `phan_cong_cas` VALUES (1533, 5, 1000523, 10, 1, '2026-11-18', 'CONFIRMED', 1, '2026-11-08 14:31:18', '2026-11-12 05:51:32');
+INSERT INTO `phan_cong_cas` VALUES (1534, 5, 1000538, 10, 3, '2026-11-19', 'CONFIRMED', 1, '2026-11-08 14:31:18', '2026-11-12 05:51:32');
+INSERT INTO `phan_cong_cas` VALUES (1535, 5, 1000550, 10, 1, '2026-11-21', 'CONFIRMED', 1, '2026-11-08 14:31:18', '2026-11-12 05:51:32');
+INSERT INTO `phan_cong_cas` VALUES (1536, 5, 1000562, 10, 2, '2026-11-22', 'CONFIRMED', 1, '2026-11-08 14:31:18', '2026-11-12 05:51:32');
+INSERT INTO `phan_cong_cas` VALUES (1537, 5, 1000506, 11, 1, '2026-11-16', 'CONFIRMED', 1, '2026-11-08 14:31:18', '2026-11-12 05:51:32');
+INSERT INTO `phan_cong_cas` VALUES (1538, 5, 1000527, 11, 2, '2026-11-18', 'CONFIRMED', 1, '2026-11-08 14:31:18', '2026-11-12 05:51:32');
+INSERT INTO `phan_cong_cas` VALUES (1539, 5, 1000539, 11, 3, '2026-11-19', 'CONFIRMED', 1, '2026-11-08 14:31:18', '2026-11-12 05:51:32');
+INSERT INTO `phan_cong_cas` VALUES (1540, 5, 1000514, 12, 1, '2026-11-17', 'CONFIRMED', 1, '2026-11-08 14:31:18', '2026-11-12 05:51:32');
+INSERT INTO `phan_cong_cas` VALUES (1541, 5, 1000526, 12, 2, '2026-11-18', 'CONFIRMED', 1, '2026-11-08 14:31:18', '2026-11-12 05:51:32');
+INSERT INTO `phan_cong_cas` VALUES (1542, 5, 1000529, 12, 3, '2026-11-18', 'CONFIRMED', 1, '2026-11-08 14:31:18', '2026-11-12 05:51:32');
+INSERT INTO `phan_cong_cas` VALUES (1543, 5, 1000538, 12, 3, '2026-11-19', 'CONFIRMED', 1, '2026-11-08 14:31:18', '2026-11-12 05:51:32');
+INSERT INTO `phan_cong_cas` VALUES (1544, 5, 1000553, 12, 2, '2026-11-21', 'CONFIRMED', 1, '2026-11-08 14:31:18', '2026-11-12 05:51:32');
+INSERT INTO `phan_cong_cas` VALUES (1545, 5, 1000559, 12, 1, '2026-11-22', 'CONFIRMED', 1, '2026-11-08 14:31:18', '2026-11-12 05:51:32');
+INSERT INTO `phan_cong_cas` VALUES (1546, 5, 1000515, 13, 1, '2026-11-17', 'CONFIRMED', 1, '2026-11-08 14:31:18', '2026-11-12 05:51:32');
+INSERT INTO `phan_cong_cas` VALUES (1547, 5, 1000563, 13, 2, '2026-11-22', 'CONFIRMED', 1, '2026-11-08 14:31:18', '2026-11-12 05:51:32');
+INSERT INTO `phan_cong_cas` VALUES (1548, 5, 1000566, 13, 3, '2026-11-22', 'CONFIRMED', 1, '2026-11-08 14:31:18', '2026-11-12 05:51:32');
+INSERT INTO `phan_cong_cas` VALUES (1549, 5, 1000517, 14, 2, '2026-11-17', 'CONFIRMED', 1, '2026-11-08 14:31:18', '2026-11-12 05:51:32');
+INSERT INTO `phan_cong_cas` VALUES (1550, 5, 1000520, 14, 3, '2026-11-17', 'CONFIRMED', 1, '2026-11-08 14:31:18', '2026-11-12 05:51:32');
+INSERT INTO `phan_cong_cas` VALUES (1551, 5, 1000535, 14, 2, '2026-11-19', 'CONFIRMED', 1, '2026-11-08 14:31:18', '2026-11-12 05:51:32');
+INSERT INTO `phan_cong_cas` VALUES (1552, 5, 1000544, 14, 2, '2026-11-20', 'CONFIRMED', 1, '2026-11-08 14:31:18', '2026-11-12 05:51:32');
+INSERT INTO `phan_cong_cas` VALUES (1553, 5, 1000550, 14, 1, '2026-11-21', 'CONFIRMED', 1, '2026-11-08 14:31:18', '2026-11-12 05:51:32');
+INSERT INTO `phan_cong_cas` VALUES (1554, 5, 1000562, 14, 2, '2026-11-22', 'CONFIRMED', 1, '2026-11-08 14:31:18', '2026-11-12 05:51:32');
+INSERT INTO `phan_cong_cas` VALUES (1555, 5, 1000518, 15, 2, '2026-11-17', 'CONFIRMED', 1, '2026-11-08 14:31:18', '2026-11-12 05:51:32');
+INSERT INTO `phan_cong_cas` VALUES (1556, 5, 1000533, 15, 1, '2026-11-19', 'CONFIRMED', 1, '2026-11-08 14:31:18', '2026-11-12 05:51:32');
+INSERT INTO `phan_cong_cas` VALUES (1557, 5, 1000548, 15, 3, '2026-11-20', 'CONFIRMED', 1, '2026-11-08 14:31:18', '2026-11-12 05:51:32');
+INSERT INTO `phan_cong_cas` VALUES (1558, 5, 1000504, 16, 1, '2026-11-16', 'CONFIRMED', 1, '2026-11-08 14:31:18', '2026-11-12 05:51:32');
+INSERT INTO `phan_cong_cas` VALUES (1559, 5, 1000516, 16, 2, '2026-11-17', 'CONFIRMED', 1, '2026-11-08 14:31:18', '2026-11-12 05:51:32');
+INSERT INTO `phan_cong_cas` VALUES (1560, 5, 1000519, 16, 3, '2026-11-17', 'CONFIRMED', 1, '2026-11-08 14:31:18', '2026-11-12 05:51:32');
+INSERT INTO `phan_cong_cas` VALUES (1561, 5, 1000525, 16, 2, '2026-11-18', 'CONFIRMED', 1, '2026-11-08 14:31:18', '2026-11-12 05:51:32');
+INSERT INTO `phan_cong_cas` VALUES (1562, 5, 1000528, 16, 3, '2026-11-18', 'CONFIRMED', 1, '2026-11-08 14:31:18', '2026-11-12 05:51:32');
+INSERT INTO `phan_cong_cas` VALUES (1563, 5, 1000540, 16, 1, '2026-11-20', 'CONFIRMED', 1, '2026-11-08 14:31:18', '2026-11-12 05:51:32');
+INSERT INTO `phan_cong_cas` VALUES (1564, 5, 1000555, 16, 3, '2026-11-21', 'CONFIRMED', 1, '2026-11-08 14:31:18', '2026-11-12 05:51:32');
+INSERT INTO `phan_cong_cas` VALUES (1565, 5, 1000561, 16, 2, '2026-11-22', 'CONFIRMED', 1, '2026-11-08 14:31:18', '2026-11-12 05:51:32');
+INSERT INTO `phan_cong_cas` VALUES (1566, 5, 1000507, 17, 2, '2026-11-16', 'CONFIRMED', 1, '2026-11-08 14:31:18', '2026-11-12 05:51:32');
+INSERT INTO `phan_cong_cas` VALUES (1567, 5, 1000510, 17, 3, '2026-11-16', 'CONFIRMED', 1, '2026-11-08 14:31:18', '2026-11-12 05:51:32');
+INSERT INTO `phan_cong_cas` VALUES (1568, 5, 1000522, 17, 1, '2026-11-18', 'CONFIRMED', 1, '2026-11-08 14:31:18', '2026-11-12 05:51:32');
+INSERT INTO `phan_cong_cas` VALUES (1569, 5, 1000534, 17, 2, '2026-11-19', 'CONFIRMED', 1, '2026-11-08 14:31:18', '2026-11-12 05:51:32');
+INSERT INTO `phan_cong_cas` VALUES (1570, 5, 1000537, 17, 3, '2026-11-19', 'CONFIRMED', 1, '2026-11-08 14:31:18', '2026-11-12 05:51:32');
+INSERT INTO `phan_cong_cas` VALUES (1571, 5, 1000543, 17, 2, '2026-11-20', 'CONFIRMED', 1, '2026-11-08 14:31:18', '2026-11-12 05:51:32');
+INSERT INTO `phan_cong_cas` VALUES (1572, 5, 1000552, 17, 2, '2026-11-21', 'CONFIRMED', 1, '2026-11-08 14:31:18', '2026-11-12 05:51:32');
+INSERT INTO `phan_cong_cas` VALUES (1573, 5, 1000555, 17, 3, '2026-11-21', 'CONFIRMED', 1, '2026-11-08 14:31:18', '2026-11-12 05:51:32');
+INSERT INTO `phan_cong_cas` VALUES (1574, 5, 1000504, 18, 1, '2026-11-16', 'CONFIRMED', 1, '2026-11-08 14:31:18', '2026-11-12 05:51:32');
+INSERT INTO `phan_cong_cas` VALUES (1575, 5, 1000516, 18, 2, '2026-11-17', 'CONFIRMED', 1, '2026-11-08 14:31:18', '2026-11-12 05:51:32');
+INSERT INTO `phan_cong_cas` VALUES (1576, 5, 1000519, 18, 3, '2026-11-17', 'CONFIRMED', 1, '2026-11-08 14:31:18', '2026-11-12 05:51:32');
+INSERT INTO `phan_cong_cas` VALUES (1577, 5, 1000531, 18, 1, '2026-11-19', 'CONFIRMED', 1, '2026-11-08 14:31:18', '2026-11-12 05:51:32');
+INSERT INTO `phan_cong_cas` VALUES (1578, 5, 1000540, 18, 1, '2026-11-20', 'CONFIRMED', 1, '2026-11-08 14:31:18', '2026-11-12 05:51:32');
+INSERT INTO `phan_cong_cas` VALUES (1579, 5, 1000552, 18, 2, '2026-11-21', 'CONFIRMED', 1, '2026-11-08 14:31:18', '2026-11-12 05:51:32');
+INSERT INTO `phan_cong_cas` VALUES (1580, 5, 1000558, 18, 1, '2026-11-22', 'CONFIRMED', 1, '2026-11-08 14:31:18', '2026-11-12 05:51:32');
+INSERT INTO `phan_cong_cas` VALUES (1581, 5, 1000513, 19, 1, '2026-11-17', 'CONFIRMED', 1, '2026-11-08 14:31:18', '2026-11-12 05:51:32');
+INSERT INTO `phan_cong_cas` VALUES (1582, 5, 1000522, 19, 1, '2026-11-18', 'CONFIRMED', 1, '2026-11-08 14:31:18', '2026-11-12 05:51:32');
+INSERT INTO `phan_cong_cas` VALUES (1583, 5, 1000531, 19, 1, '2026-11-19', 'CONFIRMED', 1, '2026-11-08 14:31:18', '2026-11-12 05:51:32');
+INSERT INTO `phan_cong_cas` VALUES (1584, 5, 1000546, 19, 3, '2026-11-20', 'CONFIRMED', 1, '2026-11-08 14:31:18', '2026-11-12 05:51:32');
+INSERT INTO `phan_cong_cas` VALUES (1585, 5, 1000552, 19, 2, '2026-11-21', 'CONFIRMED', 1, '2026-11-08 14:31:18', '2026-11-12 05:51:32');
+INSERT INTO `phan_cong_cas` VALUES (1586, 5, 1000555, 19, 3, '2026-11-21', 'CONFIRMED', 1, '2026-11-08 14:31:18', '2026-11-12 05:51:32');
+INSERT INTO `phan_cong_cas` VALUES (1587, 5, 1000561, 19, 2, '2026-11-22', 'CONFIRMED', 1, '2026-11-08 14:31:18', '2026-11-12 05:51:32');
+INSERT INTO `phan_cong_cas` VALUES (1588, 5, 1000564, 19, 3, '2026-11-22', 'CONFIRMED', 1, '2026-11-08 14:31:18', '2026-11-12 05:51:32');
+INSERT INTO `phan_cong_cas` VALUES (1589, 5, 1000504, 20, 1, '2026-11-16', 'CONFIRMED', 1, '2026-11-08 14:31:18', '2026-11-12 05:51:32');
+INSERT INTO `phan_cong_cas` VALUES (1590, 5, 1000513, 20, 1, '2026-11-17', 'CONFIRMED', 1, '2026-11-08 14:31:18', '2026-11-12 05:51:32');
+INSERT INTO `phan_cong_cas` VALUES (1591, 5, 1000525, 20, 2, '2026-11-18', 'CONFIRMED', 1, '2026-11-08 14:31:18', '2026-11-12 05:51:32');
+INSERT INTO `phan_cong_cas` VALUES (1592, 5, 1000528, 20, 3, '2026-11-18', 'CONFIRMED', 1, '2026-11-08 14:31:18', '2026-11-12 05:51:32');
+INSERT INTO `phan_cong_cas` VALUES (1593, 5, 1000540, 20, 1, '2026-11-20', 'CONFIRMED', 1, '2026-11-08 14:31:18', '2026-11-12 05:51:32');
+INSERT INTO `phan_cong_cas` VALUES (1594, 5, 1000549, 20, 1, '2026-11-21', 'CONFIRMED', 1, '2026-11-08 14:31:18', '2026-11-12 05:51:32');
+INSERT INTO `phan_cong_cas` VALUES (1595, 5, 1000558, 20, 1, '2026-11-22', 'CONFIRMED', 1, '2026-11-08 14:31:18', '2026-11-12 05:51:32');
+INSERT INTO `phan_cong_cas` VALUES (1596, 5, 1000510, 25, 3, '2026-11-16', 'CONFIRMED', 1, '2026-11-08 14:31:18', '2026-11-12 05:51:32');
+INSERT INTO `phan_cong_cas` VALUES (1597, 5, 1000522, 25, 1, '2026-11-18', 'CONFIRMED', 1, '2026-11-08 14:31:18', '2026-11-12 05:51:32');
+INSERT INTO `phan_cong_cas` VALUES (1598, 5, 1000534, 25, 2, '2026-11-19', 'CONFIRMED', 1, '2026-11-08 14:31:18', '2026-11-12 05:51:32');
+INSERT INTO `phan_cong_cas` VALUES (1599, 5, 1000537, 25, 3, '2026-11-19', 'CONFIRMED', 1, '2026-11-08 14:31:18', '2026-11-12 05:51:32');
+INSERT INTO `phan_cong_cas` VALUES (1600, 5, 1000543, 25, 2, '2026-11-20', 'CONFIRMED', 1, '2026-11-08 14:31:18', '2026-11-12 05:51:32');
+INSERT INTO `phan_cong_cas` VALUES (1601, 5, 1000549, 25, 1, '2026-11-21', 'CONFIRMED', 1, '2026-11-08 14:31:18', '2026-11-12 05:51:32');
+INSERT INTO `phan_cong_cas` VALUES (1602, 5, 1000561, 25, 2, '2026-11-22', 'CONFIRMED', 1, '2026-11-08 14:31:18', '2026-11-12 05:51:32');
+INSERT INTO `phan_cong_cas` VALUES (1603, 5, 1000564, 25, 3, '2026-11-22', 'CONFIRMED', 1, '2026-11-08 14:31:18', '2026-11-12 05:51:32');
+INSERT INTO `phan_cong_cas` VALUES (1604, 5, 1000507, 26, 2, '2026-11-16', 'CONFIRMED', 1, '2026-11-08 14:31:18', '2026-11-12 05:51:32');
+INSERT INTO `phan_cong_cas` VALUES (1605, 5, 1000510, 26, 3, '2026-11-16', 'CONFIRMED', 1, '2026-11-08 14:31:18', '2026-11-12 05:51:32');
+INSERT INTO `phan_cong_cas` VALUES (1606, 5, 1000516, 26, 2, '2026-11-17', 'CONFIRMED', 1, '2026-11-08 14:31:18', '2026-11-12 05:51:32');
+INSERT INTO `phan_cong_cas` VALUES (1607, 5, 1000519, 26, 3, '2026-11-17', 'CONFIRMED', 1, '2026-11-08 14:31:18', '2026-11-12 05:51:32');
+INSERT INTO `phan_cong_cas` VALUES (1608, 5, 1000531, 26, 1, '2026-11-19', 'CONFIRMED', 1, '2026-11-08 14:31:18', '2026-11-12 05:51:32');
+INSERT INTO `phan_cong_cas` VALUES (1609, 5, 1000543, 26, 2, '2026-11-20', 'CONFIRMED', 1, '2026-11-08 14:31:18', '2026-11-12 05:51:32');
+INSERT INTO `phan_cong_cas` VALUES (1610, 5, 1000549, 26, 1, '2026-11-21', 'CONFIRMED', 1, '2026-11-08 14:31:18', '2026-11-12 05:51:32');
+INSERT INTO `phan_cong_cas` VALUES (1611, 5, 1000564, 26, 3, '2026-11-22', 'CONFIRMED', 1, '2026-11-08 14:31:18', '2026-11-12 05:51:32');
+INSERT INTO `phan_cong_cas` VALUES (1612, 5, 1000507, 29, 2, '2026-11-16', 'CONFIRMED', 1, '2026-11-08 14:31:18', '2026-11-12 05:51:32');
+INSERT INTO `phan_cong_cas` VALUES (1613, 5, 1000513, 29, 1, '2026-11-17', 'CONFIRMED', 1, '2026-11-08 14:31:18', '2026-11-12 05:51:32');
+INSERT INTO `phan_cong_cas` VALUES (1614, 5, 1000525, 29, 2, '2026-11-18', 'CONFIRMED', 1, '2026-11-08 14:31:18', '2026-11-12 05:51:32');
+INSERT INTO `phan_cong_cas` VALUES (1615, 5, 1000528, 29, 3, '2026-11-18', 'CONFIRMED', 1, '2026-11-08 14:31:18', '2026-11-12 05:51:32');
+INSERT INTO `phan_cong_cas` VALUES (1616, 5, 1000534, 29, 2, '2026-11-19', 'CONFIRMED', 1, '2026-11-08 14:31:18', '2026-11-12 05:51:32');
+INSERT INTO `phan_cong_cas` VALUES (1617, 5, 1000537, 29, 3, '2026-11-19', 'CONFIRMED', 1, '2026-11-08 14:31:18', '2026-11-12 05:51:32');
+INSERT INTO `phan_cong_cas` VALUES (1618, 5, 1000546, 29, 3, '2026-11-20', 'CONFIRMED', 1, '2026-11-08 14:31:18', '2026-11-12 05:51:32');
+INSERT INTO `phan_cong_cas` VALUES (1619, 5, 1000558, 29, 1, '2026-11-22', 'CONFIRMED', 1, '2026-11-08 14:31:18', '2026-11-12 05:51:32');
+INSERT INTO `phan_cong_cas` VALUES (1642, 5, 1000546, 26, 3, '2026-11-20', 'ASSIGNED', 1, '2026-11-12 05:53:44', '2026-11-12 05:53:44');
+INSERT INTO `phan_cong_cas` VALUES (1643, 5, 1000559, 8, 1, '2026-11-22', 'ASSIGNED', 1, '2026-11-18 12:07:56', '2026-11-18 12:07:56');
+
+-- ----------------------------
+-- Table structure for rang_buoc
+-- ----------------------------
+DROP TABLE IF EXISTS `rang_buoc`;
+CREATE TABLE `rang_buoc`  (
+  `id_rang_buoc` bigint UNSIGNED NOT NULL AUTO_INCREMENT,
+  `created_at` timestamp NULL DEFAULT NULL,
+  `updated_at` timestamp NULL DEFAULT NULL,
+  `ma_rang_buoc` varchar(60) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `ten_rang_buoc` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `loai_rang_buoc` enum('HARD','SOFT') CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `gia_tri` longtext CHARACTER SET utf8mb4 COLLATE utf8mb4_bin NOT NULL,
+  PRIMARY KEY (`id_rang_buoc`) USING BTREE,
+  UNIQUE INDEX `rang_buoc_ma_rang_buoc_unique`(`ma_rang_buoc` ASC) USING BTREE
+) ENGINE = InnoDB AUTO_INCREMENT = 18 CHARACTER SET = utf8mb4 COLLATE = utf8mb4_unicode_ci ROW_FORMAT = DYNAMIC;
+
+-- ----------------------------
+-- Records of rang_buoc
+-- ----------------------------
+INSERT INTO `rang_buoc` VALUES (1, NULL, '2026-11-03 17:02:03', 'MIN_REST_HOURS', 'Thời gian nghỉ tối thiểu giữa 2 ngày làm', 'HARD', '{\"enabled\":true,\"value\":12}');
+INSERT INTO `rang_buoc` VALUES (2, NULL, '2026-11-04 05:49:22', 'NO_NIGHT_TO_MORNING', 'Không xếp ca tối rồi ca sáng hôm sau', 'HARD', '{\"enabled\":false}');
+INSERT INTO `rang_buoc` VALUES (3, NULL, '2026-11-04 05:49:22', 'MAX_SHIFTS_PER_DAY', 'Số ca tối đa trong một ngày', 'HARD', '{\"enabled\":true,\"value\":2}');
+INSERT INTO `rang_buoc` VALUES (4, NULL, '2026-11-04 05:49:22', 'MAX_HOURS_PER_DAY', 'Số giờ làm tối đa mỗi ngày', 'HARD', '{\"enabled\":true,\"value\":9}');
+INSERT INTO `rang_buoc` VALUES (5, NULL, '2026-11-04 05:49:22', 'MAX_HOURS_PER_WEEK', 'Số giờ làm tối đa mỗi tuần', 'HARD', '{\"enabled\":true,\"value\":48}');
+INSERT INTO `rang_buoc` VALUES (6, NULL, '2026-11-03 15:42:14', 'MAX_CONSECUTIVE_DAYS', 'Số ngày làm liên tiếp tối đa', 'HARD', '{\"enabled\":true,\"value\":6}');
+INSERT INTO `rang_buoc` VALUES (7, NULL, '2026-11-03 15:42:14', 'NO_SHIFT_ON_APPROVED_LEAVE', 'Không xếp ca vào ngày nghỉ đã duyệt', 'HARD', '{\"enabled\":true}');
+INSERT INTO `rang_buoc` VALUES (8, NULL, '2026-11-03 15:42:14', 'MATCH_ROLE_TAG', 'Đúng vai trò chuyên môn (Role_Tag)', 'HARD', '{\"enabled\":true}');
+INSERT INTO `rang_buoc` VALUES (9, NULL, '2026-11-03 15:42:14', 'FAIR_WORKING_HOURS', 'Phân bổ giờ làm công bằng', 'SOFT', '{\"enabled\":true}');
+INSERT INTO `rang_buoc` VALUES (10, NULL, '2026-10-20 17:04:56', 'BALANCE_WEEKEND_SHIFTS', 'Chia đều ca cuối tuần', 'SOFT', '{\"enabled\":true}');
+INSERT INTO `rang_buoc` VALUES (11, NULL, '2026-10-20 17:04:56', 'PREFER_STAFF_AVAILABILITY', 'Ưu tiên nguyện vọng của nhân viên', 'SOFT', '{\"enabled\":true}');
+INSERT INTO `rang_buoc` VALUES (12, '2026-10-20 16:49:42', '2026-10-20 17:04:56', 'NO_OVERLAP', 'Không xếp trùng ca', 'HARD', '{\"enabled\":true}');
+INSERT INTO `rang_buoc` VALUES (13, '2026-11-03 13:51:45', '2026-11-18 14:26:18', 'GENERAL_SETTINGS', 'Cấu hình chung hệ thống', 'SOFT', '{\"availabilityDeadlineDay\":\"friday\",\"availabilityDeadlineTime\":\"23:59\",\"gracePeriodMin\":5,\"holidayMultiplier\":1.5,\"holidays\":[{\"id\":\"h1\",\"date\":\"2026-01-01\",\"name\":\"T\\u1ebft D\\u01b0\\u01a1ng L\\u1ecbch\",\"multiplier\":1.5},{\"id\":\"h2\",\"date\":\"2026-04-30\",\"name\":\"Ng\\u00e0y Gi\\u1ea3i ph\\u00f3ng mi\\u1ec1n Nam\",\"multiplier\":1.5},{\"id\":\"h3\",\"date\":\"2026-05-01\",\"name\":\"Ng\\u00e0y Qu\\u1ed1c t\\u1ebf Lao \\u0111\\u1ed9ng\",\"multiplier\":1.5},{\"id\":\"h4\",\"date\":\"2026-09-02\",\"name\":\"Qu\\u1ed1c kh\\u00e1nh\",\"multiplier\":1.5}],\"storeLat\":16.0493125,\"storeLng\":108.1600625,\"storeAddress\":\"25X6+P2 H\\u00f2a Kh\\u00e1nh, \\u0110\\u00e0 N\\u1eb5ng, Vi\\u1ec7t Nam\",\"allowedRadiusMeters\":50,\"checkInWindowMin\":15}');
+INSERT INTO `rang_buoc` VALUES (14, '2026-11-03 15:36:09', '2026-11-04 13:55:32', 'WEEKLY_DEMAND_2026-11-09', 'Cấu hình nhu cầu nhân sự tuần 2026-11-09', 'SOFT', '{\"useSameConfigForWeekend\":true,\"weekdayDemand\":[{\"id\":\"morning\",\"shiftId\":1,\"name\":\"Ca s\\u00e1ng\",\"phucVu\":2,\"phaChe\":2,\"thuNgan\":1,\"total\":5},{\"id\":\"afternoon\",\"shiftId\":2,\"name\":\"Ca chi\\u1ec1u\",\"phucVu\":3,\"phaChe\":2,\"thuNgan\":1,\"total\":6},{\"id\":\"evening\",\"shiftId\":3,\"name\":\"Ca t\\u1ed1i\",\"phucVu\":3,\"phaChe\":2,\"thuNgan\":1,\"total\":6}],\"weekendDemand\":[{\"id\":\"morning\",\"shiftId\":1,\"name\":\"Ca s\\u00e1ng\",\"phucVu\":4,\"phaChe\":2,\"thuNgan\":2,\"total\":8},{\"id\":\"afternoon\",\"shiftId\":2,\"name\":\"Ca chi\\u1ec1u\",\"phucVu\":3,\"phaChe\":2,\"thuNgan\":2,\"total\":7},{\"id\":\"evening\",\"shiftId\":3,\"name\":\"Ca t\\u1ed1i\",\"phucVu\":4,\"phaChe\":2,\"thuNgan\":2,\"total\":8}],\"saturdayDemand\":[{\"id\":\"morning\",\"shiftId\":1,\"name\":\"Ca s\\u00e1ng (06:00 - 12:00)\",\"shortName\":\"S\\u00e1ng\",\"time\":\"06:00 - 12:00\",\"phucVu\":2,\"phaChe\":2,\"thuNgan\":1,\"roles\":{\"2\":2,\"3\":1,\"4\":3,\"phach\\u1ebf\":2,\"thung\\u00e2n\":1,\"ph\\u1ee5cv\\u1ee5\":3},\"total\":5,\"color\":\"blue\"},{\"id\":\"afternoon\",\"shiftId\":2,\"name\":\"Ca chi\\u1ec1u (12:00 - 17:00)\",\"shortName\":\"Chi\\u1ec1u\",\"time\":\"12:00 - 17:00\",\"phucVu\":1,\"phaChe\":1,\"thuNgan\":1,\"roles\":{\"2\":2,\"3\":1,\"4\":3,\"phach\\u1ebf\":2,\"thung\\u00e2n\":1,\"ph\\u1ee5cv\\u1ee5\":3},\"total\":3,\"color\":\"amber\"},{\"id\":\"evening\",\"shiftId\":3,\"name\":\"Ca t\\u1ed1i (17:00 - 21:00)\",\"shortName\":\"T\\u1ed1i\",\"time\":\"17:00 - 21:00\",\"phucVu\":1,\"phaChe\":1,\"thuNgan\":1,\"roles\":{\"2\":2,\"3\":1,\"4\":3,\"phach\\u1ebf\":2,\"thung\\u00e2n\":1,\"ph\\u1ee5cv\\u1ee5\":3},\"total\":3,\"color\":\"indigo\"}],\"sundayDemand\":null,\"updated_at\":\"2026-11-04T13:55:32+00:00\"}');
+INSERT INTO `rang_buoc` VALUES (15, '2026-11-03 15:36:09', '2026-11-08 14:30:53', 'WEEKLY_DEMAND_2026-11-16', 'Cấu hình nhu cầu nhân sự tuần 2026-11-16', 'SOFT', '{\"useSameConfigForWeekend\":true,\"weekdayDemand\":[{\"id\":\"morning\",\"shiftId\":1,\"name\":\"Ca s\\u00e1ng (06:00 - 12:00)\",\"shortName\":\"S\\u00e1ng\",\"time\":\"06:00 - 12:00\",\"phucVu\":3,\"phaChe\":2,\"thuNgan\":1,\"roles\":{\"2\":0,\"3\":0,\"4\":0,\"phach\\u1ebf\":0,\"thung\\u00e2n\":0,\"ph\\u1ee5cv\\u1ee5\":0},\"total\":6,\"color\":\"blue\"},{\"id\":\"afternoon\",\"shiftId\":2,\"name\":\"Ca chi\\u1ec1u (12:00 - 17:00)\",\"shortName\":\"Chi\\u1ec1u\",\"time\":\"12:00 - 17:00\",\"phucVu\":3,\"phaChe\":2,\"thuNgan\":1,\"roles\":{\"2\":0,\"3\":0,\"4\":0,\"phach\\u1ebf\":0,\"thung\\u00e2n\":0,\"ph\\u1ee5cv\\u1ee5\":0},\"total\":6,\"color\":\"amber\"},{\"id\":\"evening\",\"shiftId\":3,\"name\":\"Ca t\\u1ed1i (17:00 - 21:00)\",\"shortName\":\"T\\u1ed1i\",\"time\":\"17:00 - 21:00\",\"phucVu\":3,\"phaChe\":2,\"thuNgan\":1,\"roles\":{\"2\":0,\"3\":0,\"4\":0,\"phach\\u1ebf\":0,\"thung\\u00e2n\":0,\"ph\\u1ee5cv\\u1ee5\":0},\"total\":6,\"color\":\"indigo\"}],\"weekendDemand\":[{\"id\":\"morning\",\"shiftId\":1,\"name\":\"Ca s\\u00e1ng (06:00 - 12:00)\",\"shortName\":\"S\\u00e1ng\",\"time\":\"06:00 - 12:00\",\"phucVu\":0,\"phaChe\":0,\"thuNgan\":0,\"roles\":{\"2\":0,\"3\":0,\"4\":0,\"phach\\u1ebf\":0,\"thung\\u00e2n\":0,\"ph\\u1ee5cv\\u1ee5\":0},\"total\":0,\"color\":\"blue\"},{\"id\":\"afternoon\",\"shiftId\":2,\"name\":\"Ca chi\\u1ec1u (12:00 - 17:00)\",\"shortName\":\"Chi\\u1ec1u\",\"time\":\"12:00 - 17:00\",\"phucVu\":0,\"phaChe\":0,\"thuNgan\":0,\"roles\":{\"2\":0,\"3\":0,\"4\":0,\"phach\\u1ebf\":0,\"thung\\u00e2n\":0,\"ph\\u1ee5cv\\u1ee5\":0},\"total\":0,\"color\":\"amber\"},{\"id\":\"evening\",\"shiftId\":3,\"name\":\"Ca t\\u1ed1i (17:00 - 21:00)\",\"shortName\":\"T\\u1ed1i\",\"time\":\"17:00 - 21:00\",\"phucVu\":0,\"phaChe\":0,\"thuNgan\":0,\"roles\":{\"2\":0,\"3\":0,\"4\":0,\"phach\\u1ebf\":0,\"thung\\u00e2n\":0,\"ph\\u1ee5cv\\u1ee5\":0},\"total\":0,\"color\":\"indigo\"}],\"saturdayDemand\":null,\"sundayDemand\":null,\"updated_at\":\"2026-11-08T14:30:53+00:00\"}');
+INSERT INTO `rang_buoc` VALUES (16, '2026-11-03 15:43:31', '2026-11-05 11:43:56', 'WEEKLY_DEMAND_2026-11-02', 'Cấu hình nhu cầu nhân sự tuần 2026-11-02', 'SOFT', '{\"useSameConfigForWeekend\":true,\"weekdayDemand\":[{\"id\":\"morning\",\"shiftId\":1,\"name\":\"Ca s\\u00e1ng (06:00 - 12:00)\",\"shortName\":\"S\\u00e1ng\",\"time\":\"06:00 - 12:00\",\"phucVu\":2,\"phaChe\":2,\"thuNgan\":1,\"roles\":{\"2\":1,\"3\":1,\"4\":2,\"phach\\u1ebf\":1,\"thung\\u00e2n\":1,\"ph\\u1ee5cv\\u1ee5\":2},\"total\":5,\"color\":\"blue\"},{\"id\":\"afternoon\",\"shiftId\":2,\"name\":\"Ca chi\\u1ec1u (12:00 - 17:00)\",\"shortName\":\"Chi\\u1ec1u\",\"time\":\"12:00 - 17:00\",\"phucVu\":3,\"phaChe\":2,\"thuNgan\":1,\"roles\":{\"2\":1,\"3\":1,\"4\":2,\"phach\\u1ebf\":1,\"thung\\u00e2n\":1,\"ph\\u1ee5cv\\u1ee5\":2},\"total\":6,\"color\":\"amber\"},{\"id\":\"evening\",\"shiftId\":3,\"name\":\"Ca t\\u1ed1i (17:00 - 21:00)\",\"shortName\":\"T\\u1ed1i\",\"time\":\"17:00 - 21:00\",\"phucVu\":3,\"phaChe\":2,\"thuNgan\":1,\"roles\":{\"2\":1,\"3\":1,\"4\":2,\"phach\\u1ebf\":1,\"thung\\u00e2n\":1,\"ph\\u1ee5cv\\u1ee5\":2},\"total\":6,\"color\":\"indigo\"}],\"weekendDemand\":[{\"id\":\"morning\",\"shiftId\":1,\"name\":\"Ca s\\u00e1ng (06:00 - 12:00)\",\"shortName\":\"S\\u00e1ng\",\"time\":\"06:00 - 12:00\",\"phucVu\":2,\"phaChe\":2,\"thuNgan\":1,\"roles\":{\"2\":2,\"3\":1,\"4\":3,\"phach\\u1ebf\":2,\"thung\\u00e2n\":1,\"ph\\u1ee5cv\\u1ee5\":3},\"total\":5,\"color\":\"blue\"},{\"id\":\"afternoon\",\"shiftId\":2,\"name\":\"Ca chi\\u1ec1u (12:00 - 17:00)\",\"shortName\":\"Chi\\u1ec1u\",\"time\":\"12:00 - 17:00\",\"phucVu\":1,\"phaChe\":1,\"thuNgan\":1,\"roles\":{\"2\":2,\"3\":1,\"4\":3,\"phach\\u1ebf\":2,\"thung\\u00e2n\":1,\"ph\\u1ee5cv\\u1ee5\":3},\"total\":3,\"color\":\"amber\"},{\"id\":\"evening\",\"shiftId\":3,\"name\":\"Ca t\\u1ed1i (17:00 - 21:00)\",\"shortName\":\"T\\u1ed1i\",\"time\":\"17:00 - 21:00\",\"phucVu\":1,\"phaChe\":1,\"thuNgan\":1,\"roles\":{\"2\":2,\"3\":1,\"4\":3,\"phach\\u1ebf\":2,\"thung\\u00e2n\":1,\"ph\\u1ee5cv\\u1ee5\":3},\"total\":3,\"color\":\"indigo\"}],\"saturdayDemand\":[{\"id\":\"morning\",\"shiftId\":1,\"name\":\"Ca s\\u00e1ng (06:00 - 12:00)\",\"shortName\":\"S\\u00e1ng\",\"time\":\"06:00 - 12:00\",\"phucVu\":2,\"phaChe\":2,\"thuNgan\":1,\"roles\":{\"2\":2,\"3\":1,\"4\":3,\"phach\\u1ebf\":2,\"thung\\u00e2n\":1,\"ph\\u1ee5cv\\u1ee5\":3},\"total\":5,\"color\":\"blue\"},{\"id\":\"afternoon\",\"shiftId\":2,\"name\":\"Ca chi\\u1ec1u (12:00 - 17:00)\",\"shortName\":\"Chi\\u1ec1u\",\"time\":\"12:00 - 17:00\",\"phucVu\":1,\"phaChe\":1,\"thuNgan\":1,\"roles\":{\"2\":2,\"3\":1,\"4\":3,\"phach\\u1ebf\":2,\"thung\\u00e2n\":1,\"ph\\u1ee5cv\\u1ee5\":3},\"total\":3,\"color\":\"amber\"},{\"id\":\"evening\",\"shiftId\":3,\"name\":\"Ca t\\u1ed1i (17:00 - 21:00)\",\"shortName\":\"T\\u1ed1i\",\"time\":\"17:00 - 21:00\",\"phucVu\":1,\"phaChe\":1,\"thuNgan\":1,\"roles\":{\"2\":2,\"3\":1,\"4\":3,\"phach\\u1ebf\":2,\"thung\\u00e2n\":1,\"ph\\u1ee5cv\\u1ee5\":3},\"total\":3,\"color\":\"indigo\"}],\"sundayDemand\":null,\"updated_at\":\"2026-11-05T11:43:56+00:00\"}');
+
+-- ----------------------------
+-- Table structure for role_tags
+-- ----------------------------
+DROP TABLE IF EXISTS `role_tags`;
+CREATE TABLE `role_tags`  (
+  `role_tag_id` bigint UNSIGNED NOT NULL AUTO_INCREMENT,
+  `ten_role` varchar(100) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `mo_ta` text CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NULL,
+  `trang_thai` varchar(30) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `created_at` timestamp NULL DEFAULT NULL,
+  `updated_at` timestamp NULL DEFAULT NULL,
+  PRIMARY KEY (`role_tag_id`) USING BTREE
+) ENGINE = InnoDB AUTO_INCREMENT = 5 CHARACTER SET = utf8mb4 COLLATE = utf8mb4_unicode_ci ROW_FORMAT = DYNAMIC;
+
+-- ----------------------------
+-- Records of role_tags
+-- ----------------------------
+INSERT INTO `role_tags` VALUES (1, 'Quản lý', 'Vai trò mẫu: Quản lý', 'ACTIVE', NULL, NULL);
+INSERT INTO `role_tags` VALUES (2, 'Pha chế', 'Vai trò mẫu: Pha chế', 'ACTIVE', NULL, NULL);
+INSERT INTO `role_tags` VALUES (3, 'Thu ngân', 'Vai trò mẫu: Thu ngân', 'ACTIVE', NULL, NULL);
+INSERT INTO `role_tags` VALUES (4, 'Phục vụ', 'Vai trò mẫu: Phục vụ', 'ACTIVE', NULL, NULL);
+
+-- ----------------------------
+-- Table structure for sessions
+-- ----------------------------
+DROP TABLE IF EXISTS `sessions`;
+CREATE TABLE `sessions`  (
+  `id` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `user_id` bigint UNSIGNED NULL DEFAULT NULL,
+  `ip_address` varchar(45) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NULL DEFAULT NULL,
+  `user_agent` text CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NULL,
+  `payload` longtext CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `last_activity` int NOT NULL,
+  PRIMARY KEY (`id`) USING BTREE,
+  INDEX `sessions_user_id_index`(`user_id` ASC) USING BTREE,
+  INDEX `sessions_last_activity_index`(`last_activity` ASC) USING BTREE
+) ENGINE = InnoDB CHARACTER SET = utf8mb4 COLLATE = utf8mb4_unicode_ci ROW_FORMAT = DYNAMIC;
+
+-- ----------------------------
+-- Records of sessions
+-- ----------------------------
+INSERT INTO `sessions` VALUES ('53Ap3FjbL344z52kWjypnO3P3Vy7d769qcfGCTRe', NULL, '127.0.0.1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 Safari/537.36', 'YTozOntzOjY6Il90b2tlbiI7czo0MDoiWUV5NXpxRTBEVlEyZXpLUkFKVzFxUk5oS3U3ajlpeHBHZmJHQXZqZCI7czo5OiJfcHJldmlvdXMiO2E6Mjp7czozOiJ1cmwiO3M6MjE6Imh0dHA6Ly8xMjcuMC4wLjE6ODAwMCI7czo1OiJyb3V0ZSI7Tjt9czo2OiJfZmxhc2giO2E6Mjp7czozOiJvbGQiO2E6MDp7fXM6MzoibmV3IjthOjA6e319fQ==', 1792852086);
+INSERT INTO `sessions` VALUES ('5a83HueFxSVbBuTqxEKY3xuw4cpeSkJAT5CSJqXR', NULL, '127.0.0.1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Code/1.146.0 Chrome/150.0.7871.250 Electron/43.8.6 Safari/537.36', 'YTozOntzOjY6Il90b2tlbiI7czo0MDoiMlNFRXlrS0lBd1BZd0FmclpBOG41MlpBdFJ2RzVhVVRSMmdKd1NHMyI7czo5OiJfcHJldmlvdXMiO2E6Mjp7czozOiJ1cmwiO3M6MjE6Imh0dHA6Ly8xMjcuMC4wLjE6ODAwMCI7czo1OiJyb3V0ZSI7Tjt9czo2OiJfZmxhc2giO2E6Mjp7czozOiJvbGQiO2E6MDp7fXM6MzoibmV3IjthOjA6e319fQ==', 1794981967);
+INSERT INTO `sessions` VALUES ('6dMyuKQBJ21W8IeqNcEm75RLRPQXPr50sACngfJE', NULL, '127.0.0.1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Code/1.146.0 Chrome/150.0.7871.250 Electron/43.8.6 Safari/537.36', 'YTozOntzOjY6Il90b2tlbiI7czo0MDoiMTcwVlViZ1Vzc2FicHhOS0hSMExVVjVqMjVnNWJlbXJ1Qng3RzFHcSI7czo5OiJfcHJldmlvdXMiO2E6Mjp7czozOiJ1cmwiO3M6MjE6Imh0dHA6Ly8xMjcuMC4wLjE6ODAwMCI7czo1OiJyb3V0ZSI7Tjt9czo2OiJfZmxhc2giO2E6Mjp7czozOiJvbGQiO2E6MDp7fXM6MzoibmV3IjthOjA6e319fQ==', 1794796741);
+INSERT INTO `sessions` VALUES ('94E94iBXc0MLyhn4xk3VKGVC8bHxw1FHPmmpa2hJ', NULL, '127.0.0.1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/155.0.0.0 Safari/537.36', 'YTozOntzOjY6Il90b2tlbiI7czo0MDoiajJrTGNYdHYzdTlRSWc0N1kyUGlKb1kzNnV3bmxyUzNJcEdXT3ZMRCI7czo5OiJfcHJldmlvdXMiO2E6Mjp7czozOiJ1cmwiO3M6MjE6Imh0dHA6Ly8xMjcuMC4wLjE6ODAwMCI7czo1OiJyb3V0ZSI7Tjt9czo2OiJfZmxhc2giO2E6Mjp7czozOiJvbGQiO2E6MDp7fXM6MzoibmV3IjthOjA6e319fQ==', 1792341554);
+INSERT INTO `sessions` VALUES ('A7EJQ5CSpBfv2oKKIBhnQ7t18EVrxCc4AmZK7PJB', NULL, '127.0.0.1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/157.0.0.0 Safari/537.36', 'YTozOntzOjY6Il90b2tlbiI7czo0MDoiMDRoOE9kdW9QT0tIZGRnQWtjM0Z4ZjM2Y0IxR0ppdTZZanN3cHJ1OCI7czo5OiJfcHJldmlvdXMiO2E6Mjp7czozOiJ1cmwiO3M6MjE6Imh0dHA6Ly8xMjcuMC4wLjE6ODAwMCI7czo1OiJyb3V0ZSI7Tjt9czo2OiJfZmxhc2giO2E6Mjp7czozOiJvbGQiO2E6MDp7fXM6MzoibmV3IjthOjA6e319fQ==', 1794483445);
+INSERT INTO `sessions` VALUES ('ankxe8B4f6lXOiOMKm0AbtePQLBm66c1BqA3m6vK', NULL, '127.0.0.1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 Safari/537.36', 'YTozOntzOjY6Il90b2tlbiI7czo0MDoiUmxwNEhFNnJZcWljRG1EcXpxQlBaRTFCMzhqZGtLWERYY0dxQVdURSI7czo5OiJfcHJldmlvdXMiO2E6Mjp7czozOiJ1cmwiO3M6MjE6Imh0dHA6Ly8xMjcuMC4wLjE6ODAwMCI7czo1OiJyb3V0ZSI7Tjt9czo2OiJfZmxhc2giO2E6Mjp7czozOiJvbGQiO2E6MDp7fXM6MzoibmV3IjthOjA6e319fQ==', 1794226098);
+INSERT INTO `sessions` VALUES ('aUppEUa1O8wmWdnpNJkzwniwgPTGDI0Xzu3vZ2F3', NULL, '127.0.0.1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Code/1.145.0 Chrome/150.0.7871.250 Electron/43.8.3 Safari/537.36', 'YTozOntzOjY6Il90b2tlbiI7czo0MDoic2pzZWtQYnBCakEyRTROd2RnMkJyZGNtbGttQXY2dm9MNHpnQWRkbCI7czo5OiJfcHJldmlvdXMiO2E6Mjp7czozOiJ1cmwiO3M6MjE6Imh0dHA6Ly8xMjcuMC4wLjE6ODAwMCI7czo1OiJyb3V0ZSI7Tjt9czo2OiJfZmxhc2giO2E6Mjp7czozOiJvbGQiO2E6MDp7fXM6MzoibmV3IjthOjA6e319fQ==', 1793849824);
+INSERT INTO `sessions` VALUES ('BcA4IKPPTpZJJVBKax83WvR5nEG7eYAACGmtgVgL', NULL, '127.0.0.1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Code/1.146.0 Chrome/150.0.7871.250 Electron/43.8.6 Safari/537.36', 'YTozOntzOjY6Il90b2tlbiI7czo0MDoiVG9lZDRNbUVmNWV6YlNqcmVDQWxSbnhYeG9sdlI2VURpRm5zN2c5eiI7czo5OiJfcHJldmlvdXMiO2E6Mjp7czozOiJ1cmwiO3M6MjE6Imh0dHA6Ly8xMjcuMC4wLjE6ODAwMCI7czo1OiJyb3V0ZSI7Tjt9czo2OiJfZmxhc2giO2E6Mjp7czozOiJvbGQiO2E6MDp7fXM6MzoibmV3IjthOjA6e319fQ==', 1794981966);
+INSERT INTO `sessions` VALUES ('cRsBvPQdtnimin3wzaQgmYA1xltyWHTtbu1n5O05', NULL, '127.0.0.1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/157.0.0.0 Safari/537.36', 'YTozOntzOjY6Il90b2tlbiI7czo0MDoiTlFZdUdaSmc5M2lNTlB2aE96c2NSMG9JMHNvSEs0Zm51VXJianNGZSI7czo5OiJfcHJldmlvdXMiO2E6Mjp7czozOiJ1cmwiO3M6MjE6Imh0dHA6Ly8xMjcuMC4wLjE6ODAwMCI7czo1OiJyb3V0ZSI7Tjt9czo2OiJfZmxhc2giO2E6Mjp7czozOiJvbGQiO2E6MDp7fXM6MzoibmV3IjthOjA6e319fQ==', 1795002443);
+INSERT INTO `sessions` VALUES ('d3wCxFOGqcPEWb1fDh4eNR0MxNBLuo6lNo9FPCTB', NULL, '127.0.0.1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Code/1.144.0 Chrome/150.0.7871.250 Electron/43.8.3 Safari/537.36', 'YTozOntzOjY6Il90b2tlbiI7czo0MDoiNUFXdGpEYVlSQ3VFWU1jVWJySWRONUVBb0tHb1JtSmtqcTdQSVpWNiI7czo5OiJfcHJldmlvdXMiO2E6Mjp7czozOiJ1cmwiO3M6MjE6Imh0dHA6Ly8xMjcuMC4wLjE6ODAwMCI7czo1OiJyb3V0ZSI7Tjt9czo2OiJfZmxhc2giO2E6Mjp7czozOiJvbGQiO2E6MDp7fXM6MzoibmV3IjthOjA6e319fQ==', 1793707065);
+INSERT INTO `sessions` VALUES ('DzeJhyKNbOQMaFt0ZpW8I0nVX0UKKK9hSxwXMwrZ', NULL, '127.0.0.1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Code/1.145.2 Chrome/150.0.7871.250 Electron/43.8.3 Safari/537.36', 'YTozOntzOjY6Il90b2tlbiI7czo0MDoiWWxra3ZRcDVlTldkc3k2VEYyanB5cU9iRzFFa042N1MyN2pVVVBlVyI7czo5OiJfcHJldmlvdXMiO2E6Mjp7czozOiJ1cmwiO3M6MjE6Imh0dHA6Ly8xMjcuMC4wLjE6ODAwMCI7czo1OiJyb3V0ZSI7Tjt9czo2OiJfZmxhc2giO2E6Mjp7czozOiJvbGQiO2E6MDp7fXM6MzoibmV3IjthOjA6e319fQ==', 1794103053);
+INSERT INTO `sessions` VALUES ('EjKASfFwtQDNr5eDm6Pw1XqrB6kKGKpVNI91J0Cs', NULL, '127.0.0.1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/157.0.0.0 Safari/537.36', 'YTozOntzOjY6Il90b2tlbiI7czo0MDoiZkxzTGtVRFRsVk1GQkJQUnladmJHVmdQQTZZZm5uM1p2cm9IRFF0aCI7czo5OiJfcHJldmlvdXMiO2E6Mjp7czozOiJ1cmwiO3M6MjE6Imh0dHA6Ly8xMjcuMC4wLjE6ODAwMCI7czo1OiJyb3V0ZSI7Tjt9czo2OiJfZmxhc2giO2E6Mjp7czozOiJvbGQiO2E6MDp7fXM6MzoibmV3IjthOjA6e319fQ==', 1794378937);
+INSERT INTO `sessions` VALUES ('j0TMlSYxlyNWUSiNHXbSjCqSALTlfSyjTqaW75He', NULL, '127.0.0.1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Code/1.146.0 Chrome/150.0.7871.250 Electron/43.8.6 Safari/537.36', 'YTozOntzOjY6Il90b2tlbiI7czo0MDoiaDBPeHJWU0VzNUZGa2I4a0RodjR4bHhrRTBNMWRsSUN6QzdHc1NCWSI7czo5OiJfcHJldmlvdXMiO2E6Mjp7czozOiJ1cmwiO3M6MjE6Imh0dHA6Ly8xMjcuMC4wLjE6ODAwMCI7czo1OiJyb3V0ZSI7Tjt9czo2OiJfZmxhc2giO2E6Mjp7czozOiJvbGQiO2E6MDp7fXM6MzoibmV3IjthOjA6e319fQ==', 1794470552);
+INSERT INTO `sessions` VALUES ('l6WuOgelXrEcQR7qSjm1GhfoloBL7CHf3gMM0usW', NULL, '127.0.0.1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Code/1.145.0 Chrome/150.0.7871.250 Electron/43.8.3 Safari/537.36', 'YTozOntzOjY6Il90b2tlbiI7czo0MDoiQzhmWWRzZkQwQ0VwM0xZdk1BZmxob2h3WHNCclVBZjlRRnlYanBrcyI7czo5OiJfcHJldmlvdXMiO2E6Mjp7czozOiJ1cmwiO3M6MjE6Imh0dHA6Ly8xMjcuMC4wLjE6ODAwMCI7czo1OiJyb3V0ZSI7Tjt9czo2OiJfZmxhc2giO2E6Mjp7czozOiJvbGQiO2E6MDp7fXM6MzoibmV3IjthOjA6e319fQ==', 1793964150);
+INSERT INTO `sessions` VALUES ('LKbyoD767NWdtD38SeBjcenOD98ZEWDbILogGSsI', NULL, '127.0.0.1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 Safari/537.36', 'YTozOntzOjY6Il90b2tlbiI7czo0MDoibGw0TjJHOHQ0N1hJNFJZN1BXdlZoZlR4VWYxMldCeGZUQVJiMThQYyI7czo5OiJfcHJldmlvdXMiO2E6Mjp7czozOiJ1cmwiO3M6MjE6Imh0dHA6Ly8xMjcuMC4wLjE6ODAwMCI7czo1OiJyb3V0ZSI7Tjt9czo2OiJfZmxhc2giO2E6Mjp7czozOiJvbGQiO2E6MDp7fXM6MzoibmV3IjthOjA6e319fQ==', 1792769110);
+INSERT INTO `sessions` VALUES ('LlaSgwpl952Vy5tbxivNaGkyI0G2XmRfNMzPrczh', NULL, '127.0.0.1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 Safari/537.36', 'YTozOntzOjY6Il90b2tlbiI7czo0MDoiN1lpdVdRejl0ZEdmcGRCOXJUNkNuS1JsYnU0ejh0RE41c2ZFSkF3MyI7czo5OiJfcHJldmlvdXMiO2E6Mjp7czozOiJ1cmwiO3M6MjE6Imh0dHA6Ly8xMjcuMC4wLjE6ODAwMCI7czo1OiJyb3V0ZSI7Tjt9czo2OiJfZmxhc2giO2E6Mjp7czozOiJvbGQiO2E6MDp7fXM6MzoibmV3IjthOjA6e319fQ==', 1793964168);
+INSERT INTO `sessions` VALUES ('Mcw5BRJt8TvXrbIPElm2mGdnG4XGQbSRxZrGEMGS', NULL, '127.0.0.1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 Safari/537.36', 'YTozOntzOjY6Il90b2tlbiI7czo0MDoid1p6VTNZZ2NnVjZFWFJNY0FMSnlENUVXSzFnTGZ1NWt0RDZrV3dNYyI7czo5OiJfcHJldmlvdXMiO2E6Mjp7czozOiJ1cmwiO3M6MjE6Imh0dHA6Ly8xMjcuMC4wLjE6ODAwMCI7czo1OiJyb3V0ZSI7Tjt9czo2OiJfZmxhc2giO2E6Mjp7czozOiJvbGQiO2E6MDp7fXM6MzoibmV3IjthOjA6e319fQ==', 1793850356);
+INSERT INTO `sessions` VALUES ('o8XdWZ1qeV76aYxaA7sDkkq72WpjQcoXAbngMViv', NULL, '127.0.0.1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Code/1.142.0 Chrome/150.0.7871.250 Electron/43.7.7 Safari/537.36', 'YTozOntzOjY6Il90b2tlbiI7czo0MDoiZ0RKWXNmb2VOdVBjSk14RDZHSGlzcXJnNHdSRGZ6UTBCaFIwQ0swUSI7czo5OiJfcHJldmlvdXMiO2E6Mjp7czozOiJ1cmwiO3M6MjE6Imh0dHA6Ly8xMjcuMC4wLjE6ODAwMCI7czo1OiJyb3V0ZSI7Tjt9czo2OiJfZmxhc2giO2E6Mjp7czozOiJvbGQiO2E6MDp7fXM6MzoibmV3IjthOjA6e319fQ==', 1792500874);
+INSERT INTO `sessions` VALUES ('O9JEuul1YAGfnrkcqe59cIBCFufxD81JzcAPWjyB', NULL, '127.0.0.1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Code/1.142.0 Chrome/150.0.7871.250 Electron/43.7.7 Safari/537.36', 'YTozOntzOjY6Il90b2tlbiI7czo0MDoid1FjZ09QaEdJYXJ3V2xDMDFqMEx6R3Z5RnhzM2M5WlR0ME1hdkNXTiI7czo5OiJfcHJldmlvdXMiO2E6Mjp7czozOiJ1cmwiO3M6MjE6Imh0dHA6Ly8xMjcuMC4wLjE6ODAwMCI7czo1OiJyb3V0ZSI7Tjt9czo2OiJfZmxhc2giO2E6Mjp7czozOiJvbGQiO2E6MDp7fXM6MzoibmV3IjthOjA6e319fQ==', 1792512711);
+INSERT INTO `sessions` VALUES ('ob0JMqLQcEIFtUYHghwSnvu5eDIIWLTDaDeN0Hu9', NULL, '127.0.0.1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/155.0.0.0 Safari/537.36', 'YTozOntzOjY6Il90b2tlbiI7czo0MDoieWh2QUtaa0lGaXBBcmFtWU5jdmlpb2IxSm9aNTd0OFIzQnExMlJkdiI7czo5OiJfcHJldmlvdXMiO2E6Mjp7czozOiJ1cmwiO3M6MjE6Imh0dHA6Ly8xMjcuMC4wLjE6ODAwMCI7czo1OiJyb3V0ZSI7Tjt9czo2OiJfZmxhc2giO2E6Mjp7czozOiJvbGQiO2E6MDp7fXM6MzoibmV3IjthOjA6e319fQ==', 1792569725);
+INSERT INTO `sessions` VALUES ('OMyDvbcozRk4fFdRhkPBpdZINRtwTBjh6cEDwBAz', NULL, '127.0.0.1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Code/1.143.0 Chrome/150.0.7871.250 Electron/43.7.7 Safari/537.36', 'YTozOntzOjY6Il90b2tlbiI7czo0MDoiRjYzQjVTWjk4eVBJZ25HZ3luanM1MzJiWGpFN0RwUzBTSE9wZG1UcSI7czo5OiJfcHJldmlvdXMiO2E6Mjp7czozOiJ1cmwiO3M6MjE6Imh0dHA6Ly8xMjcuMC4wLjE6ODAwMCI7czo1OiJyb3V0ZSI7Tjt9czo2OiJfZmxhc2giO2E6Mjp7czozOiJvbGQiO2E6MDp7fXM6MzoibmV3IjthOjA6e319fQ==', 1792721597);
+INSERT INTO `sessions` VALUES ('p0OsRkjp438Poh5rp7RpvOGTOvH8oezDVsK9S6P6', NULL, '127.0.0.1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 Safari/537.36', 'YTozOntzOjY6Il90b2tlbiI7czo0MDoiZm9TUndMTk5EMDNDSlpjQnI4Y0NNNkoxRTQ0QVk3Tm01RHJxMVZpSSI7czo5OiJfcHJldmlvdXMiO2E6Mjp7czozOiJ1cmwiO3M6MjE6Imh0dHA6Ly8xMjcuMC4wLjE6ODAwMCI7czo1OiJyb3V0ZSI7Tjt9czo2OiJfZmxhc2giO2E6Mjp7czozOiJvbGQiO2E6MDp7fXM6MzoibmV3IjthOjA6e319fQ==', 1794147419);
+INSERT INTO `sessions` VALUES ('piVN6lw0qd0oEEskqCYCLi3svNvhbVlzU1BkATHn', NULL, '127.0.0.1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 Safari/537.36', 'YTozOntzOjY6Il90b2tlbiI7czo0MDoianN0VUdMb1RNdUxJSlEyOEdheDV4d1BZSFhjVDhxcUVXZU9iYnVyZSI7czo5OiJfcHJldmlvdXMiO2E6Mjp7czozOiJ1cmwiO3M6MjE6Imh0dHA6Ly8xMjcuMC4wLjE6ODAwMCI7czo1OiJyb3V0ZSI7Tjt9czo2OiJfZmxhc2giO2E6Mjp7czozOiJvbGQiO2E6MDp7fXM6MzoibmV3IjthOjA6e319fQ==', 1794306130);
+INSERT INTO `sessions` VALUES ('PR32c5YrxYQtc5tXwKdGHGgGr6rrJvMhuPRu45A1', NULL, '127.0.0.1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Code/1.146.0 Chrome/150.0.7871.250 Electron/43.8.6 Safari/537.36', 'YTozOntzOjY6Il90b2tlbiI7czo0MDoiRTZxUFRaY0gydlRFT3NxYU1DS0tsMHJRRTQ2a2JtS2lPbjI0c3ExbyI7czo5OiJfcHJldmlvdXMiO2E6Mjp7czozOiJ1cmwiO3M6MjE6Imh0dHA6Ly8xMjcuMC4wLjE6ODAwMCI7czo1OiJyb3V0ZSI7Tjt9czo2OiJfZmxhc2giO2E6Mjp7czozOiJvbGQiO2E6MDp7fXM6MzoibmV3IjthOjA6e319fQ==', 1795002411);
+INSERT INTO `sessions` VALUES ('q2U0uhq6m9orF4bjFaV2sWo6rv2uFAs6x1i15Dw9', NULL, '127.0.0.1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Code/1.144.1 Chrome/150.0.7871.250 Electron/43.8.3 Safari/537.36', 'YTozOntzOjY6Il90b2tlbiI7czo0MDoiekp6bVBpb054amVxZ3VZVWZpNllJOGVOSlMwT09EZDFKTFZVbGpqTSI7czo5OiJfcHJldmlvdXMiO2E6Mjp7czozOiJ1cmwiO3M6MjE6Imh0dHA6Ly8xMjcuMC4wLjE6ODAwMCI7czo1OiJyb3V0ZSI7Tjt9czo2OiJfZmxhc2giO2E6Mjp7czozOiJvbGQiO2E6MDp7fXM6MzoibmV3IjthOjA6e319fQ==', 1793722739);
+INSERT INTO `sessions` VALUES ('qRDKBkH856t6Ha0shy7DgEwHwDz9looewRPgtG3M', NULL, '127.0.0.1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Code/1.147.0 Chrome/150.0.7871.250 Electron/43.8.9 Safari/537.36', 'YTozOntzOjY6Il90b2tlbiI7czo0MDoiMklMMjV2WlY3QU1lVnViUjFYMDhhSVhpeUNYaXhjc3hUNVNJV1BHMyI7czo5OiJfcHJldmlvdXMiO2E6Mjp7czozOiJ1cmwiO3M6MjE6Imh0dHA6Ly8xMjcuMC4wLjE6ODAwMCI7czo1OiJyb3V0ZSI7Tjt9czo2OiJfZmxhc2giO2E6Mjp7czozOiJvbGQiO2E6MDp7fXM6MzoibmV3IjthOjA6e319fQ==', 1795024782);
+INSERT INTO `sessions` VALUES ('quuVoE7zj0KlRyYrD5cSWrP83on9qIpR9x052qH1', NULL, '127.0.0.1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Code/1.142.0 Chrome/150.0.7871.250 Electron/43.7.7 Safari/537.36', 'YTozOntzOjY6Il90b2tlbiI7czo0MDoiVXNXc0JaVk1hUGRndWd6YjZmMWF1c1BCcnY5T1dqbFg2MDFkRHhobSI7czo5OiJfcHJldmlvdXMiO2E6Mjp7czozOiJ1cmwiO3M6MjE6Imh0dHA6Ly8xMjcuMC4wLjE6ODAwMCI7czo1OiJyb3V0ZSI7Tjt9czo2OiJfZmxhc2giO2E6Mjp7czozOiJvbGQiO2E6MDp7fXM6MzoibmV3IjthOjA6e319fQ==', 1792555789);
+INSERT INTO `sessions` VALUES ('ruqsAmh7oBXh5rzqzb7CqxLyo8rdMCHokp1Nei01', NULL, '127.0.0.1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Code/1.145.2 Chrome/150.0.7871.250 Electron/43.8.3 Safari/537.36', 'YTozOntzOjY6Il90b2tlbiI7czo0MDoiR0VFRW92dkNJNVR4TmlKM0R3TGRPNkpiZTNNNFdrOUgzeWxUSk9HeiI7czo5OiJfcHJldmlvdXMiO2E6Mjp7czozOiJ1cmwiO3M6MjE6Imh0dHA6Ly8xMjcuMC4wLjE6ODAwMCI7czo1OiJyb3V0ZSI7Tjt9czo2OiJfZmxhc2giO2E6Mjp7czozOiJvbGQiO2E6MDp7fXM6MzoibmV3IjthOjA6e319fQ==', 1794308189);
+INSERT INTO `sessions` VALUES ('t2fXRI4pq4cda99HYVbkB96NcYmUsz6tIrJlPhDh', NULL, '127.0.0.1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 Safari/537.36', 'YTozOntzOjY6Il90b2tlbiI7czo0MDoiTVRYb0xYZDJFdWwwZ2JIUXRyWlhoeEZhaGN5R05QR0FNOEFXbXNqUyI7czo5OiJfcHJldmlvdXMiO2E6Mjp7czozOiJ1cmwiO3M6MjE6Imh0dHA6Ly8xMjcuMC4wLjE6ODAwMCI7czo1OiJyb3V0ZSI7Tjt9czo2OiJfZmxhc2giO2E6Mjp7czozOiJvbGQiO2E6MDp7fXM6MzoibmV3IjthOjA6e319fQ==', 1794313625);
+INSERT INTO `sessions` VALUES ('UeG880Y9IuCPOLA5swxyCyz2k6o4QKeLAEhi2dpJ', NULL, '127.0.0.1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 Safari/537.36', 'YTozOntzOjY6Il90b2tlbiI7czo0MDoiMWp5ZXVQZXlGVkdrbkt3T01SMnVpWTBzNHBtSVNiZ0ZLQ3RHRHlKUyI7czo5OiJfcHJldmlvdXMiO2E6Mjp7czozOiJ1cmwiO3M6MjE6Imh0dHA6Ly8xMjcuMC4wLjE6ODAwMCI7czo1OiJyb3V0ZSI7Tjt9czo2OiJfZmxhc2giO2E6Mjp7czozOiJvbGQiO2E6MDp7fXM6MzoibmV3IjthOjA6e319fQ==', 1794213524);
+INSERT INTO `sessions` VALUES ('whKIlZgE8pIJtiqCiRJCGddmWj6lF8UqLh3yz1Lk', NULL, '127.0.0.1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Code/1.144.1 Chrome/150.0.7871.250 Electron/43.8.3 Safari/537.36', 'YTozOntzOjY6Il90b2tlbiI7czo0MDoibG56R2VkcVVzM0J3QzM4eHcyUmF0RUpFWk5lWXEzcGh5R20wenNBWSI7czo5OiJfcHJldmlvdXMiO2E6Mjp7czozOiJ1cmwiO3M6MjE6Imh0dHA6Ly8xMjcuMC4wLjE6ODAwMCI7czo1OiJyb3V0ZSI7Tjt9czo2OiJfZmxhc2giO2E6Mjp7czozOiJvbGQiO2E6MDp7fXM6MzoibmV3IjthOjA6e319fQ==', 1793771171);
+INSERT INTO `sessions` VALUES ('XB1eKFpXvUF0DrrMVWd4ndKWSbydtRuR2upXlxCZ', NULL, '127.0.0.1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/157.0.0.0 Safari/537.36', 'YTozOntzOjY6Il90b2tlbiI7czo0MDoia3pua2lERlR4R3R5Y2Nzc09kYXNac2w2Z0s1aUlTRUdRZVBmOXBoMiI7czo5OiJfcHJldmlvdXMiO2E6Mjp7czozOiJ1cmwiO3M6MjE6Imh0dHA6Ly8xMjcuMC4wLjE6ODAwMCI7czo1OiJyb3V0ZSI7Tjt9czo2OiJfZmxhc2giO2E6Mjp7czozOiJvbGQiO2E6MDp7fXM6MzoibmV3IjthOjA6e319fQ==', 1794581066);
+INSERT INTO `sessions` VALUES ('ziZy1jo8wU4Ah8vxaFcVYRD5dEJXhAgbXttDfthH', NULL, '127.0.0.1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 Safari/537.36', 'YTozOntzOjY6Il90b2tlbiI7czo0MDoiSUR4TzVVSFRIQW13Q3BMTXk4VFRRRlVmVHNzdU5SbTJ4dmg4SWRMNyI7czo5OiJfcHJldmlvdXMiO2E6Mjp7czozOiJ1cmwiO3M6MjE6Imh0dHA6Ly8xMjcuMC4wLjE6ODAwMCI7czo1OiJyb3V0ZSI7Tjt9czo2OiJfZmxhc2giO2E6Mjp7czozOiJvbGQiO2E6MDp7fXM6MzoibmV3IjthOjA6e319fQ==', 1793771177);
+
+-- ----------------------------
+-- Table structure for tai_khoans
+-- ----------------------------
+DROP TABLE IF EXISTS `tai_khoans`;
+CREATE TABLE `tai_khoans`  (
+  `tai_khoan_id` bigint UNSIGNED NOT NULL AUTO_INCREMENT,
+  `email` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `mat_khau` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `vai_tro` varchar(30) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `trang_thai` varchar(30) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `must_change_password` tinyint(1) NOT NULL DEFAULT 0,
+  `created_at` timestamp NULL DEFAULT NULL,
+  `updated_at` timestamp NULL DEFAULT NULL,
+  PRIMARY KEY (`tai_khoan_id`) USING BTREE,
+  UNIQUE INDEX `tai_khoans_email_unique`(`email` ASC) USING BTREE
+) ENGINE = InnoDB AUTO_INCREMENT = 30 CHARACTER SET = utf8mb4 COLLATE = utf8mb4_unicode_ci ROW_FORMAT = DYNAMIC;
+
+-- ----------------------------
+-- Records of tai_khoans
+-- ----------------------------
+INSERT INTO `tai_khoans` VALUES (1, 'lehaductuan05@gmail.com', '$2y$12$zsTDhS8I47zsKCAz1KB35.4xFALMHuOtQGfKJ9BgaE/Otefnu5hfC', 'MANAGER', 'ACTIVE', 0, NULL, '2026-11-10 10:49:50');
+INSERT INTO `tai_khoans` VALUES (2, 'nhanvien1@example.com', '$2y$12$HUNoDVdUGtXcEoZ8vQtLpeXx1gu6W5gigQLEzm2A1wNXYcNiJHcv6', 'STAFF', 'ACTIVE', 0, NULL, '2026-11-10 10:49:46');
+INSERT INTO `tai_khoans` VALUES (3, 'nhanvien2@example.com', '$2y$12$xSltHWwwIUJ4M.wWn1GOvOdlK.VgoltmgLTDcXSwyGC61QfBIQgfG', 'STAFF', 'ACTIVE', 0, NULL, '2026-11-18 14:25:00');
+INSERT INTO `tai_khoans` VALUES (4, 'nhanvien3@example.com', '$2y$12$IeEe3Fz3gtA0LUpI5QUh8uY7Sy5mkqlHuVqQIiCGWKM2P83zPMLOa', 'STAFF', 'ACTIVE', 0, NULL, NULL);
+INSERT INTO `tai_khoans` VALUES (5, 'nhanvien4@example.com', '$2y$12$jz9Xi.TzHMCaqM4qwS08MO0RF1BH5duze3Dz/88mJQuAIV1OvzaTO', 'STAFF', 'ACTIVE', 0, NULL, NULL);
+INSERT INTO `tai_khoans` VALUES (6, 'nhanvien5@example.com', '$2y$12$cWQr1re1FXLcYPLSKrm/rexOcnosT5Uwp7fXLbHtS3Dj.Y/mJmYwm', 'STAFF', 'ACTIVE', 0, NULL, NULL);
+INSERT INTO `tai_khoans` VALUES (7, 'tuanlehaduc12@gmail.com', '$2y$12$m9S6tfXEjV5OcjE9IEqMieaekEHE/ftFQaemMxa1MSq4lGGW6ewxy', 'STAFF', 'ACTIVE', 0, NULL, NULL);
+INSERT INTO `tai_khoans` VALUES (8, 'nhanvien7@example.com', '$2y$12$QoYSdlaikhPY/QaGPXylBeLpPigGVLED3SBU.dBsWjG9kvstGLSN2', 'STAFF', 'ACTIVE', 0, NULL, NULL);
+INSERT INTO `tai_khoans` VALUES (9, 'nhanvien8@example.com', '$2y$12$1rrjUdH4ULFNGW//9.GPW.QC6pE9GduFFbUxmw/uDlzpMba7.j.VO', 'STAFF', 'ACTIVE', 0, NULL, NULL);
+INSERT INTO `tai_khoans` VALUES (10, 'nhanvien9@example.com', '$2y$12$eIe/6TkQKsLpDmsH1HHvX.DkHAwECgJf6SLLmHW0bHOXE3VLELzOy', 'STAFF', 'ACTIVE', 0, NULL, NULL);
+INSERT INTO `tai_khoans` VALUES (11, 'nhanvien10@example.com', '$2y$12$olVbM8QUEFAAoseN6RC1.euZ2l6J229jm237NHTah..wHI/7OS0W2', 'STAFF', 'ACTIVE', 0, NULL, NULL);
+INSERT INTO `tai_khoans` VALUES (12, 'nhanvien11@example.com', '$2y$12$OC/wWcz68T.DYrwcLCsiT.IXL92NSh3QJdjrKyGMC6teHs2UJA2cy', 'STAFF', 'ACTIVE', 0, NULL, NULL);
+INSERT INTO `tai_khoans` VALUES (13, 'nhanvien12@example.com', '$2y$12$8f2TovdJ1dCdNimK3Ky9vec6qHNUAR4/juaIjQ1uSBUGjrj1qtomK', 'STAFF', 'ACTIVE', 0, NULL, NULL);
+INSERT INTO `tai_khoans` VALUES (14, 'nhanvien13@example.com', '$2y$12$jutgI/NhPLdaWqJWRpbCIu95JOi2QMY2T0L42B9XwsZTKnyrtbifS', 'STAFF', 'ACTIVE', 0, NULL, NULL);
+INSERT INTO `tai_khoans` VALUES (15, 'nhanvien14@example.com', '$2y$12$gYoqCORL/tJ6MrpYOIt0KuZ1m5rXCX5AtlGbuddmx5H9xynkp6k66', 'STAFF', 'ACTIVE', 0, NULL, NULL);
+INSERT INTO `tai_khoans` VALUES (17, 'test_nv_1@example.com', '$2y$12$4qAkiHG5tNC7G7QgjJBrJePwAB4M1fmaG51P1ZZXConirBMMqmCIm', 'STAFF', 'ACTIVE', 0, '2026-10-18 16:31:26', '2026-11-03 13:03:15');
+INSERT INTO `tai_khoans` VALUES (18, 'nhanvien@gmail.com', '$2y$12$203kfhy/OAcr4IZiIhX2uujg.9P1FBzpsOFwUKBdUWO1bL1yDoto.', 'STAFF', 'ACTIVE', 0, '2026-10-18 16:40:21', '2026-11-10 10:55:55');
+INSERT INTO `tai_khoans` VALUES (19, 'tuanlehaduc11@gmail.com', '$2y$12$M85fsrcQub7x5a6vuzyNdOQEvBI.vmR4iVx7uLJNDITTGBj9T.Z7u', 'STAFF', 'ACTIVE', 0, '2026-10-20 16:38:36', '2026-10-21 04:50:55');
+INSERT INTO `tai_khoans` VALUES (21, 'huuphuc2812005@gmail.com', '$2y$12$yUrNjqny.iUuA3/k3/n0quZS1.pXqj0l/nNCnskFWi0jx.6f63W7O', 'STAFF', 'ACTIVE', 0, '2026-10-21 05:13:24', '2026-10-21 05:13:24');
+INSERT INTO `tai_khoans` VALUES (22, 'huuphuc28125@gmail.com', '$2y$12$ycVB9nitnjBUqWQLLPvpJOoplkERCHrm1nqhuT9Aj9Oe1QAUE.qey', 'STAFF', 'ACTIVE', 0, '2026-10-21 05:14:08', '2026-11-04 06:43:28');
+INSERT INTO `tai_khoans` VALUES (26, 'nhanvien21@gmail.com', '$2y$12$MCT04h7Mlcsup2LVpmrmgu5BpTwcOdlzOW1tcQojJMNOzbWHKwp/C', 'STAFF', 'ACTIVE', 0, '2026-11-04 06:45:18', '2026-11-04 06:47:03');
+INSERT INTO `tai_khoans` VALUES (27, 'nhanvien22@gmail.com', '$2y$12$2fSuRtvAztlgdiUjkSSuguqF4cq48gHZX7aZYj4XkFS6BvJU5a9na', 'STAFF', 'ACTIVE', 0, '2026-11-04 08:11:47', '2026-11-05 05:14:34');
+INSERT INTO `tai_khoans` VALUES (29, 'doanchibinh513@gmail.com', '$2y$12$kqLD7t6NDFDOVRViP.rHvephSA06jmTnwXQYOC51MtXEeOdpZbWg6', 'STAFF', 'ACTIVE', 0, '2026-11-05 05:30:19', '2026-11-05 05:40:29');
+
+-- ----------------------------
+-- Table structure for thong_baos
+-- ----------------------------
+DROP TABLE IF EXISTS `thong_baos`;
+CREATE TABLE `thong_baos`  (
+  `thong_bao_id` bigint UNSIGNED NOT NULL AUTO_INCREMENT,
+  `tai_khoan_id` bigint UNSIGNED NOT NULL,
+  `tieu_de` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `noi_dung` text CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `loai` varchar(30) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT 'system',
+  `duong_dan` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NULL DEFAULT NULL,
+  `da_doc` tinyint(1) NOT NULL DEFAULT 0,
+  `doc_luc` datetime NULL DEFAULT NULL,
+  `da_gui_mail` tinyint(1) NOT NULL DEFAULT 0,
+  `created_at` timestamp NULL DEFAULT NULL,
+  `updated_at` timestamp NULL DEFAULT NULL,
+  PRIMARY KEY (`thong_bao_id`) USING BTREE,
+  INDEX `thong_baos_tai_khoan_id_index`(`tai_khoan_id` ASC) USING BTREE
+) ENGINE = InnoDB AUTO_INCREMENT = 7 CHARACTER SET = utf8mb4 COLLATE = utf8mb4_unicode_ci ROW_FORMAT = DYNAMIC;
+
+-- ----------------------------
+-- Records of thong_baos
+-- ----------------------------
+INSERT INTO `thong_baos` VALUES (1, 10, 'Bạn có yêu cầu đổi ca mới', 'Dương Bảo Trân nhờ bạn nhận/đổi ca làm việc. Vui lòng phản hồi.', 'shift_exchange', '/employees/shift-exchange', 1, '2026-11-12 08:15:19', 1, '2026-11-12 08:11:01', '2026-11-12 08:15:19');
+INSERT INTO `thong_baos` VALUES (2, 10, 'Yêu cầu đổi ca đã được duyệt', 'Quản lý đã phê duyệt yêu cầu đổi ca. Lịch làm việc của bạn đã được cập nhật.', 'shift_exchange', '/employees/schedule', 1, '2026-11-12 08:15:15', 1, '2026-11-12 08:14:08', '2026-11-12 08:15:15');
+INSERT INTO `thong_baos` VALUES (3, 12, 'Yêu cầu đổi ca đã được duyệt', 'Quản lý đã phê duyệt yêu cầu đổi ca. Lịch làm việc của bạn đã được cập nhật.', 'shift_exchange', '/employees/schedule', 1, '2026-11-16 02:39:48', 1, '2026-11-12 08:14:12', '2026-11-16 02:39:48');
+INSERT INTO `thong_baos` VALUES (4, 1, 'Có đơn xin nghỉ mới', 'Dương Bảo Trân vừa gửi đơn xin nghỉ. Lý do: fhvydjcdbcdyhjdnb', 'leave', '/manager/leave', 0, NULL, 1, '2026-11-18 11:54:22', '2026-11-18 11:54:32');
+INSERT INTO `thong_baos` VALUES (5, 1, 'Có đơn xin nghỉ mới', 'Dương Bảo Trân vừa gửi đơn xin nghỉ. Lý do: đang đau xin ghỉ', 'leave', '/manager/leave', 0, NULL, 1, '2026-11-18 11:57:29', '2026-11-18 11:57:36');
+INSERT INTO `thong_baos` VALUES (6, 12, 'Đơn xin nghỉ đã được duyệt', 'Đơn xin nghỉ ngày 22/11/2026 của bạn đã được quản lý duyệt.', 'leave', '/employees/leave', 1, '2026-11-18 14:09:52', 1, '2026-11-18 12:08:09', '2026-11-18 14:09:52');
+
+-- ----------------------------
+-- Table structure for tuan_dang_kis
+-- ----------------------------
+DROP TABLE IF EXISTS `tuan_dang_kis`;
+CREATE TABLE `tuan_dang_kis`  (
+  `tuan_dang_ky_id` bigint UNSIGNED NOT NULL AUTO_INCREMENT,
+  `nhan_vien_id` bigint UNSIGNED NOT NULL,
+  `tu_ngay` date NOT NULL,
+  `den_ngay` date NOT NULL,
+  `trang_thai` varchar(30) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `thoi_gian_gui` datetime NULL DEFAULT NULL,
+  `created_at` timestamp NULL DEFAULT NULL,
+  `updated_at` timestamp NULL DEFAULT NULL,
+  PRIMARY KEY (`tuan_dang_ky_id`) USING BTREE
+) ENGINE = InnoDB AUTO_INCREMENT = 97 CHARACTER SET = utf8mb4 COLLATE = utf8mb4_unicode_ci ROW_FORMAT = DYNAMIC;
+
+-- ----------------------------
+-- Records of tuan_dang_kis
+-- ----------------------------
+INSERT INTO `tuan_dang_kis` VALUES (1, 1, '2026-10-19', '2026-10-25', 'SUBMITTED', '2026-10-18 09:00:00', NULL, NULL);
+INSERT INTO `tuan_dang_kis` VALUES (2, 2, '2026-10-26', '2026-11-01', 'SUBMITTED', '2026-10-18 09:00:00', NULL, NULL);
+INSERT INTO `tuan_dang_kis` VALUES (3, 3, '2026-11-02', '2026-11-08', 'SUBMITTED', '2026-10-18 09:00:00', NULL, '2026-11-04 00:40:45');
+INSERT INTO `tuan_dang_kis` VALUES (4, 4, '2026-10-19', '2026-10-25', 'DRAFT', NULL, NULL, NULL);
+INSERT INTO `tuan_dang_kis` VALUES (5, 5, '2026-10-26', '2026-11-01', 'SUBMITTED', '2026-10-18 09:00:00', NULL, NULL);
+INSERT INTO `tuan_dang_kis` VALUES (6, 6, '2026-11-02', '2026-11-08', 'SUBMITTED', '2026-10-18 09:00:00', NULL, '2026-11-04 00:40:45');
+INSERT INTO `tuan_dang_kis` VALUES (7, 7, '2026-10-19', '2026-10-25', 'SUBMITTED', '2026-10-18 09:00:00', NULL, NULL);
+INSERT INTO `tuan_dang_kis` VALUES (8, 8, '2026-10-26', '2026-11-01', 'DRAFT', NULL, NULL, NULL);
+INSERT INTO `tuan_dang_kis` VALUES (9, 9, '2026-11-02', '2026-11-08', 'SUBMITTED', '2026-10-18 09:00:00', NULL, '2026-11-04 00:40:45');
+INSERT INTO `tuan_dang_kis` VALUES (10, 10, '2026-10-19', '2026-10-25', 'SUBMITTED', '2026-10-18 09:00:00', NULL, NULL);
+INSERT INTO `tuan_dang_kis` VALUES (11, 11, '2026-10-26', '2026-11-01', 'SUBMITTED', '2026-10-18 09:00:00', NULL, NULL);
+INSERT INTO `tuan_dang_kis` VALUES (12, 12, '2026-11-02', '2026-11-08', 'DRAFT', NULL, NULL, '2026-11-04 00:40:45');
+INSERT INTO `tuan_dang_kis` VALUES (13, 13, '2026-10-19', '2026-10-25', 'SUBMITTED', '2026-10-18 09:00:00', NULL, NULL);
+INSERT INTO `tuan_dang_kis` VALUES (14, 14, '2026-10-26', '2026-11-01', 'SUBMITTED', '2026-10-18 09:00:00', NULL, NULL);
+INSERT INTO `tuan_dang_kis` VALUES (15, 15, '2026-11-02', '2026-11-08', 'SUBMITTED', '2026-10-18 09:00:00', NULL, '2026-11-04 00:40:45');
+INSERT INTO `tuan_dang_kis` VALUES (18, 3, '2026-11-09', '2026-11-15', 'SUBMITTED', '2026-11-03 21:47:13', '2026-11-03 21:47:13', '2026-11-03 21:47:13');
+INSERT INTO `tuan_dang_kis` VALUES (19, 4, '2026-11-09', '2026-11-15', 'SUBMITTED', '2026-11-03 21:47:13', '2026-11-03 21:47:13', '2026-11-03 21:47:13');
+INSERT INTO `tuan_dang_kis` VALUES (20, 5, '2026-11-09', '2026-11-15', 'SUBMITTED', '2026-11-03 21:47:13', '2026-11-03 21:47:13', '2026-11-03 21:47:13');
+INSERT INTO `tuan_dang_kis` VALUES (21, 6, '2026-11-09', '2026-11-15', 'SUBMITTED', '2026-11-03 21:47:13', '2026-11-03 21:47:13', '2026-11-03 21:47:13');
+INSERT INTO `tuan_dang_kis` VALUES (22, 7, '2026-11-09', '2026-11-15', 'SUBMITTED', '2026-11-03 21:47:13', '2026-11-03 21:47:13', '2026-11-03 21:47:13');
+INSERT INTO `tuan_dang_kis` VALUES (23, 8, '2026-11-09', '2026-11-15', 'SUBMITTED', '2026-11-03 21:47:13', '2026-11-03 21:47:13', '2026-11-03 21:47:13');
+INSERT INTO `tuan_dang_kis` VALUES (24, 9, '2026-11-09', '2026-11-15', 'SUBMITTED', '2026-11-03 21:47:13', '2026-11-03 21:47:13', '2026-11-03 21:47:13');
+INSERT INTO `tuan_dang_kis` VALUES (25, 10, '2026-11-09', '2026-11-15', 'SUBMITTED', '2026-11-03 21:47:13', '2026-11-03 21:47:13', '2026-11-03 21:47:13');
+INSERT INTO `tuan_dang_kis` VALUES (26, 11, '2026-11-09', '2026-11-15', 'SUBMITTED', '2026-11-03 21:47:13', '2026-11-03 21:47:13', '2026-11-03 21:47:13');
+INSERT INTO `tuan_dang_kis` VALUES (27, 12, '2026-11-09', '2026-11-15', 'SUBMITTED', '2026-11-03 21:47:13', '2026-11-03 21:47:13', '2026-11-03 21:47:13');
+INSERT INTO `tuan_dang_kis` VALUES (28, 13, '2026-11-09', '2026-11-15', 'SUBMITTED', '2026-11-03 21:47:13', '2026-11-03 21:47:13', '2026-11-03 21:47:13');
+INSERT INTO `tuan_dang_kis` VALUES (29, 14, '2026-11-09', '2026-11-15', 'SUBMITTED', '2026-11-03 21:47:13', '2026-11-03 21:47:13', '2026-11-03 21:47:13');
+INSERT INTO `tuan_dang_kis` VALUES (30, 15, '2026-11-09', '2026-11-15', 'SUBMITTED', '2026-11-03 18:37:56', '2026-11-03 21:47:13', '2026-11-03 18:37:56');
+INSERT INTO `tuan_dang_kis` VALUES (31, 17, '2026-11-09', '2026-11-15', 'SUBMITTED', '2026-11-03 21:47:13', '2026-11-03 21:47:13', '2026-11-03 21:47:13');
+INSERT INTO `tuan_dang_kis` VALUES (32, 18, '2026-11-09', '2026-11-15', 'SUBMITTED', '2026-11-03 21:47:13', '2026-11-03 21:47:13', '2026-11-03 21:47:13');
+INSERT INTO `tuan_dang_kis` VALUES (33, 19, '2026-11-09', '2026-11-15', 'SUBMITTED', '2026-11-03 21:47:13', '2026-11-03 21:47:13', '2026-11-03 21:47:13');
+INSERT INTO `tuan_dang_kis` VALUES (34, 16, '2026-11-09', '2026-11-15', 'SUBMITTED', '2026-11-03 21:47:13', '2026-11-03 21:47:13', '2026-11-03 21:47:13');
+INSERT INTO `tuan_dang_kis` VALUES (35, 20, '2026-11-09', '2026-11-15', 'SUBMITTED', '2026-11-03 21:47:13', '2026-11-03 21:47:13', '2026-11-03 21:47:13');
+INSERT INTO `tuan_dang_kis` VALUES (49, 2, '2026-11-09', '2026-11-15', 'SUBMITTED', '2026-11-04 08:22:10', '2026-11-03 15:17:41', '2026-11-04 08:22:10');
+INSERT INTO `tuan_dang_kis` VALUES (50, 2, '2026-11-02', '2026-11-08', 'SUBMITTED', '2026-11-04 00:40:45', '2026-11-04 00:40:45', '2026-11-04 00:40:45');
+INSERT INTO `tuan_dang_kis` VALUES (51, 4, '2026-11-02', '2026-11-08', 'SUBMITTED', '2026-11-04 00:40:45', '2026-11-04 00:40:45', '2026-11-04 00:40:45');
+INSERT INTO `tuan_dang_kis` VALUES (52, 5, '2026-11-02', '2026-11-08', 'SUBMITTED', '2026-11-04 00:40:45', '2026-11-04 00:40:45', '2026-11-04 00:40:45');
+INSERT INTO `tuan_dang_kis` VALUES (53, 7, '2026-11-02', '2026-11-08', 'SUBMITTED', '2026-11-04 00:40:45', '2026-11-04 00:40:45', '2026-11-04 00:40:45');
+INSERT INTO `tuan_dang_kis` VALUES (54, 8, '2026-11-02', '2026-11-08', 'SUBMITTED', '2026-11-04 00:40:45', '2026-11-04 00:40:45', '2026-11-04 00:40:45');
+INSERT INTO `tuan_dang_kis` VALUES (55, 10, '2026-11-02', '2026-11-08', 'SUBMITTED', '2026-11-04 00:40:45', '2026-11-04 00:40:45', '2026-11-04 00:40:45');
+INSERT INTO `tuan_dang_kis` VALUES (56, 11, '2026-11-02', '2026-11-08', 'SUBMITTED', '2026-11-04 00:40:45', '2026-11-04 00:40:45', '2026-11-04 00:40:45');
+INSERT INTO `tuan_dang_kis` VALUES (57, 13, '2026-11-02', '2026-11-08', 'SUBMITTED', '2026-11-04 00:40:45', '2026-11-04 00:40:45', '2026-11-04 00:40:45');
+INSERT INTO `tuan_dang_kis` VALUES (58, 14, '2026-11-02', '2026-11-08', 'SUBMITTED', '2026-11-04 00:40:45', '2026-11-04 00:40:45', '2026-11-04 00:40:45');
+INSERT INTO `tuan_dang_kis` VALUES (59, 16, '2026-11-02', '2026-11-08', 'SUBMITTED', '2026-11-04 00:40:45', '2026-11-04 00:40:45', '2026-11-04 00:40:45');
+INSERT INTO `tuan_dang_kis` VALUES (60, 17, '2026-11-02', '2026-11-08', 'SUBMITTED', '2026-11-04 00:40:45', '2026-11-04 00:40:45', '2026-11-04 00:40:45');
+INSERT INTO `tuan_dang_kis` VALUES (61, 18, '2026-11-02', '2026-11-08', 'SUBMITTED', '2026-11-04 00:40:45', '2026-11-04 00:40:45', '2026-11-04 00:40:45');
+INSERT INTO `tuan_dang_kis` VALUES (62, 19, '2026-11-02', '2026-11-08', 'SUBMITTED', '2026-11-04 00:40:45', '2026-11-04 00:40:45', '2026-11-04 00:40:45');
+INSERT INTO `tuan_dang_kis` VALUES (63, 20, '2026-11-02', '2026-11-08', 'SUBMITTED', '2026-11-04 00:40:45', '2026-11-04 00:40:45', '2026-11-04 00:40:45');
+INSERT INTO `tuan_dang_kis` VALUES (65, 25, '2026-11-09', '2026-11-15', 'SUBMITTED', '2026-11-04 06:47:34', '2026-11-04 06:47:34', '2026-11-04 06:47:34');
+INSERT INTO `tuan_dang_kis` VALUES (66, 2, '2026-11-16', '2026-11-22', 'SUBMITTED', '2026-11-08 21:19:44', '2026-11-08 21:19:44', '2026-11-08 21:19:44');
+INSERT INTO `tuan_dang_kis` VALUES (67, 3, '2026-11-16', '2026-11-22', 'SUBMITTED', '2026-11-08 21:19:44', '2026-11-08 21:19:44', '2026-11-08 21:19:44');
+INSERT INTO `tuan_dang_kis` VALUES (68, 4, '2026-11-16', '2026-11-22', 'SUBMITTED', '2026-11-08 21:19:44', '2026-11-08 21:19:44', '2026-11-08 21:19:44');
+INSERT INTO `tuan_dang_kis` VALUES (69, 5, '2026-11-16', '2026-11-22', 'SUBMITTED', '2026-11-08 21:19:44', '2026-11-08 21:19:44', '2026-11-08 21:19:44');
+INSERT INTO `tuan_dang_kis` VALUES (70, 6, '2026-11-16', '2026-11-22', 'SUBMITTED', '2026-11-08 21:19:44', '2026-11-08 21:19:44', '2026-11-08 21:19:44');
+INSERT INTO `tuan_dang_kis` VALUES (71, 7, '2026-11-16', '2026-11-22', 'SUBMITTED', '2026-11-08 21:19:44', '2026-11-08 21:19:44', '2026-11-08 21:19:44');
+INSERT INTO `tuan_dang_kis` VALUES (72, 8, '2026-11-16', '2026-11-22', 'SUBMITTED', '2026-11-08 21:19:44', '2026-11-08 21:19:44', '2026-11-08 21:19:44');
+INSERT INTO `tuan_dang_kis` VALUES (73, 9, '2026-11-16', '2026-11-22', 'SUBMITTED', '2026-11-08 21:19:44', '2026-11-08 21:19:44', '2026-11-08 21:19:44');
+INSERT INTO `tuan_dang_kis` VALUES (74, 10, '2026-11-16', '2026-11-22', 'SUBMITTED', '2026-11-08 21:19:44', '2026-11-08 21:19:44', '2026-11-08 21:19:44');
+INSERT INTO `tuan_dang_kis` VALUES (75, 11, '2026-11-16', '2026-11-22', 'SUBMITTED', '2026-11-08 21:19:44', '2026-11-08 21:19:44', '2026-11-08 21:19:44');
+INSERT INTO `tuan_dang_kis` VALUES (76, 12, '2026-11-16', '2026-11-22', 'SUBMITTED', '2026-11-08 21:19:44', '2026-11-08 21:19:44', '2026-11-08 21:19:44');
+INSERT INTO `tuan_dang_kis` VALUES (77, 13, '2026-11-16', '2026-11-22', 'SUBMITTED', '2026-11-08 21:19:44', '2026-11-08 21:19:44', '2026-11-08 21:19:44');
+INSERT INTO `tuan_dang_kis` VALUES (78, 14, '2026-11-16', '2026-11-22', 'SUBMITTED', '2026-11-08 21:19:44', '2026-11-08 21:19:44', '2026-11-08 21:19:44');
+INSERT INTO `tuan_dang_kis` VALUES (79, 15, '2026-11-16', '2026-11-22', 'SUBMITTED', '2026-11-08 21:19:44', '2026-11-08 21:19:44', '2026-11-08 21:19:44');
+INSERT INTO `tuan_dang_kis` VALUES (80, 16, '2026-11-16', '2026-11-22', 'SUBMITTED', '2026-11-08 21:19:44', '2026-11-08 21:19:44', '2026-11-08 21:19:44');
+INSERT INTO `tuan_dang_kis` VALUES (81, 17, '2026-11-16', '2026-11-22', 'SUBMITTED', '2026-11-08 21:19:44', '2026-11-08 21:19:44', '2026-11-08 21:19:44');
+INSERT INTO `tuan_dang_kis` VALUES (82, 18, '2026-11-16', '2026-11-22', 'SUBMITTED', '2026-11-08 21:19:44', '2026-11-08 21:19:44', '2026-11-08 21:19:44');
+INSERT INTO `tuan_dang_kis` VALUES (83, 19, '2026-11-16', '2026-11-22', 'SUBMITTED', '2026-11-08 21:19:44', '2026-11-08 21:19:44', '2026-11-08 21:19:44');
+INSERT INTO `tuan_dang_kis` VALUES (84, 20, '2026-11-16', '2026-11-22', 'SUBMITTED', '2026-11-08 21:19:44', '2026-11-08 21:19:44', '2026-11-08 21:19:44');
+INSERT INTO `tuan_dang_kis` VALUES (85, 25, '2026-11-16', '2026-11-22', 'SUBMITTED', '2026-11-08 21:19:44', '2026-11-08 21:19:44', '2026-11-08 21:19:44');
+INSERT INTO `tuan_dang_kis` VALUES (86, 26, '2026-11-16', '2026-11-22', 'SUBMITTED', '2026-11-08 21:19:44', '2026-11-08 21:19:44', '2026-11-08 21:19:44');
+INSERT INTO `tuan_dang_kis` VALUES (87, 29, '2026-11-16', '2026-11-22', 'SUBMITTED', '2026-11-08 21:19:44', '2026-11-08 21:19:44', '2026-11-08 21:19:44');
+
+-- ----------------------------
+-- Table structure for users
+-- ----------------------------
+DROP TABLE IF EXISTS `users`;
+CREATE TABLE `users`  (
+  `id` bigint UNSIGNED NOT NULL AUTO_INCREMENT,
+  `name` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `email` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `email_verified_at` timestamp NULL DEFAULT NULL,
+  `password` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `remember_token` varchar(100) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NULL DEFAULT NULL,
+  `created_at` timestamp NULL DEFAULT NULL,
+  `updated_at` timestamp NULL DEFAULT NULL,
+  PRIMARY KEY (`id`) USING BTREE,
+  UNIQUE INDEX `users_email_unique`(`email` ASC) USING BTREE
+) ENGINE = InnoDB AUTO_INCREMENT = 4 CHARACTER SET = utf8mb4 COLLATE = utf8mb4_unicode_ci ROW_FORMAT = DYNAMIC;
+
+-- ----------------------------
+-- Records of users
+-- ----------------------------
+INSERT INTO `users` VALUES (1, 'Test User', 'test@example.com', '2026-10-18 14:29:32', '$2y$12$hBVS57Ghre7kLKG59PAAKud2z3SXgl7k8rRI/.SzygwSZktUNua2S', 's5xnBnCtIY', '2026-10-18 14:29:33', '2026-10-18 14:29:33');
+
+-- ----------------------------
+-- Table structure for yeu_cau_doi_cas
+-- ----------------------------
+DROP TABLE IF EXISTS `yeu_cau_doi_cas`;
+CREATE TABLE `yeu_cau_doi_cas`  (
+  `doi_ca_id` bigint UNSIGNED NOT NULL AUTO_INCREMENT,
+  `nguoi_gui_id` bigint UNSIGNED NOT NULL,
+  `nguoi_nhan_id` bigint UNSIGNED NOT NULL,
+  `ca_gui_id` bigint UNSIGNED NOT NULL,
+  `ca_nhan_id` bigint UNSIGNED NOT NULL,
+  `ly_do` text CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NULL,
+  `trang_thai` varchar(30) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `thoi_gian_phan_hoi` text CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NULL,
+  `nguoi_duyet_id` bigint UNSIGNED NULL DEFAULT NULL,
+  `thoi_gian_duyet` datetime NULL DEFAULT NULL,
+  `created_at` timestamp NULL DEFAULT NULL,
+  `updated_at` timestamp NULL DEFAULT NULL,
+  PRIMARY KEY (`doi_ca_id`) USING BTREE
+) ENGINE = InnoDB AUTO_INCREMENT = 22 CHARACTER SET = utf8mb4 COLLATE = utf8mb4_unicode_ci ROW_FORMAT = DYNAMIC;
+
+-- ----------------------------
+-- Records of yeu_cau_doi_cas
+-- ----------------------------
+INSERT INTO `yeu_cau_doi_cas` VALUES (1, 1, 2, 1, 2, 'Yêu cầu đổi ca mẫu #1', 'PENDING', NULL, NULL, NULL, NULL, NULL);
+INSERT INTO `yeu_cau_doi_cas` VALUES (2, 2, 3, 2, 3, 'Yêu cầu đổi ca mẫu #2', 'PENDING', NULL, NULL, NULL, NULL, NULL);
+INSERT INTO `yeu_cau_doi_cas` VALUES (3, 3, 4, 3, 4, 'Yêu cầu đổi ca mẫu #3', 'PENDING', NULL, NULL, NULL, NULL, NULL);
+INSERT INTO `yeu_cau_doi_cas` VALUES (4, 4, 5, 4, 5, 'Yêu cầu đổi ca mẫu #4', 'APPROVED', NULL, 1, '2026-10-18 12:00:00', NULL, NULL);
+INSERT INTO `yeu_cau_doi_cas` VALUES (5, 5, 6, 5, 6, 'Yêu cầu đổi ca mẫu #5', 'PENDING', NULL, NULL, NULL, NULL, NULL);
+INSERT INTO `yeu_cau_doi_cas` VALUES (6, 6, 7, 6, 7, 'Yêu cầu đổi ca mẫu #6', 'PENDING', NULL, NULL, NULL, NULL, NULL);
+INSERT INTO `yeu_cau_doi_cas` VALUES (7, 7, 8, 7, 8, 'Yêu cầu đổi ca mẫu #7', 'CANCELLED', NULL, NULL, NULL, NULL, '2026-11-10 12:35:42');
+INSERT INTO `yeu_cau_doi_cas` VALUES (8, 8, 9, 8, 9, 'Yêu cầu đổi ca mẫu #8', 'APPROVED', NULL, 1, '2026-10-18 12:00:00', NULL, NULL);
+INSERT INTO `yeu_cau_doi_cas` VALUES (9, 9, 10, 9, 10, 'Yêu cầu đổi ca mẫu #9', 'PENDING', NULL, NULL, NULL, NULL, NULL);
+INSERT INTO `yeu_cau_doi_cas` VALUES (10, 10, 11, 10, 11, 'Yêu cầu đổi ca mẫu #10', 'CANCELLED', NULL, NULL, NULL, NULL, '2026-11-12 11:10:25');
+INSERT INTO `yeu_cau_doi_cas` VALUES (11, 11, 12, 11, 12, 'Yêu cầu đổi ca mẫu #11', 'PENDING', NULL, NULL, NULL, NULL, NULL);
+INSERT INTO `yeu_cau_doi_cas` VALUES (12, 12, 13, 12, 13, 'Yêu cầu đổi ca mẫu #12', 'APPROVED', NULL, 1, '2026-10-18 12:00:00', NULL, NULL);
+INSERT INTO `yeu_cau_doi_cas` VALUES (13, 13, 14, 13, 14, 'Yêu cầu đổi ca mẫu #13', 'PENDING', NULL, NULL, NULL, NULL, NULL);
+INSERT INTO `yeu_cau_doi_cas` VALUES (14, 14, 15, 14, 15, 'Yêu cầu đổi ca mẫu #14', 'PENDING', NULL, NULL, NULL, NULL, NULL);
+INSERT INTO `yeu_cau_doi_cas` VALUES (15, 15, 1, 15, 1, 'Yêu cầu đổi ca mẫu #15', 'REJECTED', 'ko thich', 1, '2026-11-08 02:41:44', NULL, '2026-11-08 02:41:44');
+INSERT INTO `yeu_cau_doi_cas` VALUES (16, 3, 7, 1382, 0, 'Nhờ bạn trực giúp ca này do có việc bận gia đình', 'APPROVED', '05/11/2026 04:14', 1, '2026-11-05 04:14:15', '2026-11-05 04:14:15', '2026-11-05 04:14:15');
+INSERT INTO `yeu_cau_doi_cas` VALUES (20, 18, 17, 1222, 0, 'bạn làm giúp tôi tôi bị ốm hôm nay bạn ơi', 'APPROVED', '05/11/2026 04:47', 1, '2026-11-05 04:48:16', '2026-11-05 04:45:19', '2026-11-05 04:48:16');
+INSERT INTO `yeu_cau_doi_cas` VALUES (21, 12, 10, 1425, 0, 'bạn đang bận cần cậu giúp', 'APPROVED', '12/11/2026 08:13', 1, '2026-11-12 08:14:08', '2026-11-12 08:11:01', '2026-11-12 08:14:08');
+
+-- ----------------------------
+-- Table structure for yeu_cau_nghis
+-- ----------------------------
+DROP TABLE IF EXISTS `yeu_cau_nghis`;
+CREATE TABLE `yeu_cau_nghis`  (
+  `yeu_cau_nghi_id` bigint UNSIGNED NOT NULL AUTO_INCREMENT,
+  `nhan_vien_id` bigint UNSIGNED NOT NULL,
+  `tu_ngay` date NOT NULL,
+  `den_ngay` date NOT NULL,
+  `ly_do` text CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `trang_thai` varchar(30) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `nguoi_duyet_id` bigint UNSIGNED NULL DEFAULT NULL,
+  `thoi_gian_duyet` datetime NULL DEFAULT NULL,
+  `created_at` timestamp NULL DEFAULT NULL,
+  `updated_at` timestamp NULL DEFAULT NULL,
+  PRIMARY KEY (`yeu_cau_nghi_id`) USING BTREE,
+  INDEX `idx_ycn_nhanvien_status`(`nhan_vien_id` ASC, `trang_thai` ASC) USING BTREE,
+  INDEX `idx_ycn_dates`(`tu_ngay` ASC, `den_ngay` ASC) USING BTREE,
+  INDEX `idx_ycn_trangthai`(`trang_thai` ASC) USING BTREE
+) ENGINE = InnoDB AUTO_INCREMENT = 58 CHARACTER SET = utf8mb4 COLLATE = utf8mb4_unicode_ci ROW_FORMAT = DYNAMIC;
+
+-- ----------------------------
+-- Records of yeu_cau_nghis
+-- ----------------------------
+INSERT INTO `yeu_cau_nghis` VALUES (38, 18, '2026-11-12', '2026-11-12', 'bị ốm cần tịnh dưỡng\n---\n{\"reason\":\"bị ốm cần tịnh dưỡng\",\"note\":\"chưa có ai để nhờ làm thay ca\",\"shift_id\":1460,\"leave_type\":\"sick\",\"is_urgent\":false,\"manager_note\":\"Quản lý đã phê duyệt đơn xin nghỉ.\",\"reject_reason\":\"\",\"replacement_id\":29,\"replacement_name\":\"Hà THị Nhi\",\"replacement_role\":\"Phục vụ\",\"replacement_assigned_at\":\"2026-11-10 14:59:44\",\"replacement_requested_at\":\"2026-11-10 14:55:04\",\"replacement_status\":\"confirmed\",\"replacement_rejected_at\":null,\"replacement_reject_reason\":null,\"declined_ids\":[],\"replacement_email_sent_at\":\"2026-11-10 14:55:04\",\"replacement_email_to\":\"doanchibinh513@gmail.com\",\"replacement_confirm_email_sent_at\":\"2026-11-10 14:59:44\",\"replacement_reject_email_sent_at\":null,\"open_shift_created\":false}', 'APPROVED', NULL, '2026-11-10 14:54:56', '2026-11-10 14:54:13', '2026-11-10 14:59:44');
+INSERT INTO `yeu_cau_nghis` VALUES (49, 26, '2026-11-14', '2026-11-14', 'ốm đau cần xin nghỉ\n---\n{\"reason\":\"ốm đau cần xin nghỉ\",\"note\":\"chưa có ai để nhờ làm thay ca\",\"shift_id\":1493,\"leave_type\":\"sick\",\"is_urgent\":false,\"manager_note\":\"Quản lý đã phê duyệt đơn xin nghỉ.\",\"reject_reason\":\"\",\"replacement_id\":29,\"replacement_name\":\"Hà THị Nhi\",\"replacement_role\":\"Phục vụ\",\"replacement_assigned_at\":\"2026-11-10 16:47:09\",\"replacement_requested_at\":\"2026-11-10 16:46:16\",\"replacement_status\":\"confirmed\",\"replacement_rejected_at\":null,\"replacement_reject_reason\":null,\"declined_ids\":[],\"replacement_email_sent_at\":null,\"replacement_email_to\":null,\"replacement_confirm_email_sent_at\":null,\"replacement_reject_email_sent_at\":null,\"open_shift_created\":false}', 'APPROVED', NULL, '2026-11-10 16:46:03', '2026-11-10 16:45:02', '2026-11-10 16:47:09');
+INSERT INTO `yeu_cau_nghis` VALUES (56, 12, '2026-11-19', '2026-11-19', 'fhvydjcdbcdyhjdnb\n---\n{\"shift_id\":1543,\"note\":\"chưa có ai để nhờ làm thay ca\",\"leave_type\":\"sick\",\"is_urgent\":false}', 'CANCELLED', NULL, NULL, '2026-11-18 11:54:22', '2026-11-18 11:57:49');
+INSERT INTO `yeu_cau_nghis` VALUES (57, 12, '2026-11-22', '2026-11-22', 'đang đau xin ghỉ\n---\n{\"reason\":\"đang đau xin ghỉ\",\"note\":\"an\",\"shift_id\":1545,\"leave_type\":\"sick\",\"is_urgent\":false,\"manager_note\":\"Quản lý đã phê duyệt đơn xin nghỉ.\",\"reject_reason\":\"\",\"replacement_id\":null,\"replacement_name\":null,\"replacement_role\":null,\"replacement_assigned_at\":null,\"replacement_requested_at\":null,\"replacement_status\":null,\"replacement_rejected_at\":null,\"replacement_reject_reason\":null,\"declined_ids\":[],\"replacement_email_sent_at\":null,\"replacement_email_to\":null,\"replacement_confirm_email_sent_at\":null,\"replacement_reject_email_sent_at\":null,\"open_shift_created\":false}', 'APPROVED', NULL, '2026-11-18 12:08:09', '2026-11-18 11:57:29', '2026-11-18 12:08:09');
+
+-- ----------------------------
+-- View structure for tuan_dang_kies
+-- ----------------------------
+DROP VIEW IF EXISTS `tuan_dang_kies`;
+CREATE ALGORITHM = UNDEFINED SQL SECURITY DEFINER VIEW `tuan_dang_kies` AS SELECT * FROM tuan_dang_kis ; ;
+
+SET FOREIGN_KEY_CHECKS = 1;

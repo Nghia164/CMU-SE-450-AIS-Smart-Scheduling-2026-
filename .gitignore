@@ -1,0 +1,50 @@
+# ===== Secrets / environment =====
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+credentials*.json
+service-account*.json
+auth.json
+
+# ===== Logs =====
+*.log
+logs/
+
+# ===== PHP / Laravel =====
+vendor/
+Be_tao_lich/storage/*.key
+Be_tao_lich/storage/backups/
+Be_tao_lich/public/storage
+Be_tao_lich/public/hot
+Be_tao_lich/public/build
+.phpunit.result.cache
+
+# ===== Node / React =====
+node_modules/
+dist/
+dist-ssr/
+coverage/
+
+# ===== Python =====
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# ===== Exported data (may contain real payroll data) =====
+*.xlsx
+*.xls
+
+# ===== Editor / OS =====
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+*.swp
