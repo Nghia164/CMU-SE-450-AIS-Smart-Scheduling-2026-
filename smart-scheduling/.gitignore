@@ -25,10 +25,10 @@ scratch/
 screenshot_*.png
 *.report.txt
 scripts/after/
-reports/
-reports
-coverage/
-coverage
+/reports/
+/reports
+/coverage/
+/coverage
 
 # Chrome profile temp
 tmp_chrome_profile
