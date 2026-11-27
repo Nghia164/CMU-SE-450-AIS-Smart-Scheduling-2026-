@@ -475,7 +475,7 @@ export default function ShiftExchangePage() {
               <span className="tabular-nums">{formatDate(dateVal, true)}</span>
             </div>
             <div className="text-[13px] text-slate-500 font-normal">
-              Ca {formatShiftName(nameVal)} · {shiftTimeRange(shift)}
+              {formatShiftName(nameVal)} · {shiftTimeRange(shift)}
             </div>
           </div>
         );

@@ -252,25 +252,65 @@ class LichNhanVienService
      */
     private function getApprovedLeaves(int $nhanVienId, string $monDate, string $sunDate): array
     {
-        return YeuCauNghi::where('nhan_vien_id', $nhanVienId)
+        $leaves = YeuCauNghi::where('nhan_vien_id', $nhanVienId)
             ->whereIn('trang_thai', ['APPROVED', 'DA_DUYET'])
             ->where('tu_ngay', '<=', $sunDate)
             ->where('den_ngay', '>=', $monDate)
-            ->get()
-            ->flatMap(function ($l) use ($monDate, $sunDate) {
+            ->get();
+
+        // Cột ly_do lưu "lý do + \n---\n + JSON dữ liệu kỹ thuật": chỉ trả phần lý do cho giao diện
+        $xinNghi = app(XinNghiService::class);
+        $parsed = $leaves->mapWithKeys(fn ($l) => [$l->getKey() => $xinNghi->parseLyDo($l->ly_do)]);
+
+        // Đơn nghỉ theo ca: lấy thông tin ca đã xin nghỉ để hiển thị đúng ô ca trên lịch
+        $shiftIds = $parsed->pluck('shift_id')->filter()->map(fn ($v) => (int) $v)->unique()->values();
+        $shifts = $shiftIds->isEmpty()
+            ? collect()
+            : PhanCongCa::with('caMau')->whereIn('phan_cong_ca_id', $shiftIds)->get()->keyBy('phan_cong_ca_id');
+
+        return $leaves->flatMap(function ($l) use ($monDate, $sunDate, $parsed, $shifts) {
+                $meta = $parsed[$l->getKey()] ?? [];
+                $pc = !empty($meta['shift_id']) ? $shifts->get((int) $meta['shift_id']) : null;
+                $cm = $pc?->caMau;
+
+                $shiftInfo = [];
+                if ($cm) {
+                    $sH = (int) substr($cm->gio_bat_dau, 0, 2);
+                    $code = 'morning';
+                    if (stripos($cm->ten_ca, 'chiều') !== false || ($sH >= 12 && $sH < 17)) {
+                        $code = 'afternoon';
+                    } elseif (stripos($cm->ten_ca, 'tối') !== false || $sH >= 17) {
+                        $code = 'evening';
+                    }
+                    $shiftInfo = [
+                        'shiftId'         => $code,
+                        'code'            => $code,
+                        'phan_cong_ca_id' => $pc->phan_cong_ca_id,
+                        'shiftName'       => $cm->ten_ca,
+                        'startTime'       => substr($cm->gio_bat_dau, 0, 5),
+                        'endTime'         => substr($cm->gio_ket_thuc, 0, 5),
+                    ];
+                }
+
                 $res = [];
                 $cur = Carbon::parse(max($l->tu_ngay, $monDate));
                 $end = Carbon::parse(min($l->den_ngay, $sunDate));
                 while ($cur->lte($end)) {
                     $iso = $cur->format('Y-m-d');
-                    $res[] = [
-                        'id'         => $l->yeu_cau_id ?? $l->id,
-                        'isoDate'    => $iso,
-                        'date'       => $iso,
-                        'dateIso'    => $iso,
-                        'reason'     => $l->ly_do,
-                        'status'     => 'approved',
-                    ];
+                    // Đơn theo ca chỉ áp dụng cho đúng ngày của ca đó
+                    if ($pc && Carbon::parse($pc->ngay_lam)->format('Y-m-d') !== $iso) {
+                        $cur->addDay();
+                        continue;
+                    }
+                    $res[] = array_merge([
+                        'id'             => $l->getKey(),
+                        'isoDate'        => $iso,
+                        'date'           => $iso,
+                        'dateIso'        => $iso,
+                        'reason'         => (string) ($meta['reason'] ?? ''),
+                        'leaveType'      => $meta['leave_type'] ?? null,
+                        'status'         => 'approved',
+                    ], $shiftInfo);
                     $cur->addDay();
                 }
                 return $res;

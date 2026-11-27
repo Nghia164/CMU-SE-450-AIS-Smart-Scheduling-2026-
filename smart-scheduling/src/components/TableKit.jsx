@@ -198,6 +198,8 @@ export function Table({
   variant = "default",
   rowClassName,
   rowAriaLabel,
+  // true: trên điện thoại (< 640px) hiển thị mỗi dòng thành một thẻ thay vì bảng cuộn ngang
+  mobileCards = false,
 }) {
   const safeColumns = Array.isArray(columns) ? columns : [];
   const safeRows = Array.isArray(rows) ? rows : [];
@@ -213,8 +215,50 @@ export function Table({
 
   if (clean) {
     const last = safeColumns.length - 1;
+    const [firstCol, ...restCols] = safeColumns;
+    const cardList = mobileCards ? (
+      <div className="space-y-3 sm:hidden">
+        {safeRows.map((row, i) => (
+          <div
+            key={row.id ?? i}
+            tabIndex={onRowClick ? 0 : undefined}
+            role={onRowClick ? "button" : undefined}
+            aria-label={rowAriaLabel ? rowAriaLabel(row) : (onRowClick ? "Xem chi tiết" : undefined)}
+            onClick={onRowClick ? () => onRowClick(row) : undefined}
+            onKeyDown={onRowClick ? (e) => {
+              if (e.key === "Enter" || e.key === " ") {
+                e.preventDefault();
+                onRowClick(row);
+              }
+            } : undefined}
+            className={`rounded-2xl border border-slate-200/90 bg-white p-4 shadow-2xs ${
+              onRowClick ? "cursor-pointer active:bg-slate-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0F172A]" : ""
+            } ${rowClassName ? rowClassName(row) : row.className ?? ""}`}
+          >
+            {firstCol && (
+              <div className="min-w-0 pb-2.5 border-b border-slate-100">
+                {firstCol.render ? firstCol.render(row) : row[firstCol.key]}
+              </div>
+            )}
+            <dl className="mt-2.5 space-y-2">
+              {restCols.map((c) => (
+                <div key={c.key} className="flex items-start justify-between gap-3">
+                  <dt className="shrink-0 pt-0.5 text-[12.5px] font-medium text-slate-500">{c.label}</dt>
+                  <dd className="min-w-0 text-right text-[14px] text-slate-800 [&>div]:justify-end [&>div]:items-end">
+                    {c.render ? c.render(row) : row[c.key]}
+                  </dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+        ))}
+      </div>
+    ) : null;
+
     return (
-      <div className="overflow-x-auto rounded-2xl border border-slate-200/90 shadow-2xs" style={wrapStyle}>
+      <>
+      {cardList}
+      <div className={`overflow-x-auto rounded-2xl border border-slate-200/90 shadow-2xs ${mobileCards ? "hidden sm:block" : ""}`} style={wrapStyle}>
         <table className="w-full text-[14px]" style={tableStyle}>
           <thead>
             <tr className="bg-slate-50/80 border-b border-slate-200/80">
@@ -280,6 +324,7 @@ export function Table({
           )}
         </table>
       </div>
+      </>
     );
   }
 

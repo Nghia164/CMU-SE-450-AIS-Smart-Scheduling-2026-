@@ -36,7 +36,7 @@ class ThongBaoMail extends Mailable implements ShouldQueue, ShouldBeEncrypted
             'tieuDe' => $this->tieuDe,
             'noiDung' => $this->noiDung,
             'url' => $this->duongDan
-                ? rtrim(env('FRONTEND_URL', 'http://localhost:5173'), '/') . $this->duongDan
+                ? rtrim(config('services.frontend_url', 'http://localhost:5173'), '/') . $this->duongDan
                 : null,
         ]);
     }

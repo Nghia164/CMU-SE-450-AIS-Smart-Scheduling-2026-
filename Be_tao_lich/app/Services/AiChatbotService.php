@@ -5,8 +5,10 @@ namespace App\Services;
 use App\Models\NhanVien;
 use App\Models\TaiKhoan;
 use Carbon\Carbon;
+use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Log;
+use Illuminate\Support\Str;
 
 /**
  * AiChatbotService:
@@ -21,10 +23,156 @@ class AiChatbotService
 {
     public const SALARY_FORBIDDEN_REPLY = 'Thông tin tính lương không thuộc phạm vi hỗ trợ của AI Chatbot. Vui lòng truy cập phân hệ Tính lương Manager.';
     public const OUT_OF_SCOPE_REPLY = 'Tôi chỉ hỗ trợ các câu hỏi liên quan đến quản lý nhân viên, lịch làm việc, ca trực, nghỉ phép, chấm công và các nghiệp vụ thuộc hệ thống Smart Scheduling.';
-    public const PRIVACY_FORBIDDEN_REPLY = 'Vì lý do bảo mật và bảo vệ thông tin cá nhân, AI Chatbot không cung cấp thông tin liên hệ cá nhân (số điện thoại, địa chỉ, email cá nhân) hoặc thông tin xác thực/mật khẩu của nhân viên.';
+    // Câu hỏi đúng nghiệp vụ nhưng mô hình AI chậm / lỗi: KHÔNG được báo là "ngoài phạm vi"
+    public const AI_BUSY_REPLY = 'Xin lỗi, hệ thống AI đang phản hồi chậm nên chưa xử lý được câu hỏi này. Bạn vui lòng thử lại sau ít phút, hoặc hỏi ngắn gọn và cụ thể hơn (ví dụ: "Ai nghỉ tuần này?").';
+    public const NOT_UNDERSTOOD_REPLY = 'Tôi chưa hiểu rõ câu hỏi này. Bạn có thể hỏi cụ thể hơn về lịch làm việc, ca trực, nghỉ phép hoặc chấm công không?';
+    public const PRIVACY_FORBIDDEN_REPLY ='Vì lý do bảo mật và bảo vệ thông tin cá nhân, AI Chatbot không cung cấp thông tin liên hệ cá nhân (số điện thoại, địa chỉ, email cá nhân) hoặc thông tin xác thực/mật khẩu của nhân viên.';
 
     protected ChatbotDataProvider $dataProvider;
     protected ChatbotToolRegistry $toolRegistry;
+
+    /** Mốc thời gian (microtime) phải trả lời xong câu hỏi hiện tại */
+    protected float $deadline = 0.0;
+
+    /** Số giây còn lại trước hạn trả lời (không giới hạn nếu chưa đặt hạn) */
+    protected function remainingSeconds(): float
+    {
+        return $this->deadline > 0 ? $this->deadline - microtime(true) : PHP_FLOAT_MAX;
+    }
+
+    /** Thời gian chờ cho một lần gọi ai-service/Gemini: không vượt cấu hình và không vượt hạn còn lại */
+    protected function callTimeout(int $configured): int
+    {
+        return (int) max(3, min($configured, floor($this->remainingSeconds())));
+    }
+
+    /** Chuẩn hóa câu hỏi để so khớp: chữ thường, bỏ dấu tiếng Việt, bỏ dấu câu, gộp khoảng trắng */
+    protected function normalizeText(string $q): string
+    {
+        $s = mb_strtolower(Str::ascii($q), 'UTF-8');
+        $s = preg_replace('/[^a-z0-9\s]+/', ' ', $s);
+        return trim(preg_replace('/\s+/', ' ', $s));
+    }
+
+    /**
+     * Khóa cache câu trả lời. Câu hỏi phụ thuộc ngữ cảnh ("bạn ấy", "còn họ thì sao"...) gắn thêm
+     * các lượt hội thoại gần nhất, để không trả nhầm câu trả lời của cuộc hội thoại khác.
+     */
+    protected function answerCacheKey(string $question, array $history): string
+    {
+        $norm = $this->normalizeText($question);
+        $padded = ' ' . $norm . ' ';
+        $contextWords = ['ban ay', 'anh ay', 'chi ay', 'co ay', 'em ay', 'nguoi do', 'nhan vien do', 'ho', 'con', 'thi sao', 'vay', 'do', 'kia', 'tren', 'cau truoc', 'vua roi'];
+        $contextual = false;
+        foreach ($contextWords as $w) {
+            if (str_contains($padded, ' ' . $w . ' ')) {
+                $contextual = true;
+                break;
+            }
+        }
+
+        $ctx = '';
+        if ($contextual) {
+            foreach (array_slice($history, -4) as $m) {
+                if (is_array($m)) {
+                    $ctx .= ($m['role'] ?? '') . ':' . mb_substr((string) ($m['content'] ?? $m['text'] ?? ''), 0, 300) . "\n";
+                }
+            }
+        }
+
+        // Gắn ngày hiện tại: "hôm nay", "tuần này" sang ngày mới là câu trả lời khác
+        return 'ai_chat_answer:' . sha1(Carbon::now()->toDateString() . '|' . $norm . '|' . $ctx);
+    }
+
+    /**
+     * Câu chào hỏi / xã giao thường ngày: trả lời ngay như một trợ lý trò chuyện, không gọi mô hình.
+     * Chỉ áp dụng khi CẢ câu là lời xã giao (ví dụ "chào bạn", "cảm ơn nhé"); câu có kèm nội dung nghiệp vụ
+     * như "chào bạn, ai nghỉ hôm nay?" vẫn đi qua luồng AI bình thường.
+     */
+    public function smallTalkReply(string $q): ?array
+    {
+        $norm = $this->normalizeText($q);
+        if ($norm === '' || mb_strlen($norm) > 60) {
+            return null;
+        }
+
+        // Từ đệm / xưng hô được bỏ qua khi so khớp
+        $fillers = ['ban', 'oi', 'a', 'nhe', 'nha', 'nhes', 'ha', 'ad', 'admin', 'tro ly', 'tro ly ai', 'bot', 'chatbot', 'em', 'anh', 'chi', 'minh', 'toi', 'nhieu', 'lam', 'qua', 'the', 'nhe ban', 'dung', 'vay'];
+        $categories = [
+            'who'      => ['ban la ai', 'la ai', 'ban ten gi', 'ten gi', 'ten la gi', 'ban la gi', 'gioi thieu ban than', 'gioi thieu', 'who are you'],
+            'help'     => ['ban lam duoc gi', 'lam duoc gi', 'giup duoc gi', 'co the lam gi', 'biet lam gi', 'ho tro duoc gi', 'ho tro gi', 'hoi duoc gi', 'hoi gi duoc', 'co the hoi gi', 'huong dan', 'tro giup', 'help', 'giup toi', 'giup voi', 'chuc nang'],
+            'howareyou'=> ['khoe khong', 'co khoe khong', 'on khong', 'dao nay the nao', 'the nao roi', 'how are you'],
+            'thanks'   => ['cam on', 'thanks', 'thank you', 'thank', 'tks', 'thx', 'cam ta'],
+            'bye'      => ['tam biet', 'bye', 'bye bye', 'hen gap lai', 'goodbye', 'see you'],
+            'greeting' => ['xin chao', 'chao', 'hello', 'hi', 'hey', 'alo', 'helo', 'chao buoi sang', 'chao buoi chieu', 'chao buoi toi', 'good morning', 'good afternoon', 'good evening'],
+            'ack'      => ['ok', 'oke', 'okay', 'okie', 'ok roi', 'duoc roi', 'duoc', 'hieu roi', 'ro roi', 'tot', 'tot roi', 'hay', 'tuyet', 'tuyet voi', 'great', 'good', 'nice', 'vang', 'da', 'u'],
+        ];
+
+        // Cả câu phải ghép được hoàn toàn từ các cụm xã giao + từ đệm
+        $phrases = array_merge($fillers, ...array_values($categories));
+        usort($phrases, fn ($a, $b) => strlen($b) <=> strlen($a));
+        $alt = implode('|', array_map(fn ($p) => preg_quote($p, '/'), $phrases));
+        if (!preg_match('/^(?:(?:' . $alt . ')(?:\s+|$))+$/', $norm . ' ')) {
+            return null;
+        }
+
+        $padded = ' ' . $norm . ' ';
+        $found = null;
+        foreach ($categories as $cat => $list) {
+            foreach ($list as $p) {
+                if (str_contains($padded, ' ' . $p . ' ')) {
+                    $found = $cat;
+                    break 2;
+                }
+            }
+        }
+        if ($found === null) {
+            $found = 'greeting'; // chỉ toàn từ xưng hô ("bạn ơi", "anh ơi"): coi như lời chào
+        }
+
+        $hour = (int) Carbon::now()->format('G');
+        $timeGreeting = $hour < 11 ? 'Chào buổi sáng' : ($hour < 14 ? 'Chào buổi trưa' : ($hour < 18 ? 'Chào buổi chiều' : 'Chào buổi tối'));
+        $capabilities = [
+            'Xem lịch làm việc theo ngày / tuần, ai làm ca nào',
+            'Ca nào đang thiếu người, ca trực mở chưa ai nhận',
+            'Ai nghỉ phép, đơn nghỉ và yêu cầu đổi ca đang chờ duyệt',
+            'Tình hình chấm công: đi trễ, về sớm, vắng mặt',
+            'Gợi ý người thay ca và đánh giá phân bổ giờ làm',
+        ];
+
+        $blocks = [];
+        switch ($found) {
+            case 'who':
+                $text = 'Tôi là Trợ lý AI của Smart Scheduling, hỗ trợ quản lý theo dõi lịch làm việc, ca trực, nghỉ phép và chấm công của cửa hàng.';
+                $blocks = [['type' => 'text', 'text' => $text], ['type' => 'list', 'items' => $capabilities]];
+                break;
+            case 'help':
+                $text = 'Bạn có thể hỏi tôi bằng câu tự nhiên, ví dụ "Ai nghỉ tuần này?" hoặc "Ca tối thứ 7 thiếu mấy người?". Tôi hỗ trợ:';
+                $blocks = [['type' => 'text', 'text' => $text], ['type' => 'list', 'items' => $capabilities]];
+                break;
+            case 'howareyou':
+                $text = 'Tôi vẫn hoạt động tốt, cảm ơn bạn đã hỏi! Hôm nay bạn cần xem lịch làm, ca thiếu người hay tình hình chấm công?';
+                break;
+            case 'thanks':
+                $text = 'Rất vui được hỗ trợ bạn! Cần xem thêm thông tin gì cứ hỏi tôi nhé.';
+                break;
+            case 'bye':
+                $text = 'Tạm biệt! Chúc bạn một ngày làm việc suôn sẻ.';
+                break;
+            case 'ack':
+                $text = 'Vâng. Bạn muốn xem thêm thông tin gì không?';
+                break;
+            default: // greeting
+                $text = $timeGreeting . '! Tôi là Trợ lý AI của Smart Scheduling. Hôm nay bạn cần xem gì: lịch làm việc, ca thiếu người, nghỉ phép hay chấm công?';
+        }
+
+        return [
+            'text'        => $text,
+            'blocks'      => $blocks ?: [['type' => 'text', 'text' => $text]],
+            'suggestions' => $this->getDefaultSuggestions(),
+            'topic'       => 'SMALL_TALK',
+        ];
+    }
 
     public function __construct(ChatbotDataProvider $dataProvider, ?ChatbotToolRegistry $toolRegistry = null)
     {
@@ -46,6 +194,12 @@ class AiChatbotService
                 ],
                 'suggestions' => $this->getDefaultSuggestions()
             ];
+        }
+
+        // 0. CHÀO HỎI / XÃ GIAO: trả lời ngay, không gọi mô hình AI
+        $smallTalk = $this->smallTalkReply($trimQuestion);
+        if ($smallTalk !== null) {
+            return $smallTalk;
         }
 
         // 1. GUARDRAIL 1: TIỀN LƯƠNG & BẢNG LƯƠNG
@@ -96,14 +250,60 @@ class AiChatbotService
             ];
         }
 
-        // 3b. TRỢ LÝ CÓ CÔNG CỤ: Gemini tự chọn công cụ nghiệp vụ cần gọi, trả lời được cả câu hỏi tự do
-        $serviceUrlAgent = rtrim((string) env('AI_SERVICE_URL', ''), '/');
-        if ($serviceUrlAgent !== '') {
+        // 3a. CACHE CÂU TRẢ LỜI: câu hỏi giống hệt trong vài phút gần đây thì trả lời ngay, không gọi lại mô hình
+        $ttl = (int) config('services.ai.answer_cache_ttl', 180);
+        $cacheKey = $this->answerCacheKey($trimQuestion, $history);
+        if ($ttl > 0) {
             try {
-                $agentReply = $this->runToolAgent($serviceUrlAgent, $trimQuestion, $history);
-                if (!empty($agentReply)) {
-                    return $agentReply;
+                $hit = Cache::get($cacheKey);
+                if (is_array($hit) && !empty($hit['blocks'])) {
+                    return $hit;
                 }
+            } catch (\Throwable $e) {
+                Log::warning('Không đọc được cache trợ lý AI: ' . $e->getMessage());
+            }
+        }
+
+        $reply = $this->answerWithAi($trimQuestion, $history);
+
+        // Chỉ lưu câu trả lời do AI tạo thành công (không lưu thông báo lỗi / câu trả lời dự phòng)
+        $cacheable = !empty($reply['_cacheable']);
+        unset($reply['_cacheable']);
+        if ($cacheable && $ttl > 0) {
+            try {
+                Cache::put($cacheKey, $reply, $ttl);
+            } catch (\Throwable $e) {
+                Log::warning('Không ghi được cache trợ lý AI: ' . $e->getMessage());
+            }
+        }
+
+        return $reply;
+    }
+
+    /**
+     * Trả lời câu hỏi nghiệp vụ bằng AI (có giới hạn tổng thời gian), dự phòng bằng dữ liệu nội bộ.
+     * Kết quả có khóa '_cacheable' = true khi câu trả lời do mô hình AI tạo thành công.
+     */
+    protected function answerWithAi(string $trimQuestion, array $history): array
+    {
+        // Tổng thời gian cho mọi lần gọi mô hình của câu hỏi này: hết hạn thì trả lời bằng dữ liệu nội bộ,
+        // tránh để người dùng chờ hàng phút khi mô hình chậm hoặc lỗi.
+        $this->deadline = microtime(true) + max(10, (int) config('services.ai.agent_budget', 40));
+        $serviceUrl = rtrim((string) config('services.ai.url', ''), '/');
+        // false khi ai-service không kết nối được / quá thời gian: không gọi thêm lần nào nữa
+        $aiServiceUsable = $serviceUrl !== '';
+
+        // 3b. TRỢ LÝ CÓ CÔNG CỤ: Gemini tự chọn công cụ nghiệp vụ cần gọi, trả lời được cả câu hỏi tự do
+        if ($aiServiceUsable) {
+            try {
+                $agentReply = $this->runToolAgent($serviceUrl, $trimQuestion, $history);
+                if (!empty($agentReply)) {
+                    return $agentReply + ['_cacheable' => true];
+                }
+            } catch (\Illuminate\Http\Client\ConnectionException $e) {
+                // Không kết nối được hoặc hết thời gian chờ: ai-service đang tắt/quá tải, gọi lại cũng vô ích
+                $aiServiceUsable = false;
+                Log::warning('Trợ lý có công cụ: không kết nối được ai-service: ' . $e->getMessage());
             } catch (\Throwable $e) {
                 Log::warning('Trợ lý có công cụ lỗi, chuyển sang luồng cũ: ' . $e->getMessage());
             }
@@ -115,37 +315,42 @@ class AiChatbotService
         // 5. NLU & BUSINESS DATA RETRIEVAL (MYSQL THẬT 100% QUA DATA PROVIDER)
         $topicData = $this->dispatchBusinessIntentFallback($trimQuestion, $context);
         if ($topicData === null) {
+            // Câu hỏi đã qua kiểm tra phạm vi (đúng nghiệp vụ). Nếu đã thử AI mà không có câu trả lời
+            // (chậm / lỗi) thì báo chưa xử lý được, KHÔNG báo "ngoài phạm vi".
+            $aiConfigured = $serviceUrl !== '' || !empty(config('services.gemini.api_key'));
+            $message = $aiConfigured ? self::AI_BUSY_REPLY : self::NOT_UNDERSTOOD_REPLY;
             return [
-                'text' => self::OUT_OF_SCOPE_REPLY,
+                'text' => $message,
                 'blocks' => [
-                    ['type' => 'text', 'text' => self::OUT_OF_SCOPE_REPLY]
+                    ['type' => 'text', 'text' => $message]
                 ],
-                'suggestions' => $this->getDefaultSuggestions()
+                'suggestions' => $this->getDefaultSuggestions(),
+                'topic' => $aiConfigured ? 'AI_BUSY' : 'NOT_UNDERSTOOD',
             ];
         }
 
         // 6a. ƯU TIÊN AI-SERVICE (thư mục ai-service/): giữ khóa mô hình ở dịch vụ riêng, backend chỉ gửi số liệu đã lọc
-        $serviceUrl = rtrim((string) env('AI_SERVICE_URL', ''), '/');
-        if ($serviceUrl !== '') {
+        // Chỉ thử khi ai-service còn dùng được và còn đủ thời gian
+        if ($aiServiceUsable && $this->remainingSeconds() >= 8) {
             try {
                 $aiResponse = $this->callAiServiceAnalysis($serviceUrl, $trimQuestion, $topicData, $context, $history);
                 if (!empty($aiResponse)) {
                     $aiResponse['topic'] = $topicData['topic'] ?? null;
-                    return $aiResponse;
+                    return $aiResponse + ['_cacheable' => true];
                 }
             } catch (\Throwable $e) {
                 Log::warning('Lỗi khi gọi ai-service cho Chatbot: ' . $e->getMessage());
             }
         }
 
-        // 6b. GỌI GEMINI NẾU CÓ KEY (NLU TOOL PLANNER & REASONING SYNTHESIZER)
-        $apiKey = config('services.gemini.api_key') ?: env('GEMINI_API_KEY') ?: ($_ENV['GEMINI_API_KEY'] ?? null);
-        if (!empty($apiKey)) {
+        // 6b. GỌI THẲNG GEMINI: chỉ khi KHÔNG cấu hình ai-service (tránh gọi mô hình lần thứ ba khi ai-service đã lỗi)
+        $apiKey = config('services.gemini.api_key');
+        if ($serviceUrl === '' && !empty($apiKey) && $this->remainingSeconds() >= 8) {
             try {
                 $aiResponse = $this->callGeminiReasoning($apiKey, $trimQuestion, $topicData, $context, $history);
                 if (!empty($aiResponse)) {
                     $aiResponse['topic'] = $topicData['topic'] ?? null;
-                    return $aiResponse;
+                    return $aiResponse + ['_cacheable' => true];
                 }
             } catch (\Throwable $e) {
                 Log::warning('Lỗi khi gọi Gemini API Chatbot: ' . $e->getMessage());
@@ -205,18 +410,28 @@ EOT;
         $contents[] = ['role' => 'user', 'parts' => [['text' => $question]]];
 
         $tools = $this->toolRegistry->getToolSchemas();
-        $maxSteps = 5;
+        // Mỗi vòng là một lần gọi mô hình (vài giây): giữ ít vòng để trả lời nhanh
+        $maxSteps = max(2, (int) config('services.ai.agent_max_steps', 3));
+        $maxResultChars = max(1000, (int) config('services.ai.tool_result_max_chars', 6000));
         $lastText = '';
 
         for ($i = 0; $i < $maxSteps; $i++) {
-            $response = Http::withHeaders(['X-Service-Key' => (string) env('AI_SERVICE_KEY', '')])
+            // Hết thời gian thì dừng; còn ít thời gian thì bắt mô hình trả lời luôn (không gọi thêm công cụ)
+            $remaining = $this->remainingSeconds();
+            if ($remaining < 3) {
+                break;
+            }
+            $finalStep = $i === $maxSteps - 1 || $remaining < 12;
+
+            $response = Http::withHeaders(['X-Service-Key' => (string) config('services.ai.key', '')])
                 ->acceptJson()
-                ->timeout((int) env('AI_SERVICE_TIMEOUT', 45))
+                ->connectTimeout(3)
+                ->timeout($this->callTimeout((int) config('services.ai.timeout', 30)))
                 ->post($baseUrl . '/agent-step', [
                     'system'   => $system,
                     'contents' => $contents,
                     // Ở bước cuối không đưa công cụ nữa để ép mô hình trả lời
-                    'tools'    => $i === $maxSteps - 1 ? [] : $tools,
+                    'tools'    => $finalStep ? [] : $tools,
                 ]);
 
             if (!$response->successful()) {
@@ -227,7 +442,7 @@ EOT;
             $calls = $response->json('calls') ?? [];
             $lastText = (string) $response->json('text', '');
 
-            if (empty($calls)) {
+            if (empty($calls) || $finalStep) {
                 return $this->parseAgentAnswer($lastText);
             }
 
@@ -244,8 +459,9 @@ EOT;
                     $result = ['error' => 'Công cụ lỗi: ' . mb_substr($e->getMessage(), 0, 160)];
                 }
                 $json = json_encode($result, JSON_UNESCAPED_UNICODE | JSON_PARTIAL_OUTPUT_ON_ERROR);
-                if (mb_strlen((string) $json) > 18000) {
-                    $result = ['truncated' => true, 'data' => mb_substr((string) $json, 0, 18000)];
+                // Kết quả quá dài làm prompt các vòng sau phình to và mô hình trả lời chậm
+                if (mb_strlen((string) $json) > $maxResultChars) {
+                    $result = ['truncated' => true, 'data' => mb_substr((string) $json, 0, $maxResultChars)];
                 }
                 $responseParts[] = ['functionResponse' => ['name' => $name, 'response' => ['result' => $result]]];
             }
@@ -326,9 +542,10 @@ EOT;
             }
         }
 
-        $response = Http::withHeaders(['X-Service-Key' => (string) env('AI_SERVICE_KEY', '')])
+        $response = Http::withHeaders(['X-Service-Key' => (string) config('services.ai.key', '')])
             ->acceptJson()
-            ->timeout((int) env('AI_SERVICE_TIMEOUT', 45))
+            ->connectTimeout(3)
+            ->timeout($this->callTimeout((int) config('services.ai.timeout', 30)))
             ->post($baseUrl . '/analyze', [
                 'question'           => $question,
                 'topic'              => (string) ($topicData['topic'] ?? ''),
@@ -423,14 +640,18 @@ EOT;
 
         // Thử lần lượt mô hình chính rồi các mô hình dự phòng (gemini-1.5-flash đã ngừng hỗ trợ)
         $models = array_values(array_unique(array_filter(array_merge(
-            [env('GEMINI_MODEL', 'gemini-3.1-flash-lite')],
-            array_map('trim', explode(',', (string) env('GEMINI_MODEL_FALLBACKS', 'gemini-3.5-flash')))
+            [config('services.gemini.model', 'gemini-3.1-flash-lite')],
+            (array) config('services.gemini.fallbacks', [])
         ))));
 
         $response = null;
         foreach ($models as $model) {
+            if ($this->remainingSeconds() < 5) {
+                break;
+            }
             $response = Http::withHeaders(['x-goog-api-key' => $apiKey])
-                ->timeout(25)
+                ->connectTimeout(5)
+                ->timeout($this->callTimeout(25))
                 ->post("https://generativelanguage.googleapis.com/v1beta/models/{$model}:generateContent", [
                     'contents' => [['parts' => [['text' => $prompt]]]],
                     'generationConfig' => [

@@ -25,6 +25,7 @@ import { getTodayAttendanceStatus, subscribeAttendance } from "../../../services
 import { getExchangeRequests } from "../../../services/shiftExchangeService";
 import { getLeaveRequests } from "../../../services/leaveService";
 import { getNow } from "../../../lib/dateUtils";
+import { cleanLeaveReason, formatShiftName } from "../../../lib/formatters";
 import { buildWeekCells } from "../../../lib/scheduleHelpers";
 import { Button } from "../../../components/FormKit";
 import { StatusBadge } from "../../../components/TableKit";
@@ -842,21 +843,30 @@ export default function MySchedulePage() {
                 <div className="mt-3 space-y-2.5">
                   {day.leaves.map((leave) => (
                     <div
-                      key={leave.id}
-                      className="flex items-center justify-between rounded-lg border border-purple-200 bg-purple-50 p-3"
+                      key={`${leave.id}_${leave.isoDate}`}
+                      className="flex items-start justify-between gap-2 rounded-lg border border-purple-200 bg-purple-50 p-3"
+                      style={{ borderLeftWidth: "4px", borderLeftColor: "#8B5CF6" }}
                     >
-                      <div className="flex items-center gap-2">
-                        <span className="text-[16px]">🏖️</span>
-                        <div>
+                      <div className="flex min-w-0 flex-1 items-start gap-2">
+                        <span className="text-[16px] leading-5">🏖️</span>
+                        <div className="min-w-0 flex-1">
                           <div className="text-[14px] font-semibold text-purple-900">
-                            Nghỉ phép ({leave.shiftName || "Cả ngày"})
+                            Nghỉ phép · {leave.shiftName ? formatShiftName(leave.shiftName) : "Cả ngày"}
                           </div>
-                          <div className="text-[12px] text-purple-700">
-                            Lý do: {leave.reason || "Việc cá nhân"}
+                          {leave.startTime && leave.endTime && (
+                            <div className="mt-0.5 text-[12.5px] text-purple-700 tabular-nums">
+                              {leave.startTime} – {leave.endTime}
+                            </div>
+                          )}
+                          <div
+                            className="mt-0.5 line-clamp-2 break-words text-[12.5px] text-purple-700"
+                            title={cleanLeaveReason(leave.reason)}
+                          >
+                            Lý do: {cleanLeaveReason(leave.reason) || "Việc cá nhân"}
                           </div>
                         </div>
                       </div>
-                      <span className="rounded bg-purple-100 px-2 py-0.5 text-[11px] font-bold text-purple-800">
+                      <span className="shrink-0 rounded bg-purple-100 px-2 py-0.5 text-[11px] font-bold text-purple-800">
                         Đã duyệt
                       </span>
                     </div>
@@ -879,7 +889,7 @@ export default function MySchedulePage() {
                       >
                         <div className="flex items-center justify-between">
                           <span className="text-[15px] font-semibold" style={{ color: col.text }}>
-                            Ca {shift.shiftName}
+                            {formatShiftName(shift.shiftName)}
                           </span>
                           {shift.status === "ongoing" && (
                             <span className="rounded px-2 py-0.5 text-[11px] font-bold bg-emerald-100 text-emerald-800 border border-emerald-300">

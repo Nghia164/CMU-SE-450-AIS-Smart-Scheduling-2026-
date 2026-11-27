@@ -62,7 +62,7 @@ export function CreateExchangeModal({
               <option value="">-- Chọn ca đã công bố --</option>
               {shifts.map((shift) => (
                 <option key={shift.id} value={shift.id}>
-                  {formatDate(shift.date)} · Ca {shift.shiftName} ({shift.startTime}–{shift.endTime}) · {shift.roleTag}
+                  {formatDate(shift.date)} · {formatShiftName(shift.shiftName)} ({shift.startTime}–{shift.endTime}) · {shift.roleTag}
                 </option>
               ))}
             </select>

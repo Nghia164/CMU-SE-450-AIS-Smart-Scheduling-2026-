@@ -1,3 +1,4 @@
+
 # Smart Scheduling
 
 Hệ thống xếp lịch và quản lý ca làm việc cho cửa hàng bán lẻ / F&B: tự động xếp lịch tuần bằng **Google OR-Tools**, chấm công **GPS + ảnh**, đổi ca, ca trực mở, nghỉ phép, tính lương, báo cáo, và **trợ lý AI (Gemini)** cho quản lý.
@@ -150,9 +151,9 @@ VITE_API_URL=http://localhost:8000/api
 Mở **mỗi lệnh ở một cửa sổ riêng**:
 
 ```powershell
-# 1. Backend (PHP >= 8.2)
+# 1. Backend (PHP >= 8.2) - nhiều tiến trình PHP, cổng 8000 (hoặc bấm đúp chay-backend.bat)
 cd Be_tao_lich
-php artisan serve --port=8000
+node serve-multi.mjs            # tùy chọn: $env:WORKERS=8; $env:PORT=8000
 
 # 2. Gửi email nền (bắt buộc để email thật sự được gửi)
 cd Be_tao_lich
@@ -171,6 +172,33 @@ cd smart-scheduling
 npm run dev                     # http://localhost:5173
 ```
 
+### Hiệu năng backend (đọc trước khi chạy)
+
+- **Không dùng `php artisan serve`**: lệnh này chỉ có 1 tiến trình, xử lý từng request một. Một câu hỏi Trợ lý AI (10-40 giây) sẽ làm treo cả web. Trên Windows `PHP_CLI_SERVER_WORKERS` không có tác dụng (PHP không hỗ trợ fork), vì vậy dùng `serve-multi.mjs`: chạy nhiều tiến trình `php -S` và chia request cho tiến trình rảnh nhất.
+- **Bật OPcache** trong `php.ini` của PHP 8.3 (bỏ dấu `;` trước các dòng):
+
+  ```ini
+  zend_extension=opcache
+  opcache.enable=1
+  opcache.enable_cli=1
+  opcache.memory_consumption=256
+  opcache.max_accelerated_files=20000
+  opcache.validate_timestamps=1
+  realpath_cache_size=4096k
+  ```
+
+  Không có OPcache, mỗi request mất thêm khoảng 150 ms chỉ để nạp mã Laravel.
+- **Cache cấu hình và route** (chạy trong `Be_tao_lich`):
+
+  ```powershell
+  php artisan config:cache
+  php artisan route:cache
+  composer dump-autoload -o
+  ```
+
+  > Sau khi **sửa `.env`**, **thêm/sửa route** hoặc **sửa file trong `config/`**, phải chạy lại `php artisan config:cache` và `php artisan route:cache` (hoặc `php artisan optimize:clear` để tắt cache khi đang phát triển), nếu không thay đổi sẽ không có hiệu lực. Chạy `php artisan optimize:clear` trước `php artisan test`.
+  > Code trong `app/` không được gọi `env()` trực tiếp (sau `config:cache` hàm này trả về `null`); khai báo trong `config/services.php` rồi dùng `config('services....')`.
+
 Cổng bị chiếm: tắt tiến trình đang giữ cổng, ví dụ
 `Get-NetTCPConnection -LocalPort 8003 | ForEach-Object { Stop-Process -Id $_.OwningProcess -Force }`.
 Đổi cổng dịch vụ xếp lịch bằng `SCHEDULING_PORT`, dịch vụ AI bằng `AI_PORT` (nhớ sửa URL tương ứng trong `.env` backend).
@@ -181,11 +209,11 @@ Cổng bị chiếm: tắt tiến trình đang giữ cổng, ví dụ
 
 Giao diện có sẵn cờ giả lập giờ và vị trí, lưu trong `localStorage` của trình duyệt (chỉ ảnh hưởng giao diện, không đổi giờ máy chủ):
 
-| Cách bật | Tác dụng |
-| --- | --- |
+| Cách bật                                      | Tác dụng                                                                                                                                          |
+| ----------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `http://localhost:5173/?now=2026-10-31T11:50` | Giả lập "bây giờ" là thời điểm này (định dạng `YYYY-MM-DDTHH:mm`), dùng để thử chấm công, ca đang diễn ra, hạn đăng ký ca |
-| `http://localhost:5173/?gps=store` | Chấm công không cần GPS thật (coi như đang ở cửa hàng) |
-| Kết hợp | `http://localhost:5173/?now=2026-10-31T11:50&gps=store` |
+| `http://localhost:5173/?gps=store`            | Chấm công không cần GPS thật (coi như đang ở cửa hàng)                                                                                    |
+| Kết hợp                                       | `http://localhost:5173/?now=2026-10-31T11:50&gps=store`                                                                                           |
 
 Tắt giả lập: mở DevTools → Console, chạy `localStorage.removeItem("SMART_SCHEDULING_DEMO_NOW"); localStorage.removeItem("SMART_SCHEDULING_DEMO_GPS"); location.reload()`. Hàm `resetDemo()` trong `smart-scheduling/src/services/demoService.js` xóa phiên đăng nhập và tải lại trang.
 
@@ -198,6 +226,7 @@ Tắt giả lập: mở DevTools → Console, chạy `localStorage.removeItem("S
 Script mở đường hầm `cloudflared` cho cả giao diện và backend, in ra link `https://...trycloudflare.com` để mở trên điện thoại (cần cài `cloudflared`). Dừng bằng cách đóng các cửa sổ vừa mở hoặc Ctrl+C. Link này truy cập được từ Internet, **xong việc nhớ tắt**.
 
 **Script tự động hóa trình duyệt (`smart-scheduling/scripts/`):** chạy từ thư mục `smart-scheduling`, cần giao diện (`:5173`) và backend đang chạy, cài Google Chrome tại `C:\Program Files\Google\Chrome\Application\chrome.exe` (đổi `CHROME_PATH` trong script nếu khác).
+
 - `node scripts/smoke-pages.js`: duyệt toàn bộ trang và chụp ảnh baseline vào `scripts/baseline/`.
 - `node scripts/capture_verification_screenshots.js`: chụp ảnh minh chứng chấm công với `?now=...&gps=store`. Hằng `ARTIFACT_DIR` trong file đang trỏ tới thư mục của máy khác, hãy sửa trước khi chạy.
 
@@ -219,8 +248,10 @@ Script mở đường hầm `cloudflared` cho cả giao diện và backend, in r
 | `AI_SERVICE_URL`, `AI_SERVICE_KEY`                           | Kết nối `ai-service` (khóa phải khớp với `ai-service/.env`); để trống `AI_SERVICE_URL` thì backend gọi thẳng Gemini |
 | `GEMINI_API_KEY`, `GEMINI_MODEL`, `GEMINI_MODEL_FALLBACKS` | Khóa và mô hình dự phòng khi gọi trực tiếp                                                                                   |
 | `CACHE_STORE`                                                  | Dùng `database` hoặc `file` (mã quên mật khẩu, liên kết đổi email lưu trong cache)                                     |
+| `AI_SERVICE_TIMEOUT`, `AI_AGENT_BUDGET`, `AI_AGENT_MAX_STEPS`, `AI_TOOL_RESULT_MAX_CHARS` | Trợ lý AI: chờ mỗi lần gọi (mặc định 30s), tổng thời gian một câu hỏi (40s, hết thì trả lời bằng dữ liệu nội bộ), số vòng gọi mô hình (3), độ dài kết quả mỗi công cụ (6000 ký tự) |
+| `AI_ANSWER_CACHE_TTL` | Lưu câu trả lời AI trong 180 giây: hỏi lại y hệt thì trả lời ngay (0 = tắt). Câu chào hỏi, cảm ơn, "bạn là ai", "bạn làm được gì" luôn được trả lời ngay, không gọi AI |
 
-`ai-service/.env`: `AI_SERVICE_KEY`, `GEMINI_API_KEY`, `AI_MODEL` (mặc định `gemini-3.1-flash-lite`), `AI_MODEL_FALLBACKS`, `AI_PORT`.
+`ai-service/.env`: `AI_SERVICE_KEY`, `GEMINI_API_KEY`, `AI_MODEL` (mặc định `gemini-3.1-flash-lite`), `AI_MODEL_FALLBACKS`, `AI_PORT`, `AI_TIMEOUT` (tổng thời gian một lần hỏi mô hình, mặc định 25s, phải nhỏ hơn `AI_SERVICE_TIMEOUT`), `AI_THINKING_LEVEL` (mặc định `low` để trả lời nhanh).
 
 Vị trí cửa hàng và bán kính chấm công nằm trong bảng `rang_buoc` (`GENERAL_SETTINGS`). Dùng `Be_tao_lich/database/sql/update_store_gps.sql` để cập nhật toạ độ cửa hàng.
 
@@ -230,20 +261,24 @@ Vị trí cửa hàng và bán kính chấm công nằm trong bảng `rang_buoc`
 
 - **Email qua hàng đợi**: thông báo, biên nhận chấm công, mật khẩu tạm, mã quên mật khẩu đều được xếp hàng, thử lại tối đa 3 lần. Nếu **không chạy `queue:work` thì email không được gửi** (chúng nằm chờ trong bảng `jobs`). Thư lỗi hẳn vào bảng `failed_jobs`.
 - **Cách chạy queue worker** (giữ cửa sổ chạy suốt khi dùng hệ thống):
+
   ```bash
   cd Be_tao_lich
   php artisan migrate                      # lần đầu: tạo bảng jobs, failed_jobs, cache
   php artisan queue:work --tries=3         # hoặc bấm đúp chay-queue.bat (Windows)
   ```
+
   - Cần `QUEUE_CONNECTION=database` trong `.env`; đặt `sync` nếu muốn gửi ngay không cần worker (chậm hơn, chỉ nên dùng khi thử).
   - Sửa code hoặc `.env` xong phải khởi động lại worker (hoặc chạy `php artisan queue:restart`) vì worker giữ code cũ trong bộ nhớ.
   - Xem và gửi lại thư lỗi: `php artisan queue:failed`, `php artisan queue:retry all`.
   - Dùng PHP ≥ 8.2 (ví dụ `C:\php83\php.exe artisan queue:work`). Môi trường thật nên để worker chạy dưới Supervisor hoặc Task Scheduler để tự khởi động lại.
 - **Bộ lập lịch (scheduler) cho tác vụ tự động**: ngoài queue, cần chạy thêm một tiến trình lập lịch thì các việc sau mới tự chạy:
+
   ```bash
   cd Be_tao_lich
   php artisan schedule:work               # chạy liên tục (dev); hoặc cron mỗi phút: * * * * * php artisan schedule:run
   ```
+
   Trên Windows có thể tạo Task Scheduler chạy `php artisan schedule:run` mỗi phút. Các tác vụ gồm: `ca-trong:dong-qua-han` (tự đóng ca trực mở quá hạn), `yeu-cau:het-han` (đơn xin nghỉ / yêu cầu đổi ca chưa xử lý mà ca đã bắt đầu thì chuyển sang **Hết hạn**, hủy lời mời thay ca còn treo và báo cho người liên quan), `nhac-viec:gui` (nhắc việc), `cham-cong:xoa-anh-cu` (dọn ảnh chấm công cũ). Có thể chạy tay: `php artisan yeu-cau:het-han`. Không chạy scheduler thì các đơn quá hạn nằm nguyên trạng thái chờ.
 - **Đơn quá hạn**: khi ca làm việc đã bắt đầu, hệ thống không cho duyệt đơn xin nghỉ, gửi đề nghị thay ca, nhận thay ca hay tạo ca trực mở cho ca đó, và không cho duyệt yêu cầu đổi ca.
 - **Cài đặt thông báo**: mỗi vai trò có danh mục riêng (trang Thông báo → *Cài đặt thông báo*). Tắt một loại thì **không gửi email** loại đó, nhưng thông báo trong ứng dụng vẫn hiện. Email bảo mật (mật khẩu, mã xác nhận, đổi email) luôn gửi.

@@ -42,6 +42,7 @@ import {
   OpenShiftDetailModal,
   ClaimShiftModal,
 } from "./OpenShiftsModals";
+import { formatShiftName } from "../../../lib/formatters";
 
 export default function OpenShiftsPage() {
   const { user } = useAuth();
@@ -239,7 +240,7 @@ export default function OpenShiftsPage() {
                 <span className="tabular-nums">{dayLabel(row.date)}</span>
               </div>
               <div className="text-[13px] text-slate-500 font-normal">
-                Ca {row.shiftName} · {row.startTime}–{row.endTime} ({duration}h)
+                {formatShiftName(row.shiftName)} · {row.startTime}–{row.endTime} ({duration}h)
               </div>
             </div>
           );

@@ -11,6 +11,7 @@ import { StatusBadge } from "../../../components/TableKit";
 import { getShiftColors } from "../../../lib/shiftColors";
 import { dayLabel } from "../../../services/openShiftService";
 import { getShiftDurationHours } from "./openShiftsHelpers";
+import { formatShiftName } from "../../../lib/formatters";
 
 // 1. MODAL CHI TIẾT CA TRỰC MỞ
 export function OpenShiftDetailModal({
@@ -47,7 +48,7 @@ export function OpenShiftDetailModal({
               </StatusBadge>
             </div>
             <p className="text-[12px] text-slate-500 mt-0.5">
-              Ca {detailShift.shiftName} · {dayLabel(detailShift.date)}
+              {formatShiftName(detailShift.shiftName)} · {dayLabel(detailShift.date)}
             </p>
           </div>
         </div>
@@ -89,7 +90,7 @@ export function OpenShiftDetailModal({
                   <>
                     <span className="h-2 w-2 rounded-full shrink-0" style={{ backgroundColor: c.border }} />
                     <span className="px-1.5 py-0.5 rounded text-xs" style={{ backgroundColor: c.bg, color: c.text }}>
-                      Ca {detailShift.shiftName}
+                      {formatShiftName(detailShift.shiftName)}
                     </span>
                     <span className="text-slate-500 text-xs">({detailShift.startTime} – {detailShift.endTime})</span>
                   </>
@@ -190,7 +191,7 @@ export function ClaimShiftModal({
           <div className="flex justify-between items-center text-[13.5px]">
             <span className="text-slate-500">Ca & Giờ làm:</span>
             <span className="font-semibold text-slate-900">
-              Ca {confirmShift.shiftName} ({confirmShift.startTime} – {confirmShift.endTime}) · {duration}h
+              {formatShiftName(confirmShift.shiftName)} ({confirmShift.startTime} – {confirmShift.endTime}) · {duration}h
             </span>
           </div>
           <div className="flex justify-between items-center text-[13.5px]">

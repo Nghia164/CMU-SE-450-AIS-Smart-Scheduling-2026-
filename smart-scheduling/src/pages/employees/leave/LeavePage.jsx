@@ -428,7 +428,7 @@ export default function LeavePage() {
         }
         const colors = getShiftColors(shift.shiftName);
         return (
-          <div className="space-y-0.5 min-w-[160px]">
+          <div className="space-y-0.5 sm:min-w-[160px]">
             <div className="flex items-center gap-1.5 font-medium text-slate-900 text-[14px]">
               <span className="h-2 w-2 rounded-full shrink-0" style={{ backgroundColor: colors.border }} />
               <span className="tabular-nums">{formatDate(shift.date, true)}</span>
@@ -448,7 +448,7 @@ export default function LeavePage() {
       render: (req) => {
         const reasonText = req.reason ?? req.note ?? "—";
         return (
-          <div className="max-w-xs min-w-[180px]">
+          <div className="sm:max-w-xs sm:min-w-[180px]">
             <span
               className="line-clamp-2 text-[14px] text-slate-700 font-normal"
               title={reasonText !== "—" ? reasonText : undefined}
@@ -481,7 +481,7 @@ export default function LeavePage() {
         const label = STATUS_LABELS[s] ?? req.status ?? "Chờ duyệt";
         const rejectReason = s === "rejected" ? (req.rejectReason || req.managerNote || req.response_reason || "") : "";
         return (
-          <div className="flex flex-col items-center justify-center space-y-1 min-w-[130px]">
+          <div className="flex flex-col items-center justify-center space-y-1 sm:min-w-[130px]">
             <StatusBadge tone={tone}>{label}</StatusBadge>
             {rejectReason && (
               <span
@@ -516,11 +516,13 @@ export default function LeavePage() {
         if (!eligibility.canCancel) {
           return (
             <div className="flex items-center justify-center">
+              {/* Nhãn ngắn, lý do đầy đủ nằm trong tooltip (cột Trạng thái đã cho biết vì sao) */}
               <span
                 title={eligibility.reason}
-                className="inline-block max-w-[140px] truncate text-[11.5px] text-slate-400 cursor-not-allowed italic"
+                aria-label={eligibility.reason}
+                className="whitespace-nowrap text-[12.5px] text-slate-400 cursor-not-allowed"
               >
-                {eligibility.reason}
+                Không thể hủy
               </span>
             </div>
           );
@@ -673,7 +675,7 @@ export default function LeavePage() {
                             className="h-2 w-2 rounded-full inline-block"
                             style={{ backgroundColor: colors.border }}
                           />
-                          Ca {reqShift.shiftName || req.shiftName} ({reqShift.startTime || req.startTime} – {reqShift.endTime || req.endTime})
+                          {formatShiftName(reqShift.shiftName || req.shiftName)} ({reqShift.startTime || req.startTime} – {reqShift.endTime || req.endTime})
                         </span>
                       </div>
 
@@ -754,6 +756,7 @@ export default function LeavePage() {
               rows={filteredRequests}
               variant="clean"
               minWidth={780}
+              mobileCards
               onRowClick={(req) => setDetailRequest(req)}
               rowAriaLabel={(req) => {
                 const shift = shiftFromRequest(req, shifts);

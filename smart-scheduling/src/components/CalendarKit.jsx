@@ -9,6 +9,7 @@ import { getNow, pad } from "../lib/dateUtils.js";
 import { getShiftTheme, getShiftColors, TODAY_HIGHLIGHT, EMPTY_SHIFT_CELL } from "../lib/shiftColors.js";
 import { STAFF_LAYOUT } from "../lib/layoutTokens.js";
 import { buildWeekCells, normalizeShiftId } from "../lib/scheduleHelpers.js";
+import { formatShiftName } from "../lib/formatters.js";
 import { Modal, Button } from "./FormKit.jsx";
 import { roleLabel } from "./PageKit.jsx";
 
@@ -665,7 +666,7 @@ export function WeekShiftGrid({
                       className="text-[16px] font-medium leading-snug"
                       style={{ color: shiftColors.text }}
                     >
-                      Ca {sDef.name}
+                      {formatShiftName(sDef.name)}
                     </span>
                   </div>
                   <div className="mt-1 flex items-center gap-1 text-[14px] font-normal text-slate-600 tabular-nums">
@@ -734,7 +735,7 @@ export function WeekShiftGrid({
                                 className="text-[14px] font-medium leading-tight truncate"
                                 style={{ color: shiftColors.text }}
                               >
-                                Ca {matchedShift.shiftName || sDef.name}
+                                {formatShiftName(matchedShift.shiftName || sDef.name)}
                               </span>
                               {matchedShift.status === "ongoing" && (
                                 <span className="rounded px-1.5 py-0.5 text-[10px] font-semibold bg-emerald-100 text-emerald-800 border border-emerald-300 shrink-0 leading-none">
@@ -794,7 +795,7 @@ export function WeekShiftGrid({
                   style={{ backgroundColor: col.bg, borderColor: col.border }}
                 />
                 <span>
-                  Ca {s.name} ({s.start || s.startTime} – {s.end || s.endTime})
+                  {formatShiftName(s.name)} ({s.start || s.startTime} – {s.end || s.endTime})
                 </span>
               </span>
             );

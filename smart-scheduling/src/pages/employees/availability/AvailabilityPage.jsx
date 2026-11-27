@@ -30,6 +30,7 @@ import STAFF_LAYOUT from "../../../lib/layoutTokens.js";
 
 import { formatSubmittedAt } from "./availabilityHelpers.js";
 import { CopyConfirmModal } from "./AvailabilityModals.jsx";
+import { formatShiftName } from "../../../lib/formatters";
 
 export default function AvailabilityPage() {
   const { user } = useAuth();
@@ -631,7 +632,7 @@ export default function AvailabilityPage() {
                             >
                               <div>
                                 <div className="text-[13px] font-semibold leading-tight">
-                                  Ca {shift.name}
+                                  {formatShiftName(shift.name)}
                                 </div>
                                 <div className="text-[11px] font-normal text-slate-500 tabular-nums">
                                   {shift.startTime || shift.start} – {shift.endTime || shift.end}

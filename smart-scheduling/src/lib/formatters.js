@@ -55,6 +55,17 @@ export function stripAccents(str) {
  * Định dạng tên ca làm việc: Nếu tên ca đã bắt đầu bằng "Ca " (không phân biệt hoa thường)
  * thì giữ nguyên, ngược lại thêm "Ca " phía trước.
  */
+/**
+ * Lấy phần lý do người dùng nhập của đơn nghỉ. Backend lưu cột ly_do dạng "lý do\n---\n{JSON kỹ thuật}",
+ * phần sau dấu "---" không bao giờ được hiển thị cho người dùng.
+ */
+export function cleanLeaveReason(raw) {
+  if (raw === null || raw === undefined) return "";
+  const str = String(raw);
+  const idx = str.search(/\s*-{3,}\s*\{/);
+  return (idx >= 0 ? str.slice(0, idx) : str).trim();
+}
+
 export function formatShiftName(name) {
   if (!name) return "";
   const str = String(name).trim();

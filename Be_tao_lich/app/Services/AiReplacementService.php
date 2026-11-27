@@ -27,8 +27,8 @@ class AiReplacementService
             return [];
         }
 
-        $serviceUrl = rtrim((string) env('AI_SERVICE_URL', ''), '/');
-        $apiKey = env('GEMINI_API_KEY');
+        $serviceUrl = rtrim((string) config('services.ai.url', ''), '/');
+        $apiKey = config('services.gemini.api_key');
 
         // 1) Ưu tiên AI service (thư mục ai-service/): giữ khóa mô hình ở dịch vụ riêng
         if ($serviceUrl !== '') {
@@ -83,9 +83,9 @@ class AiReplacementService
             ], array_values($candidates)),
         ];
 
-        $response = Http::withHeaders(['X-Service-Key' => (string) env('AI_SERVICE_KEY', '')])
+        $response = Http::withHeaders(['X-Service-Key' => (string) config('services.ai.key', '')])
             ->acceptJson()
-            ->timeout((int) env('AI_SERVICE_TIMEOUT', 45))
+            ->connectTimeout(3)->timeout((int) config('services.ai.timeout', 30))
             ->post($baseUrl . '/rank-replacements', $payload);
 
         if (!$response->successful()) {
@@ -175,8 +175,8 @@ EOT;
 
         // Thử lần lượt mô hình chính rồi các mô hình dự phòng (gemini-1.5-flash đã ngừng hỗ trợ)
         $models = array_values(array_unique(array_filter(array_merge(
-            [env('GEMINI_MODEL', 'gemini-3.1-flash-lite')],
-            array_map('trim', explode(',', (string) env('GEMINI_MODEL_FALLBACKS', 'gemini-3.5-flash')))
+            [config('services.gemini.model', 'gemini-3.1-flash-lite')],
+            (array) config('services.gemini.fallbacks', [])
         ))));
 
         $response = null;

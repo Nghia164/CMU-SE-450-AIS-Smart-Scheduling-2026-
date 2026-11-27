@@ -47,7 +47,7 @@ class MatKhauTamMail extends Mailable implements ShouldQueue, ShouldBeEncrypted
             'email' => $this->email,
             'matKhauTam' => $this->matKhauTam,
             'lyDo' => $this->lyDo,
-            'loginUrl' => rtrim(env('FRONTEND_URL', 'http://localhost:5173'), '/') . '/login',
+            'loginUrl' => rtrim(config('services.frontend_url', 'http://localhost:5173'), '/') . '/login',
         ]);
     }
 }

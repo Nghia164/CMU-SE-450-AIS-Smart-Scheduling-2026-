@@ -35,29 +35,63 @@ def _models() -> list[str]:
     return seen
 
 
+# Dùng chung một client để giữ kết nối HTTPS tới Gemini (không phải bắt tay TLS lại ở mỗi lần gọi)
+_client = httpx.Client(
+    timeout=httpx.Timeout(settings.llm_timeout, connect=5.0),
+    limits=httpx.Limits(max_connections=20, max_keepalive_connections=10, keepalive_expiry=120),
+)
+# Mô hình không nhận thinkingConfig (trả 400) thì nhớ lại để lần sau không gửi nữa
+_no_thinking_models: set[str] = set()
+
+
+def _with_thinking(body: dict[str, Any], model: str) -> dict[str, Any]:
+    """Giảm mức suy luận nội bộ của mô hình để trả lời nhanh hơn (đặt AI_THINKING_LEVEL rỗng để tắt)."""
+    level = settings.thinking_level
+    if not level or model in _no_thinking_models:
+        return body
+    gen = dict(body.get("generationConfig") or {})
+    gen["thinkingConfig"] = {"thinkingLevel": level}
+    return {**body, "generationConfig": gen}
+
+
 def _call(body: dict[str, Any], retries: int = 2) -> tuple[dict[str, Any], str]:
-    """Thử lần lượt các mô hình; trả về (phản hồi, tên mô hình đã dùng)."""
+    """Thử lần lượt các mô hình; trả về (phản hồi, tên mô hình đã dùng).
+
+    Toàn bộ các lần thử (kể cả mô hình dự phòng) nằm trong tổng thời gian AI_TIMEOUT,
+    để backend không phải chờ lâu hơn thời gian chờ của chính nó.
+    """
     if not settings.gemini_key:
         raise LlmError("Chưa cấu hình GEMINI_API_KEY.")
     headers = {"x-goog-api-key": settings.gemini_key, "content-type": "application/json"}
+    deadline = time.monotonic() + settings.llm_timeout
     last = ""
     for model in _models():
         url = f"{settings.gemini_url.rstrip('/')}/models/{model}:generateContent"
-        for attempt in range(retries):
+        attempt = 0
+        while attempt < retries:
+            remaining = deadline - time.monotonic()
+            if remaining < 2:
+                raise LlmError(last or "Mô hình phản hồi quá chậm, đã hết thời gian chờ.")
+            payload = _with_thinking(body, model)
             try:
-                r = httpx.post(url, headers=headers, json=body, timeout=settings.llm_timeout)
+                r = _client.post(url, headers=headers, json=payload, timeout=httpx.Timeout(remaining, connect=5.0))
             except httpx.HTTPError as e:
                 last = f"Không gọi được dịch vụ mô hình: {e}"
                 break
             if r.status_code == 200:
                 return r.json(), model
             last = f"Mô hình {model} trả lỗi {r.status_code}: {r.text[:300]}"
+            if r.status_code == 400 and "thinking" in r.text.lower() and model not in _no_thinking_models:
+                log.warning("Mô hình %s không hỗ trợ thinkingConfig, gửi lại không kèm.", model)
+                _no_thinking_models.add(model)
+                continue  # thử lại ngay, không tính lượt
             if r.status_code in SWITCH_MODEL:
                 log.warning(last)
                 break  # sang mô hình dự phòng ngay
-            if r.status_code not in RETRYABLE or attempt == retries - 1:
+            attempt += 1
+            if r.status_code not in RETRYABLE or attempt >= retries:
                 raise LlmError(last)
-            time.sleep(1.5 * (attempt + 1))
+            time.sleep(0.5 * attempt)
     raise LlmError(last or "Không có mô hình khả dụng.")
 
 

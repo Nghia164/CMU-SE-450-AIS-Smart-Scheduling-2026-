@@ -348,7 +348,8 @@ export function PageHeader({
           </div>
         </div>
 
-        {actions && <div className="flex flex-wrap items-center gap-2 shrink-0">{actions}</div>}
+        {/* Điện thoại: chiếm cả hàng và cho nút xuống dòng (không tràn khỏi thẻ); màn hình lớn: nằm bên phải */}
+        {actions && <div className="flex w-full min-w-0 flex-wrap items-center gap-2 sm:w-auto sm:shrink-0">{actions}</div>}
       </div>
 
       {/* HÀNG 2: Tab chức năng nằm BÊN TRONG card PageHeader ngay dưới mô tả */}

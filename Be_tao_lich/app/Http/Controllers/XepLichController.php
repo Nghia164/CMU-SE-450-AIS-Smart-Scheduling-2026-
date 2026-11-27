@@ -220,8 +220,8 @@ class XepLichController extends Controller
      */
     public function goiPythonSolver(array $payload): array
     {
-        $pythonServiceUrl = env('PYTHON_SCHEDULING_URL', 'http://127.0.0.1:8010/api/v1/xep-lich');
-        $httpTimeout = (int)env('PYTHON_SCHEDULING_TIMEOUT', 30);
+        $pythonServiceUrl = config('services.scheduling.url', 'http://127.0.0.1:8010/api/v1/xep-lich');
+        $httpTimeout = (int) config('services.scheduling.timeout', 30);
 
         // 1. Thử gọi qua HTTP tới FastAPI service (với connectTimeout ngắn 3s để fallback nhanh nếu service chưa bật)
         try {
@@ -247,7 +247,7 @@ class XepLichController extends Controller
             $serviceDir = base_path('scheduling-service');
         }
 
-        $pythonExecutable = env('PYTHON_PATH', 'python');
+        $pythonExecutable = config('services.scheduling.python_path', 'python');
         $process = new Process([$pythonExecutable, 'main.py', '--solve'], $serviceDir);
         // php artisan serve (Windows) chỉ truyền một số biến môi trường cho tiến trình web:
         // thiếu SystemRoot -> lỗi Winsock; thiếu USERPROFILE/APPDATA -> Python không thấy thư viện cài theo user (pip --user).

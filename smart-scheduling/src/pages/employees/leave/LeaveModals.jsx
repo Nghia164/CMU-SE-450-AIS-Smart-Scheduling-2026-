@@ -274,7 +274,7 @@ export function LeaveDetailModal({
                   <>
                     <span className="h-2 w-2 rounded-full shrink-0" style={{ backgroundColor: c.border }} />
                     <span className="px-1.5 py-0.5 rounded text-xs" style={{ backgroundColor: c.bg, color: c.text }}>
-                      Ca {dShift.shiftName}
+                      {formatShiftName(dShift.shiftName)}
                     </span>
                     <span className="text-slate-500 text-xs">({dShift.startTime} – {dShift.endTime})</span>
                   </>
