@@ -21,19 +21,25 @@ export function normalizeShiftId(shift) {
   if (sid === "morning" || sid === "shift_1") return "morning";
   if (sid === "afternoon" || sid === "shift_2") return "afternoon";
   if (sid === "evening" || sid === "shift_3") return "evening";
+  if (sid === "night") return "night";
+  // Mã khác do backend cấp (vd "shift_7" cho ca cùng loại thứ hai) là duy nhất: giữ nguyên, không gộp vào ca khác
+  if (/^shift_\d+$/.test(sid)) return sid;
 
   if (sid.includes("morning") || sid.includes("sáng") || sid.includes("sang")) return "morning";
   if (sid.includes("afternoon") || sid.includes("chiều") || sid.includes("chieu")) return "afternoon";
-  if (sid.includes("evening") || sid.includes("tối") || sid.includes("toi") || sid.includes("night") || sid.includes("đêm")) return "evening";
+  if (sid.includes("night") || sid.includes("đêm") || sid.includes("khuya")) return "night";
+  if (sid.includes("evening") || sid.includes("tối") || sid.includes("toi")) return "evening";
 
   const st = String(shift.startTime || shift.start || "");
   if (st.startsWith("06") || st.startsWith("07") || st.startsWith("08")) return "morning";
   if (st.startsWith("12") || st.startsWith("13") || st.startsWith("14")) return "afternoon";
-  if (st.startsWith("17") || st.startsWith("18") || st.startsWith("22")) return "evening";
+  if (st.startsWith("21") || st.startsWith("22") || st.startsWith("23") || st.startsWith("00")) return "night";
+  if (st.startsWith("17") || st.startsWith("18") || st.startsWith("19") || st.startsWith("20")) return "evening";
 
   const sname = String(shift.shiftName || shift.name || "").toLowerCase();
   if (sname.includes("sáng") || sname.includes("sang")) return "morning";
   if (sname.includes("chiều") || sname.includes("chieu")) return "afternoon";
+  if (sname.includes("đêm") || sname.includes("khuya")) return "night";
   if (sname.includes("tối") || sname.includes("toi")) return "evening";
 
   return null;

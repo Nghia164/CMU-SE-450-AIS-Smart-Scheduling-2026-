@@ -1,7 +1,9 @@
 // Bảng ma trận lịch làm việc theo nhân viên x 7 ngày tuần (Grid View)
 import { DayHeaderCell, ScheduleShiftCard, EmptyShiftCell } from "../../../../components/CalendarKit";
 
-import { SHIFT_COLORS } from "../../../../lib/shiftColors";
+import { getShiftColors } from "../../../../lib/shiftColors";
+import { formatShiftName } from "../../../../lib/formatters";
+import { shiftRowsFromSchedules } from "../shiftRows";
 
 
 export default function CreatedScheduleGridView({
@@ -10,40 +12,20 @@ export default function CreatedScheduleGridView({
   schedules,
   onOpenShiftModal,
 }) {
+  const shiftRows = shiftRowsFromSchedules(schedules);
   return (
     <div className="overflow-hidden rounded-xl border border-slate-200 bg-white">
-      {/* Chú thích màu ca dùng chung với Staff (Option B - Single Source of Truth) */}
+      {/* Chú thích màu: theo đúng các ca đang có trong lịch tuần (kể cả ca đêm) */}
       <div className="flex flex-wrap items-center gap-x-5 gap-y-1 border-b border-slate-100 bg-slate-50/50 px-4 py-2.5 text-xs text-slate-600">
-        <span className="inline-flex items-center gap-1.5">
-          <span
-            className="h-2.5 w-2.5 rounded-sm border"
-            style={{
-              backgroundColor: SHIFT_COLORS.morning.bg,
-              borderColor: SHIFT_COLORS.morning.border,
-            }}
-          />
-          Ca sáng (06:00 - 12:00)
-        </span>
-        <span className="inline-flex items-center gap-1.5">
-          <span
-            className="h-2.5 w-2.5 rounded-sm border"
-            style={{
-              backgroundColor: SHIFT_COLORS.afternoon.bg,
-              borderColor: SHIFT_COLORS.afternoon.border,
-            }}
-          />
-          Ca chiều (12:00 - 17:00)
-        </span>
-        <span className="inline-flex items-center gap-1.5">
-          <span
-            className="h-2.5 w-2.5 rounded-sm border"
-            style={{
-              backgroundColor: SHIFT_COLORS.evening.bg,
-              borderColor: SHIFT_COLORS.evening.border,
-            }}
-          />
-          Ca tối (17:00 - 22:00)
-        </span>
+        {shiftRows.map((row) => {
+          const theme = getShiftColors({ shiftCode: row.id, name: row.name });
+          return (
+            <span key={row.id} className="inline-flex items-center gap-1.5">
+              <span className="h-2.5 w-2.5 rounded-sm border" style={{ backgroundColor: theme.bg, borderColor: theme.border }} />
+              {formatShiftName(row.shortName || row.name)} ({row.time})
+            </span>
+          );
+        })}
         <span className="inline-flex items-center gap-1.5">
           <span className="h-2.5 w-2.5 rounded-sm border border-slate-300 bg-slate-200" />
           Không có ca
@@ -108,45 +90,20 @@ export default function CreatedScheduleGridView({
                       </span>
                     </td>
                     {days.map((d) => {
-                      const morningShift = schedules[`morning_${d.id}`]?.assigned?.some(
-                        (item) => item.id === e.id
+                      // Tìm ca nhân viên được xếp trong ngày, xét mọi ca của tuần (không cố định sáng/chiều/tối)
+                      const row = shiftRows.find((r) =>
+                        schedules[`${r.id}_${d.id}`]?.assigned?.some((item) => item.id === e.id)
                       );
-                      const afternoonShift = schedules[`afternoon_${d.id}`]?.assigned?.some(
-                        (item) => item.id === e.id
-                      );
-                      const eveningShift = schedules[`evening_${d.id}`]?.assigned?.some(
-                        (item) => item.id === e.id
-                      );
-
-                      let assignedShift = null;
-                      if (morningShift) {
-                        assignedShift = {
-                          shiftKey: `morning_${d.id}`,
-                          shiftId: "morning",
-                          name: "Sáng",
-                          start: "06:00",
-                          end: "12:00",
-                          hours: 6,
-                        };
-                      } else if (afternoonShift) {
-                        assignedShift = {
-                          shiftKey: `afternoon_${d.id}`,
-                          shiftId: "afternoon",
-                          name: "Chiều",
-                          start: "12:00",
-                          end: "17:00",
-                          hours: 5,
-                        };
-                      } else if (eveningShift) {
-                        assignedShift = {
-                          shiftKey: `evening_${d.id}`,
-                          shiftId: "evening",
-                          name: "Tối",
-                          start: "17:00",
-                          end: "22:00",
-                          hours: 5,
-                        };
-                      }
+                      const assignedShift = row
+                        ? {
+                            shiftKey: `${row.id}_${d.id}`,
+                            shiftId: row.id,
+                            name: row.shortName || row.name,
+                            start: row.start,
+                            end: row.end,
+                            hours: row.hours,
+                          }
+                        : null;
 
                       if (assignedShift) {
                         empShifts += 1;

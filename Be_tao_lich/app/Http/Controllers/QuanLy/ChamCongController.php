@@ -83,6 +83,48 @@ class ChamCongController extends Controller
     }
 
     /**
+     * POST /api/manager/attendance/{phan_cong_ca_id}/fraud   body: { ly_do }
+     * Đánh dấu lần check-in là gian lận -> ca tính là vắng.
+     */
+    public function markFraud(Request $request, $phanCongCaId)
+    {
+        return $this->phanHoiGianLan(fn() => $this->chamCongService->danhDauGianLan(
+            $request->user(), (int)$phanCongCaId, $request->all()
+        ));
+    }
+
+    /**
+     * POST /api/manager/attendance/{phan_cong_ca_id}/fraud/cancel   body: { ly_do? }
+     * Hủy đánh dấu gian lận, khôi phục giờ chấm công gốc.
+     */
+    public function cancelFraud(Request $request, $phanCongCaId)
+    {
+        return $this->phanHoiGianLan(fn() => $this->chamCongService->huyDanhDauGianLan(
+            $request->user(), (int)$phanCongCaId, $request->all()
+        ));
+    }
+
+    private function phanHoiGianLan(callable $fn)
+    {
+        try {
+            $res = $fn();
+            if (!$res['ok']) {
+                return response()->json(['status' => false, 'message' => $res['message']], $res['status']);
+            }
+            return response()->json([
+                'status'  => true,
+                'message' => $res['message'],
+                'data'    => $res['row'],
+            ]);
+        } catch (\Exception $e) {
+            return response()->json([
+                'status'  => false,
+                'message' => 'Lỗi xử lý đánh dấu gian lận: ' . $e->getMessage(),
+            ], 500);
+        }
+    }
+
+    /**
      * GET /api/manager/attendance/{phan_cong_ca_id}/history
      */
     public function history($phanCongCaId)

@@ -14,11 +14,8 @@ import {
   getCurrentWeekLabel,
   initialShiftDemands,
   DAILY_SHIFT_REQUIREMENTS,
-  getSavedSchedules,
   saveSchedules,
-  isScheduleConfirmed,
   getWeeklySchedule,
-  confirmWeeklySchedule,
   subscribeSchedule,
   addScheduleAssignment,
   removeScheduleAssignment,
@@ -26,6 +23,7 @@ import {
 } from "../scheduleShared";
 import { getNow, addDays, toISO, mondayOf } from "../../../../lib/dateUtils";
 import { stripAccents } from "../../../../lib/formatters";
+import { shiftRowsFromSchedules } from "../shiftRows";
 
 /**
  * Hook quản lý trạng thái, bộ lọc và tính toán thống kê của trang Lịch đã tạo
@@ -34,31 +32,51 @@ export function useCreatedScheduleData({ showToast }) {
   const navigate = useNavigate();
   const location = useLocation();
 
-  const [period, setPeriod] = useState("week");
+  // Tuần đang xem lưu bằng ngày Thứ 2 cụ thể (không chỉ trước/này/sau so với hôm nay), để mở đúng
+  // lịch nháp vừa tạo cho bất kỳ tuần nào khi chuyển sang từ trang Tạo lịch tự động.
+  const thisMonday = useMemo(() => toISO(mondayOf(getNow())), []);
+  const [weekMonday, setWeekMonday] = useState(() => {
+    const w = location.state?.weekMonday;
+    if (typeof w === "string" && /^\d{4}-\d{2}-\d{2}$/.test(w)) {
+      const [y, m, d] = w.split("-").map(Number);
+      return toISO(mondayOf(new Date(y, m - 1, d)));
+    }
+    return toISO(mondayOf(getNow()));
+  });
+  const weekDate = useMemo(() => {
+    const [y, m, d] = weekMonday.split("-").map(Number);
+    return new Date(y, m - 1, d);
+  }, [weekMonday]);
+  const shiftWeek = (n) => setWeekMonday((w) => {
+    const [y, m, d] = w.split("-").map(Number);
+    return toISO(addDays(new Date(y, m - 1, d), n * 7));
+  });
+  const prevMonday = useMemo(() => toISO(addDays(mondayOf(getNow()), -7)), []);
+  const nextMonday = useMemo(() => toISO(addDays(mondayOf(getNow()), 7)), []);
+  // Giữ tương thích với bộ chọn Tuần này/Tuần trước/Tuần sau
+  const period = weekMonday === thisMonday ? "week" : weekMonday === prevMonday ? "prev" : weekMonday === nextMonday ? "next" : "custom";
+  const setPeriod = (v) => setWeekMonday(v === "prev" ? prevMonday : v === "next" ? nextMonday : v === "custom" ? weekMonday : thisMonday);
+  const goPrevWeek = () => shiftWeek(-1);
+  const goNextWeek = () => shiftWeek(1);
+  // Đến từ trang Tạo lịch ngay sau khi chạy OR-Tools
+  const justGenerated = Boolean(location.state?.justGenerated);
+
   const [schedules, setSchedules] = useState({});
   const [isLoading, setIsLoading] = useState(true);
   const [hasSchedule, setHasSchedule] = useState(false);
   const [scheduleInfo, setScheduleInfo] = useState(null);
   const [serverEmployees, setServerEmployees] = useState([]);
-  const [shiftDemands] = useState(initialShiftDemands);
+  // Các ca của tuần lấy từ dữ liệu backend (mọi ca đang hoạt động, kể cả ca đêm), không cố định 3 ca
+  const shiftDemands = useMemo(() => shiftRowsFromSchedules(schedules, initialShiftDemands), [schedules]);
 
-  // Tính ngày Thứ 2 của tuần được chọn (ISO: YYYY-MM-DD)
-  const currentWeekMonday = useMemo(() => {
-    const offset = period === "prev" ? -7 : period === "next" ? 7 : 0;
-    return toISO(mondayOf(addDays(getNow(), offset)));
-  }, [period]);
+  // Ngày Thứ 2 của tuần được chọn (ISO: YYYY-MM-DD)
+  const currentWeekMonday = weekMonday;
 
-  // Tính toán 7 ngày trong tuần theo khoảng thời gian được chọn
-  const days = useMemo(() => {
-    const offset = period === "prev" ? -7 : period === "next" ? 7 : 0;
-    return getWeekDays(addDays(getNow(), offset));
-  }, [period]);
+  // 7 ngày trong tuần đang xem
+  const days = useMemo(() => getWeekDays(weekDate), [weekDate]);
 
   // Nhãn tuần động (vd: Tuần 02/11/2026 - 08/11/2026)
-  const weekLabel = useMemo(() => {
-    const offset = period === "prev" ? -7 : period === "next" ? 7 : 0;
-    return getCurrentWeekLabel(addDays(getNow(), offset));
-  }, [period]);
+  const weekLabel = useMemo(() => getCurrentWeekLabel(weekDate), [weekDate]);
 
   // Tải dữ liệu lịch thực tế từ Backend Laravel MySQL mỗi khi đổi tuần hoặc mở trang
   useEffect(() => {
@@ -145,10 +163,10 @@ export function useCreatedScheduleData({ showToast }) {
   const [search, setSearch] = useState("");
   const [roleFilter, setRoleFilter] = useState("all");
   const [shiftFilter, setShiftFilter] = useState("all");
-  const [view, setView] = useState("grid"); // "grid" | "list"
+  const [view, setView] = useState(() => (["grid", "list", "explain"].includes(location.state?.view) ? location.state.view : "grid")); // "grid" | "list" | "explain"
   const [activeModalShiftKey, setActiveModalShiftKey] = useState(null);
 
-  const canClear = search !== "" || roleFilter !== "all" || shiftFilter !== "all" || period !== "week";
+  const canClear = search !== "" || roleFilter !== "all" || shiftFilter !== "all" || weekMonday !== thisMonday;
 
   const resetFilters = () => {
     setSearch("");
@@ -160,7 +178,6 @@ export function useCreatedScheduleData({ showToast }) {
   const handleOpenShiftModal = (shiftKey) => setActiveModalShiftKey(shiftKey);
   const handleCloseModal = () => setActiveModalShiftKey(null);
 
-  const SHIFT_ID_BY_CODE = { morning: 1, afternoon: 2, evening: 3 };
 
   const handleSaveModal = async (shiftKey, updatedList) => {
     if (scheduleInfo?.trangThai === "CONFIRMED") {
@@ -172,7 +189,8 @@ export function useCreatedScheduleData({ showToast }) {
     const oldList = Array.isArray(cell.assigned) ? cell.assigned : [];
     const removed = oldList.filter((o) => !updatedList.some((n) => n.id === o.id));
     const added = updatedList.filter((n) => !oldList.some((o) => o.id === n.id));
-    const shiftId = SHIFT_ID_BY_CODE[cell.shiftId] ?? cell.shiftId;
+    // Mã ca mẫu (ca_mau_id) do backend gửi kèm từng ô; dữ liệu cũ thiếu thì suy theo 3 ca chuẩn
+    const shiftId = cell.caMauId ?? cell.demand?.caMauId ?? { morning: 1, afternoon: 2, evening: 3 }[cell.shiftId] ?? cell.shiftId;
 
     try {
       for (const emp of removed) {
@@ -218,7 +236,7 @@ export function useCreatedScheduleData({ showToast }) {
 
         totalRequiredPositions += req;
         totalAssignedPositions += count;
-        const hours = demand.id === "morning" ? 6 : 5;
+        const hours = demand.hours ?? (demand.id === "morning" ? 6 : 5);
         totalAssignedHours += count * hours;
         shiftData.assigned?.forEach((e) => uniqueEmployees.add(e.id));
         if (count < req) {
@@ -249,7 +267,7 @@ export function useCreatedScheduleData({ showToast }) {
         const key = `${demand.id}_${day.id}`;
         const shiftData = schedules[key] || { assigned: [] };
         const emps = shiftData.assigned || [];
-        const hours = demand.id === "morning" ? 6 : 5;
+        const hours = demand.hours ?? (demand.id === "morning" ? 6 : 5);
 
         emps.forEach((emp) => {
           list.push({
@@ -266,7 +284,7 @@ export function useCreatedScheduleData({ showToast }) {
             date: day.date ? `${day.date}/2026` : day.iso,
             fullDate: day.fullDate || `${day.label}, ${day.date}`,
             shiftId: demand.id,
-            shiftName: demand.shortName || (demand.id === "morning" ? "Sáng" : (demand.id === "afternoon" ? "Chiều" : "Tối")),
+            shiftName: demand.shortName || demand.name || demand.id,
             shiftFullName: demand.name,
             scheduled: demand.time,
             hours,
@@ -445,6 +463,9 @@ export function useCreatedScheduleData({ showToast }) {
     schedules,
     period,
     setPeriod,
+    goPrevWeek,
+    goNextWeek,
+    justGenerated,
     search,
     setSearch,
     roleFilter,

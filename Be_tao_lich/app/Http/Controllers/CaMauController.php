@@ -712,15 +712,26 @@ class CaMauController extends Controller
     public function getRoleTags(Request $request)
     {
         try {
-            $data = \App\Models\RoleTag::where('trang_thai', 'ACTIVE')->orderBy('role_tag_id')->get();
-            $formatted = $data->map(function ($r) {
+            // Mặc định chỉ trả vai trò đang bật (dùng cho các danh sách chọn khi tạo / gán vai trò).
+            // ?all=1: trả cả vai trò đang tắt kèm trạng thái và số người đang giữ (trang quản lý danh mục vai trò).
+            $layTatCa = $request->boolean('all');
+            $data = \App\Models\RoleTag::query()
+                ->when(!$layTatCa, fn ($q) => $q->where('trang_thai', 'ACTIVE'))
+                ->orderBy('role_tag_id')
+                ->get();
+            $soNguoi = $layTatCa
+                ? \App\Models\NhanVien::where('trang_thai', 'ACTIVE')->selectRaw('role_tag_id, count(*) c')->groupBy('role_tag_id')->pluck('c', 'role_tag_id')
+                : collect();
+            $formatted = $data->map(function ($r) use ($soNguoi) {
                 return [
-                    'id'       => $r->role_tag_id,
-                    'name'     => $r->ten_role,
-                    'ten_role' => $r->ten_role,
+                    'id'           => $r->role_tag_id,
+                    'name'         => $r->ten_role,
+                    'ten_role'     => $r->ten_role,
+                    'active'       => $r->trang_thai === 'ACTIVE',
+                    'holder_count' => (int) ($soNguoi[$r->role_tag_id] ?? 0),
                 ];
-            });
-            $names = $data->pluck('ten_role')->toArray();
+            })->values();
+            $names = $data->where('trang_thai', 'ACTIVE')->pluck('ten_role')->values()->toArray();
 
             return response()->json([
                 'status'  => true,
@@ -750,11 +761,13 @@ class CaMauController extends Controller
                 ], 422);
             }
 
-            $exists = \App\Models\RoleTag::whereRaw('LOWER(ten_role) = ?', [mb_strtolower($name)])->exists();
-            if ($exists) {
+            $daCo = \App\Models\RoleTag::whereRaw('LOWER(ten_role) = ?', [mb_strtolower($name)])->first();
+            if ($daCo) {
                 return response()->json([
                     'status'  => false,
-                    'message' => "Vai trò “{$name}” đã tồn tại trong hệ thống.",
+                    'message' => $daCo->trang_thai === 'ACTIVE'
+                        ? "Vai trò “{$name}” đã tồn tại trong hệ thống."
+                        : "Vai trò “{$name}” đã có nhưng đang tắt. Hãy bật lại vai trò này thay vì tạo mới.",
                 ], 422);
             }
 
@@ -821,6 +834,35 @@ class CaMauController extends Controller
                 'status'  => false,
                 'message' => 'Lỗi cập nhật vai trò: ' . $e->getMessage(),
             ], 500);
+        }
+    }
+
+    /**
+     * Bật / tắt vai trò. PATCH /api/role-tags/{id}/status  body: { active: true|false }
+     * Tắt: vai trò không còn hiện ở các nơi tạo / gán (thêm nhân viên, định biên ca, ca trực mở, xếp lịch tự động).
+     * Người đang giữ vai trò vẫn giữ nguyên.
+     */
+    public function toggleRoleTag(Request $request, $id)
+    {
+        try {
+            $roleTag = \App\Models\RoleTag::find((int) $id);
+            if (!$roleTag) {
+                return response()->json(['status' => false, 'message' => 'Không tìm thấy vai trò.'], 404);
+            }
+            $bat = $request->has('active') ? $request->boolean('active') : $roleTag->trang_thai !== 'ACTIVE';
+            $roleTag->update(['trang_thai' => $bat ? 'ACTIVE' : 'INACTIVE']);
+
+            $soNguoi = \App\Models\NhanVien::where('role_tag_id', $roleTag->role_tag_id)->where('trang_thai', 'ACTIVE')->count();
+            $msg = $bat
+                ? "Đã bật vai trò “{$roleTag->ten_role}”."
+                : "Đã tắt vai trò “{$roleTag->ten_role}”: không còn tạo định biên hay gán vai trò này cho ai."
+                    . ($soNguoi > 0 ? " {$soNguoi} nhân viên đang giữ vai trò này vẫn giữ nguyên." : '');
+
+            $request->merge(['all' => 1]);
+            $danhSach = $this->getRoleTags($request)->getData(true);
+            return response()->json(array_merge($danhSach, ['message' => $msg]));
+        } catch (\Exception $e) {
+            return response()->json(['status' => false, 'message' => 'Lỗi đổi trạng thái vai trò: ' . $e->getMessage()], 500);
         }
     }
 

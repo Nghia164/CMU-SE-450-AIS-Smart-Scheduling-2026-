@@ -23,7 +23,9 @@ class XoaAnhChamCongCu extends Command
         $mocThoiGian = Carbon::now('Asia/Ho_Chi_Minh')->subDays($soNgayGiu);
 
         // Tìm các bản ghi có ảnh quá hạn theo giờ vào (hoặc created_at nếu thiếu giờ vào)
+        // Ảnh của ca bị đánh dấu gian lận được giữ lại làm bằng chứng (không tự xóa)
         $records = ChamCong::whereNotNull('anh_vao')
+            ->where('gian_lan', false)
             ->where(function ($q) use ($mocThoiGian) {
                 $q->where('gio_vao', '<', $mocThoiGian->format('Y-m-d H:i:s'))
                     ->orWhere(function ($q2) use ($mocThoiGian) {

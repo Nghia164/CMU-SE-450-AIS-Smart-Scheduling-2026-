@@ -138,13 +138,7 @@ class DoiCaController extends Controller
                 $startTime = $cm ? substr($cm->gio_bat_dau, 0, 5) : '06:00';
                 $endTime = $cm ? substr($cm->gio_ket_thuc, 0, 5) : '12:00';
 
-                $cCode = 'morning';
-                $sH = $cm ? (int)substr($cm->gio_bat_dau, 0, 2) : 6;
-                if ($cm && (stripos($cm->ten_ca, 'chiều') !== false || ($sH >= 12 && $sH < 17))) {
-                    $cCode = 'afternoon';
-                } elseif ($cm && (stripos($cm->ten_ca, 'tối') !== false || $sH >= 17)) {
-                    $cCode = 'evening';
-                }
+                $cCode = \App\Support\MaCa::cua($cm ? (int) $cm->ca_mau_id : null, $cm?->ten_ca, $cm?->gio_bat_dau);
 
                 $shifts[] = [
                     'id'               => 'shift_' . $pc->phan_cong_ca_id,
@@ -287,7 +281,7 @@ class DoiCaController extends Controller
                 'nguoi_gui_id'       => $nhanVien->nhan_vien_id,
                 'nguoi_nhan_id'      => $recipientId,
                 'ca_gui_id'          => $caGuiId,
-                'ca_nhan_id'         => 0, // 0 = Trực thay ca (1-way cover)
+                'ca_nhan_id'         => null, // null = Trực thay ca (1-way cover); có khóa ngoại nên không dùng 0
                 'ly_do'              => $note,
                 'trang_thai'         => 'PENDING_PEER',
                 'thoi_gian_phan_hoi' => null,

@@ -12,6 +12,7 @@ import {
   getNextEmployeeCode,
 } from "../../../../services/employeeService";
 import { matchesSearch } from "../../../../lib/searchUtils";
+import { notifyScheduleChange } from "../../../../services/scheduleService";
 import {
   validateName,
   validatePhone,
@@ -82,7 +83,8 @@ export function useEmployeeList() {
 
   useEffect(() => {
     if (!notice) return undefined;
-    const t = setTimeout(() => setNotice(""), 4000);
+    // Thông báo dài (ví dụ đã gỡ ca khi khóa tài khoản) cần thời gian đọc lâu hơn
+    const t = setTimeout(() => setNotice(""), notice.length > 90 ? 9000 : 4000);
     return () => clearTimeout(t);
   }, [notice]);
 
@@ -315,8 +317,19 @@ export function useEmployeeList() {
   const handleToggleLock = async (emp) => {
     try {
       const isCurrentlyLocked = emp.account?.status === "locked";
-      await toggleLock(emp.id, !isCurrentlyLocked);
-      setNotice(isCurrentlyLocked ? `Đã mở khóa tài khoản cho ${emp.name}.` : `Đã khóa tài khoản của ${emp.name}.`);
+      const res = await toggleLock(emp.id, !isCurrentlyLocked);
+      if (isCurrentlyLocked) {
+        setNotice(`Đã mở khóa tài khoản cho ${emp.name}.`);
+      } else {
+        // Khóa tài khoản: backend gỡ nhân viên khỏi các ca sắp tới, hiện rõ số ca đã gỡ
+        const released = res?.released_shifts?.so_ca || 0;
+        setNotice(
+          released > 0
+            ? `Đã khóa tài khoản của ${emp.name} và gỡ khỏi ${released} ca sắp tới. Các suất này đang thiếu người: hãy xếp người khác hoặc mở ca trực mở.`
+            : `Đã khóa tài khoản của ${emp.name}.`
+        );
+        if (released > 0) notifyScheduleChange();
+      }
       await loadData();
     } catch (err) {
       setNotice(`Lỗi thay đổi trạng thái tài khoản: ${err.response?.data?.message || err.message}`);

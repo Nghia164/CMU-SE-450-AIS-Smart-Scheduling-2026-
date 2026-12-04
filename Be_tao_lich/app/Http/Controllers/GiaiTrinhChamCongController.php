@@ -110,6 +110,9 @@ class GiaiTrinhChamCongController extends Controller
             return response()->json(['status' => false, 'message' => 'Ca này đã có đơn giải trình đang chờ duyệt.'], 422);
         }
         $cc = ChamCong::where('phan_cong_ca_id', $pcId)->first();
+        if ($cc && $cc->gian_lan) {
+            return response()->json(['status' => false, 'message' => 'Ca này đã bị Quản lý xác định check-in không hợp lệ (tính là vắng), không thể gửi giải trình. Vui lòng liên hệ trực tiếp Quản lý.'], 422);
+        }
         $loai = ($cc && $cc->gio_vao) ? 'missing_checkout' : 'missing_checkin';
 
         $g = GiaiTrinhChamCong::create([

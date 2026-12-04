@@ -67,6 +67,7 @@ export default function PayrollDetailModal({ open, employeeId, query, periodLabe
     actualHours: detail.totalHours ?? 0,
     holidayHours: detail.holidayHours ?? 0,
     basePay: detail.basePay ?? 0,
+    shiftCoefPay: detail.shiftCoefPay ?? 0,
     holidayPay: detail.holidayPay ?? 0,
     openShiftBonus: detail.openShiftBonus ?? 0,
     total: detail.netPay ?? 0,
@@ -89,9 +90,10 @@ export default function PayrollDetailModal({ open, employeeId, query, periodLabe
           <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
             <Tile label="Giờ thực tế" value={`${fmtHours(s.actualHours)} giờ`} />
             <Tile label="Lương giờ thường" value={formatMoney(s.basePay)} color={PAY_COLORS.base} />
+            <Tile label="Phụ trội hệ số ca" value={formatMoney(s.shiftCoefPay)} color="#0891b2" />
             <Tile label="Tiền ngày lễ" value={formatMoney(s.holidayPay)} color="#d97706" />
             <Tile label="Thưởng ca trực mở" value={formatMoney(s.openShiftBonus)} color={PAY_COLORS.bonus} />
-            <div className="sm:col-span-2 lg:col-span-2">
+            <div className="sm:col-span-2 lg:col-span-3">
               <Tile label="Tổng lương thực lĩnh" value={formatMoney(s.total)} color="#0F172A" />
             </div>
           </div>
@@ -105,6 +107,7 @@ export default function PayrollDetailModal({ open, employeeId, query, periodLabe
                   <th className={th}>Ca</th>
                   <th className={th}>Giờ vào – ra</th>
                   <th className={`${th} text-right`}>Giờ thực tế</th>
+                  <th className={`${th} text-right`}>Hệ số ca</th>
                   <th className={`${th} text-left`}>Ngày lễ</th>
                   <th className={`${th} text-right`}>Thành tiền</th>
                 </tr>
@@ -112,7 +115,7 @@ export default function PayrollDetailModal({ open, employeeId, query, periodLabe
               <tbody>
                 {shifts.length === 0 ? (
                   <tr>
-                    <td colSpan={6} className="py-6 text-center text-slate-500">
+                    <td colSpan={7} className="py-6 text-center text-slate-500">
                       Không có ca làm việc nào trong kỳ này.
                     </td>
                   </tr>
@@ -137,6 +140,7 @@ export default function PayrollDetailModal({ open, employeeId, query, periodLabe
                         )}
                       </td>
                       <td className="px-4 py-2.5 text-right tabular-nums">{fmtHours(r.actualHours || r.hours || 0)}</td>
+                      <td className="px-4 py-2.5 text-right tabular-nums">×{r.shiftMultiplier || 1}</td>
                       <td className="px-4 py-2.5 text-left text-[13px]">
                         {r.isHoliday ? (
                           <span className="inline-flex items-center rounded bg-amber-100 px-2 py-0.5 font-medium text-amber-800">
@@ -154,7 +158,8 @@ export default function PayrollDetailModal({ open, employeeId, query, periodLabe
                   <td className="px-4 py-2.5" colSpan={3}>Cộng lương các ca</td>
                   <td className="px-4 py-2.5 text-right tabular-nums">{fmtHours(s.actualHours)}</td>
                   <td />
-                  <td className="px-4 py-2.5 text-right tabular-nums">{formatMoney(s.basePay + s.holidayPay)}</td>
+                  <td />
+                  <td className="px-4 py-2.5 text-right tabular-nums">{formatMoney(s.basePay + s.shiftCoefPay + s.holidayPay)}</td>
                 </tr>
               </tbody>
             </table>

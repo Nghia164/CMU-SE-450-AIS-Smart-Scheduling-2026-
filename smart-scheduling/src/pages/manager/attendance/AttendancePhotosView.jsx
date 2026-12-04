@@ -4,22 +4,31 @@
 // =============================================================================
 
 import { useEffect, useMemo, useRef, useState } from "react";
-import { AlertTriangle, CameraOff, Clock, ImageOff, Users, ZoomIn } from "lucide-react";
-import { Modal } from "../../../components/FormKit";
+import { AlertTriangle, CameraOff, Clock, ImageOff, ShieldAlert, Undo2, Users, ZoomIn } from "lucide-react";
+import { Button, Modal } from "../../../components/FormKit";
 import { StatusPill } from "../../../components/TableKit";
 import { inputClass } from "../../../components/PageKit";
 import { formatShiftName } from "../../../lib/formatters";
-import { fetchAttendancePhotoBlobUrl } from "../../../services/attendanceService";
+import {
+  cancelAttendanceFraud,
+  fetchAttendancePhotoBlobUrl,
+  markAttendanceFraud,
+} from "../../../services/attendanceService";
 import { STATUS_HEX, STATUS_VI, WarningBadges } from "./attendanceHelpers";
 
 /**
  * Thẻ hiển thị từng ảnh check-in qua endpoint riêng tư (axios blob + URL.createObjectURL).
  */
-function PhotoCard({ row, blobUrl, loadError, onZoom }) {
+function PhotoCard({ row, blobUrl, loadError, onZoom, onMarkFraud, onCancelFraud }) {
   const status = row.photo_status || (row.has_photo ? "available" : "none");
+  const isFraud = Boolean(row.gian_lan);
 
   return (
-    <div className="rounded-2xl border border-slate-200/90 bg-white overflow-hidden shadow-2xs flex flex-col">
+    <div
+      className={`rounded-2xl border bg-white overflow-hidden shadow-2xs flex flex-col ${
+        isFraud ? "border-rose-300 ring-1 ring-rose-200" : "border-slate-200/90"
+      }`}
+    >
       <div className="relative aspect-[4/3] bg-slate-100 flex items-center justify-center overflow-hidden">
         {status === "available" ? (
           blobUrl ? (
@@ -72,7 +81,12 @@ function PhotoCard({ row, blobUrl, loadError, onZoom }) {
           </div>
 
           <div className="mt-2 flex items-center justify-between text-[12.5px] text-slate-600 tabular-nums">
-            <span>Giờ vào: <strong className="text-[#0F172A]">{row.checkIn || "—"}</strong></span>
+            <span>
+              Giờ vào:{" "}
+              <strong className={isFraud ? "text-rose-700 line-through" : "text-[#0F172A]"}>
+                {(isFraud ? row.fraudCheckIn : row.checkIn) || "—"}
+              </strong>
+            </span>
             {row.khoang_cach_vao != null && (
               <span className="text-slate-500">Cách {row.khoang_cach_vao} m</span>
             )}
@@ -80,12 +94,123 @@ function PhotoCard({ row, blobUrl, loadError, onZoom }) {
         </div>
 
         <WarningBadges warnings={row.canh_bao} />
+
+        {isFraud ? (
+          <div className="rounded-xl border border-rose-200 bg-rose-50 p-2.5 text-[12.5px] text-rose-800 space-y-1.5">
+            <p className="flex items-center gap-1.5 font-semibold">
+              <ShieldAlert className="h-4 w-4 shrink-0" /> Gian lận – ca tính là vắng
+            </p>
+            {row.ly_do_gian_lan && <p className="break-words">Lý do: {row.ly_do_gian_lan}</p>}
+            {row.thoi_gian_danh_dau_gian_lan && (
+              <p className="text-rose-600/80">Đánh dấu lúc {row.thoi_gian_danh_dau_gian_lan}</p>
+            )}
+            <Button type="button" variant="outline" size="sm" icon={Undo2} onClick={() => onCancelFraud(row)}>
+              Hủy đánh dấu
+            </Button>
+          </div>
+        ) : (
+          <Button
+            type="button"
+            variant="outline"
+            size="sm"
+            icon={ShieldAlert}
+            className="!text-rose-700 !border-rose-200 hover:!bg-rose-50"
+            onClick={() => onMarkFraud(row)}
+          >
+            Đánh dấu gian lận (tính vắng)
+          </Button>
+        )}
       </div>
     </div>
   );
 }
 
-export default function AttendancePhotosView({ rows = [], defaultDate }) {
+/**
+ * Hộp thoại xác nhận đánh dấu / hủy đánh dấu check-in gian lận.
+ */
+function FraudDialog({ action, onClose, onDone }) {
+  const [reason, setReason] = useState("");
+  const [saving, setSaving] = useState(false);
+  const [error, setError] = useState("");
+  const row = action?.row;
+  const isMark = action?.type === "mark";
+
+  const submit = async () => {
+    if (!row) return;
+    const trimmed = reason.trim();
+    if (isMark && trimmed.length < 5) {
+      setError("Vui lòng nhập lý do (tối thiểu 5 ký tự).");
+      return;
+    }
+    setSaving(true);
+    setError("");
+    try {
+      const res = isMark
+        ? await markAttendanceFraud(row.phan_cong_ca_id, trimmed)
+        : await cancelAttendanceFraud(row.phan_cong_ca_id, trimmed);
+      onDone(res?.message || (isMark ? "Đã đánh dấu gian lận." : "Đã hủy đánh dấu gian lận."));
+    } catch (err) {
+      setError(err?.response?.data?.message || err?.message || "Không thực hiện được, vui lòng thử lại.");
+    } finally {
+      setSaving(false);
+    }
+  };
+
+  return (
+    <Modal
+      open={Boolean(action)}
+      title={isMark ? "Đánh dấu check-in gian lận" : "Hủy đánh dấu gian lận"}
+      onClose={() => {
+        if (!saving) onClose();
+      }}
+      maxWidth="max-w-md"
+    >
+      {row && (
+        <div className="space-y-3 text-left text-[13.5px] text-slate-700">
+          <p>
+            <strong className="text-[#0F172A]">{row.employeeName}</strong> ({row.employeeId}) •{" "}
+            {formatShiftName(row.shiftName)} ngày {row.date}
+          </p>
+          {isMark ? (
+            <div className="rounded-xl border border-rose-200 bg-rose-50 p-3 text-[13px] text-rose-800">
+              Ca này sẽ được tính là <strong>VẮNG</strong>: 0 giờ công, không tính lương và không nhận thưởng ca trực mở.
+              Nhân viên sẽ nhận thông báo kèm lý do. Ảnh check-in được giữ lại làm bằng chứng. Có thể hủy đánh dấu sau.
+            </div>
+          ) : (
+            <div className="rounded-xl border border-slate-200 bg-slate-50 p-3 text-[13px]">
+              Khôi phục giờ chấm công gốc
+              {row.fraudCheckIn ? ` (vào ${row.fraudCheckIn}${row.fraudCheckOut ? `, ra ${row.fraudCheckOut}` : ""})` : ""};
+              giờ công và lương của ca được tính lại.
+            </div>
+          )}
+          <label className="block text-[13px] font-semibold text-slate-800">
+            {isMark ? "Lý do (bắt buộc)" : "Ghi chú (tùy chọn)"}
+            <textarea
+              rows={3}
+              maxLength={500}
+              value={reason}
+              disabled={saving}
+              onChange={(e) => setReason(e.target.value)}
+              placeholder={isMark ? "Ví dụ: ảnh chụp lại màn hình / không phải nhân viên này / dùng ảnh cũ" : ""}
+              className={`${inputClass} mt-1.5`}
+            />
+          </label>
+          {error && <p className="text-[13px] text-rose-700">{error}</p>}
+          <div className="flex justify-end gap-2 pt-1">
+            <Button type="button" variant="outline" onClick={onClose} disabled={saving}>
+              Quay lại
+            </Button>
+            <Button type="button" variant={isMark ? "danger" : "primary"} loading={saving} onClick={submit}>
+              {isMark ? "Xác nhận tính vắng" : "Hủy đánh dấu"}
+            </Button>
+          </div>
+        </div>
+      )}
+    </Modal>
+  );
+}
+
+export default function AttendancePhotosView({ rows = [], defaultDate, onChanged }) {
   const availableDates = useMemo(() => {
     const set = new Set(rows.map((r) => r.iso).filter(Boolean));
     return Array.from(set).sort((a, b) => (a < b ? 1 : -1));
@@ -99,6 +224,7 @@ export default function AttendancePhotosView({ rows = [], defaultDate }) {
   const [selectedDate, setSelectedDate] = useState(initialDate);
   const [selectedShift, setSelectedShift] = useState("all");
   const [zoomed, setZoomed] = useState(null);
+  const [fraudAction, setFraudAction] = useState(null); // { type: "mark" | "cancel", row }
 
   const [blobMap, setBlobMap] = useState({});
   const [errMap, setErrMap] = useState({});
@@ -127,13 +253,14 @@ export default function AttendancePhotosView({ rows = [], defaultDate }) {
     [dayRows, effectiveShift]
   );
 
+  // Ca bị đánh dấu gian lận vẫn hiển thị trong lưới ảnh (kèm nhãn) để Quản lý xem lại / hủy đánh dấu
   const checkedInRows = useMemo(
-    () => scopedRows.filter((r) => Boolean(r.checkIn || r.check_in_at)),
+    () => scopedRows.filter((r) => Boolean(r.checkIn || r.check_in_at || r.gian_lan)),
     [scopedRows]
   );
 
   const notCheckedInRows = useMemo(
-    () => scopedRows.filter((r) => !r.checkIn && !r.check_in_at),
+    () => scopedRows.filter((r) => !r.checkIn && !r.check_in_at && !r.gian_lan),
     [scopedRows]
   );
 
@@ -245,6 +372,8 @@ export default function AttendancePhotosView({ rows = [], defaultDate }) {
                   blobUrl={blobMap[row.phan_cong_ca_id]}
                   loadError={errMap[row.phan_cong_ca_id]}
                   onZoom={setZoomed}
+                  onMarkFraud={(r) => setFraudAction({ type: "mark", row: r })}
+                  onCancelFraud={(r) => setFraudAction({ type: "cancel", row: r })}
                 />
               ))}
             </div>
@@ -319,9 +448,48 @@ export default function AttendancePhotosView({ rows = [], defaultDate }) {
                 <WarningBadges warnings={zoomed.row.canh_bao} />
               </div>
             )}
+            <div className="flex justify-end">
+              {zoomed.row.gian_lan ? (
+                <Button
+                  type="button"
+                  variant="outline"
+                  size="sm"
+                  icon={Undo2}
+                  onClick={() => {
+                    setFraudAction({ type: "cancel", row: zoomed.row });
+                    setZoomed(null);
+                  }}
+                >
+                  Hủy đánh dấu gian lận
+                </Button>
+              ) : (
+                <Button
+                  type="button"
+                  variant="danger"
+                  size="sm"
+                  icon={ShieldAlert}
+                  onClick={() => {
+                    setFraudAction({ type: "mark", row: zoomed.row });
+                    setZoomed(null);
+                  }}
+                >
+                  Đánh dấu gian lận (tính vắng)
+                </Button>
+              )}
+            </div>
           </div>
         )}
       </Modal>
+
+      <FraudDialog
+        key={fraudAction ? `${fraudAction.type}-${fraudAction.row.phan_cong_ca_id}` : "none"}
+        action={fraudAction}
+        onClose={() => setFraudAction(null)}
+        onDone={(msg) => {
+          setFraudAction(null);
+          onChanged?.(msg);
+        }}
+      />
     </div>
   );
 }

@@ -32,6 +32,9 @@ class OpenShiftScheduleSyncTest extends TestCase
     {
         parent::setUp();
 
+        // Cố định "hôm nay" trước các ngày ca trong dữ liệu test (tránh test hỏng theo thời gian)
+        \Carbon\Carbon::setTestNow('2026-11-02 06:00:00');
+
         $this->rolePhucVu = RoleTag::create([
             'ten_role'   => 'Phục vụ',
             'mo_ta'      => 'Nhân viên phục vụ',

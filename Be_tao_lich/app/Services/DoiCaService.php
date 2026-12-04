@@ -125,6 +125,17 @@ class DoiCaService
         $statusNormalized = $this->normalizeStatus($req->trang_thai);
         $createdAtStr = $req->created_at ? $req->created_at->format('d/m/Y H:i') : ($req->thoi_gian_duyet ?? 'N/A');
 
+        // Kết quả kiểm tra điều kiện thật (chỉ với yêu cầu còn chờ xử lý; yêu cầu đã xử lý thì lịch đã thay đổi)
+        $checks = null;
+        if (in_array($statusNormalized, ['pending_peer', 'pending_manager'], true) && $req->caGui && $nguoiNhan) {
+            try {
+                $caNhanObj = ($req->ca_nhan_id && $req->ca_nhan_id > 0) ? $req->caNhan : null;
+                $checks = $this->danhSachKiemTraDoiCa($req->caGui, $nguoiNhan, $caNhanObj);
+            } catch (\Throwable $e) {
+                $checks = null;
+            }
+        }
+
         return [
             'id'                     => 'EX-' . str_pad($req->doi_ca_id, 3, '0', STR_PAD_LEFT),
             'doi_ca_id'              => $req->doi_ca_id,
@@ -164,6 +175,8 @@ class DoiCaService
             'approvedAt'             => $req->thoi_gian_duyet ? Carbon::parse($req->thoi_gian_duyet)->format('d/m/Y H:i') : null,
             'managerNote'            => $statusNormalized === 'approved' ? 'Đã duyệt' : ($req->thoi_gian_duyet ? 'Đã xử lý' : ''),
             'rejectReason'           => $statusNormalized === 'rejected' || $statusNormalized === 'declined' ? ($req->thoi_gian_phan_hoi ?? $req->ly_do ?? '') : null,
+            'checks'                 => $checks,
+            'checksPassed'           => $checks === null ? null : collect($checks)->every(fn($c) => $c['ok']),
         ];
     }
 
@@ -244,40 +257,69 @@ class DoiCaService
 
     public function kiemTraDieuKienDoiCa(PhanCongCa $caGui, NhanVien $nguoiNhan, ?PhanCongCa $caNhan = null): array
     {
+        // Trả về lỗi đầu tiên theo đúng thứ tự kiểm tra (giữ nguyên hành vi khi tạo / phản hồi / duyệt)
+        foreach ($this->danhSachKiemTraDoiCa($caGui, $nguoiNhan, $caNhan) as $check) {
+            if (!$check['ok']) {
+                return [false, $check['detail']];
+            }
+        }
+        return [true, null];
+    }
+
+    /**
+     * Danh sách đầy đủ các điều kiện đổi ca kèm kết quả từng mục (không dừng ở lỗi đầu tiên).
+     * Dùng để hiển thị "Kiểm tra điều kiện xếp lịch" cho Quản lý và làm nguồn duy nhất cho kiemTraDieuKienDoiCa.
+     *
+     * @return array<int, array{key:string,label:string,ok:bool,detail:?string}>
+     */
+    public function danhSachKiemTraDoiCa(PhanCongCa $caGui, NhanVien $nguoiNhan, ?PhanCongCa $caNhan = null): array
+    {
         $now = Carbon::now();
+        $checks = [];
         $cmGui = $caGui->caMau;
         $ngayLamGui = Carbon::parse($caGui->ngay_lam);
         $gioBatDauGui = $cmGui ? substr($cmGui->gio_bat_dau, 0, 5) : '06:00';
         $dtBatDauGui = Carbon::parse($caGui->ngay_lam . ' ' . $gioBatDauGui);
-
-        // 1. Kiểm tra ca đã diễn ra chưa
-        if ($dtBatDauGui->lte($now)) {
-            return [false, "Ca làm việc ngày {$caGui->ngay_lam} ({$cmGui?->ten_ca}) đã hoặc đang diễn ra, không thể đổi ca."];
-        }
-
-        // 2. Kiểm tra vai trò tương thích
         $nguoiGui = $caGui->nhanVien;
+
+        // 1. Ca xin đổi chưa diễn ra
+        $chuaBatDau = $dtBatDauGui->gt($now);
+        $checks[] = [
+            'key'    => 'chua_bat_dau',
+            'label'  => 'Ca xin đổi chưa bắt đầu',
+            'ok'     => $chuaBatDau,
+            'detail' => $chuaBatDau ? null : "Ca làm việc ngày {$caGui->ngay_lam} ({$cmGui?->ten_ca}) đã hoặc đang diễn ra, không thể đổi ca.",
+        ];
+
+        // 2. Vai trò tương thích
         $vaiTroGuiId = $caGui->nhuCauCa?->role_tag_id ?? $nguoiGui?->role_tag_id;
         $vaiTroNhanId = $nguoiNhan->role_tag_id;
+        // Tên vai trò lấy theo đúng mã vai trò của ca (từ nhu cầu ca), không theo hồ sơ người gửi
+        $tenRoleGui = ($vaiTroGuiId ? \App\Models\RoleTag::find($vaiTroGuiId)?->ten_role : null)
+            ?? $nguoiGui?->roleTag?->ten_role ?? 'vai trò của ca';
+        $tenRoleNhan = $nguoiNhan->roleTag?->ten_role ?? 'vai trò khác';
+        $dungVaiTro = !($vaiTroGuiId && $vaiTroNhanId && $vaiTroGuiId !== $vaiTroNhanId);
+        $checks[] = [
+            'key'    => 'vai_tro',
+            'label'  => $dungVaiTro ? "Đúng vai trò: cả hai đều là {$tenRoleGui}" : 'Đúng vai trò',
+            'ok'     => $dungVaiTro,
+            'detail' => $dungVaiTro ? null : "Đồng nghiệp {$nguoiNhan->ho_ten} có vai trò ({$tenRoleNhan}) không tương thích với vai trò yêu cầu của ca ({$tenRoleGui}).",
+        ];
 
-        if ($vaiTroGuiId && $vaiTroNhanId && $vaiTroGuiId !== $vaiTroNhanId) {
-            $tenRoleGui = $nguoiGui?->roleTag?->ten_role ?? 'vai trò của ca';
-            $tenRoleNhan = $nguoiNhan->roleTag?->ten_role ?? 'vai trò khác';
-            return [false, "Đồng nghiệp {$nguoiNhan->ho_ten} có vai trò ({$tenRoleNhan}) không tương thích với vai trò yêu cầu của ca ({$tenRoleGui})."];
-        }
-
-        // 3. Kiểm tra trùng ca trong ngày của người nhận
+        // 3. Người nhận không có ca khác trong ngày
         $trungCaNhan = PhanCongCa::where('nhan_vien_id', $nguoiNhan->nhan_vien_id)
             ->where('ngay_lam', $caGui->ngay_lam)
             ->where('phan_cong_ca_id', '!=', $caNhan?->phan_cong_ca_id ?? 0)
             ->exists();
+        $checks[] = [
+            'key'    => 'trung_ca_nhan',
+            'label'  => 'Người nhận không có ca khác trong ngày',
+            'ok'     => !$trungCaNhan,
+            'detail' => $trungCaNhan ? "Đồng nghiệp {$nguoiNhan->ho_ten} đã có ca làm việc khác trong ngày {$caGui->ngay_lam}." : null,
+        ];
 
-        if ($trungCaNhan) {
-            return [false, "Đồng nghiệp {$nguoiNhan->ho_ten} đã có ca làm việc khác trong ngày {$caGui->ngay_lam}."];
-        }
-
-        // 4. Kiểm tra thời gian nghỉ tối thiểu (>= 12 giờ)
-        // Nếu ca gửi là ca Sáng (06:00 - 12:00), kiểm tra xem người nhận có làm ca Tối hôm trước không
+        // 4. Nghỉ tối thiểu 12 giờ (không làm ca tối trước ca sáng hôm sau)
+        $restDetail = null;
         $sCodeGui = $this->getShiftCode($cmGui?->ten_ca ?? '', $gioBatDauGui);
         if ($sCodeGui === 'morning') {
             $homTruoc = $ngayLamGui->copy()->subDay()->format('Y-m-d');
@@ -288,14 +330,10 @@ class DoiCaService
                       ->orWhereTime('gio_bat_dau', '>=', '16:00:00');
                 })
                 ->exists();
-
             if ($toiHomTruoc) {
-                return [false, "Đồng nghiệp {$nguoiNhan->ho_ten} làm ca tối ngày hôm trước ({$homTruoc}), không đảm bảo thời gian nghỉ tối thiểu 12 giờ trước ca sáng ngày {$caGui->ngay_lam}."];
+                $restDetail = "Đồng nghiệp {$nguoiNhan->ho_ten} làm ca tối ngày hôm trước ({$homTruoc}), không đảm bảo thời gian nghỉ tối thiểu 12 giờ trước ca sáng ngày {$caGui->ngay_lam}.";
             }
-        }
-
-        // Nếu ca gửi là ca Tối, kiểm tra xem người nhận có làm ca Sáng ngày hôm sau không
-        if ($sCodeGui === 'evening') {
+        } elseif ($sCodeGui === 'evening') {
             $homSau = $ngayLamGui->copy()->addDay()->format('Y-m-d');
             $sangHomSau = PhanCongCa::where('nhan_vien_id', $nguoiNhan->nhan_vien_id)
                 ->where('ngay_lam', $homSau)
@@ -304,36 +342,45 @@ class DoiCaService
                       ->orWhereTime('gio_bat_dau', '<=', '08:00:00');
                 })
                 ->exists();
-
             if ($sangHomSau) {
-                return [false, "Đồng nghiệp {$nguoiNhan->ho_ten} có ca sáng ngày hôm sau ({$homSau}), không đảm bảo thời gian nghỉ tối thiểu 12 giờ sau ca tối ngày {$caGui->ngay_lam}."];
+                $restDetail = "Đồng nghiệp {$nguoiNhan->ho_ten} có ca sáng ngày hôm sau ({$homSau}), không đảm bảo thời gian nghỉ tối thiểu 12 giờ sau ca tối ngày {$caGui->ngay_lam}.";
             }
         }
+        $checks[] = [
+            'key'    => 'nghi_toi_thieu',
+            'label'  => 'Nghỉ tối thiểu 12 giờ giữa hai ca',
+            'ok'     => $restDetail === null,
+            'detail' => $restDetail,
+        ];
 
-        // 5. Nếu có ca của người nhận (Hoán đổi 2 chiều): kiểm tra tương tự cho người gửi
+        // 5. Hoán đổi 2 chiều: ca nhận chưa diễn ra và người xin đổi không trùng ca
         if ($caNhan) {
             $cmNhan = $caNhan->caMau;
-            $ngayLamNhan = Carbon::parse($caNhan->ngay_lam);
             $gioBatDauNhan = $cmNhan ? substr($cmNhan->gio_bat_dau, 0, 5) : '06:00';
             $dtBatDauNhan = Carbon::parse($caNhan->ngay_lam . ' ' . $gioBatDauNhan);
-
-            if ($dtBatDauNhan->lte($now)) {
-                return [false, "Ca nhận ngày {$caNhan->ngay_lam} ({$cmNhan?->ten_ca}) đã hoặc đang diễn ra, không thể đổi ca."];
-            }
+            $caNhanChuaBatDau = $dtBatDauNhan->gt($now);
+            $checks[] = [
+                'key'    => 'ca_nhan_chua_bat_dau',
+                'label'  => 'Ca nhận đổi chưa bắt đầu',
+                'ok'     => $caNhanChuaBatDau,
+                'detail' => $caNhanChuaBatDau ? null : "Ca nhận ngày {$caNhan->ngay_lam} ({$cmNhan?->ten_ca}) đã hoặc đang diễn ra, không thể đổi ca.",
+            ];
 
             if ($nguoiGui) {
                 $trungCaGui = PhanCongCa::where('nhan_vien_id', $nguoiGui->nhan_vien_id)
                     ->where('ngay_lam', $caNhan->ngay_lam)
                     ->where('phan_cong_ca_id', '!=', $caGui->phan_cong_ca_id)
                     ->exists();
-
-                if ($trungCaGui) {
-                    return [false, "Người xin đổi {$nguoiGui->ho_ten} đã có ca làm việc khác trong ngày {$caNhan->ngay_lam}."];
-                }
+                $checks[] = [
+                    'key'    => 'trung_ca_gui',
+                    'label'  => 'Người xin đổi không có ca khác trong ngày nhận',
+                    'ok'     => !$trungCaGui,
+                    'detail' => $trungCaGui ? "Người xin đổi {$nguoiGui->ho_ten} đã có ca làm việc khác trong ngày {$caNhan->ngay_lam}." : null,
+                ];
             }
         }
 
-        return [true, null];
+        return $checks;
     }
 
     /**

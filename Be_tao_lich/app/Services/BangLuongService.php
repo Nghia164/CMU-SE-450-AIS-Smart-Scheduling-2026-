@@ -107,6 +107,7 @@ class BangLuongService
             'actualHours'   => 0.0,
             'holidayHours'  => 0.0,
             'basePay'       => 0,
+            'shiftCoefPay'  => 0,
             'holidayPay'    => 0,
             'openShiftBonus'=> 0,
             'total'         => 0,
@@ -126,10 +127,13 @@ class BangLuongService
             $rowHolidayPay = (int)$bl->tien_le;
             $rowBonus = (int)$bl->thuong_ca_mo;
             $rowTotal = (int)$bl->tong_tien;
+            // Phụ trội hệ số ca không có cột riêng: lưu trong snapshot_data (kỳ chốt trước khi có hệ số ca = 0)
+            $rowShiftCoefPay = (int)($bl->snapshot_data['row']['shiftCoefPay'] ?? 0);
 
             $totals['actualHours'] += $rowActual;
             $totals['holidayHours'] += $rowHolidayHours;
             $totals['basePay'] += $rowBase;
+            $totals['shiftCoefPay'] += $rowShiftCoefPay;
             $totals['holidayPay'] += $rowHolidayPay;
             $totals['openShiftBonus'] += $rowBonus;
             $totals['total'] += $rowTotal;
@@ -147,6 +151,7 @@ class BangLuongService
                 'actualHours'     => round($rowActual, 2),
                 'holidayHours'    => round($rowHolidayHours, 2),
                 'basePay'         => $rowBase,
+                'shiftCoefPay'    => $rowShiftCoefPay,
                 'holidayPay'      => $rowHolidayPay,
                 'openShiftBonus'  => $rowBonus,
                 'total'           => $rowTotal,
@@ -206,19 +211,18 @@ class BangLuongService
             ->get()
             ->keyBy('phan_cong_ca_id');
 
-        // 4. Lấy toàn bộ thưởng ca trực mở hợp lệ trong kỳ
-        // Điều kiện: dang_ky_ca_trongs.trang_thai = 'APPROVED', ca_trongs.tien_thuong > 0, ca_trongs.ngay_lam trong kỳ
+        // 4. Lấy toàn bộ đăng ký nhận ca trực mở đã duyệt, có thưởng, trong kỳ
+        // Điều kiện: dang_ky_ca_trongs.trang_thai = 'APPROVED', ca_trongs.tien_thuong > 0, ca_trongs.ngay_lam trong kỳ.
+        // Thưởng chỉ được cộng khi nhân viên THỰC SỰ làm ca đó (có chấm công đủ giờ vào + giờ ra) – xét ở vòng lặp bên dưới.
         $openShiftClaims = DangKyCaTrong::join('ca_trongs', 'dang_ky_ca_trongs.ca_trong_id', '=', 'ca_trongs.ca_trong_id')
             ->where('dang_ky_ca_trongs.trang_thai', 'APPROVED')
             ->whereBetween('ca_trongs.ngay_lam', [$from, $to])
             ->where('ca_trongs.tien_thuong', '>', 0)
-            ->select('dang_ky_ca_trongs.nhan_vien_id', 'ca_trongs.ca_trong_id', 'ca_trongs.tien_thuong', 'ca_trongs.ngay_lam')
+            ->select('dang_ky_ca_trongs.nhan_vien_id', 'ca_trongs.ca_trong_id', 'ca_trongs.tien_thuong', 'ca_trongs.ngay_lam', 'ca_trongs.ca_mau_id')
             ->get()
             ->unique(fn($item) => $item->nhan_vien_id . '_' . $item->ca_trong_id);
 
-        $bonusByEmp = $openShiftClaims->groupBy('nhan_vien_id')->map(function ($claims) {
-            return (float)$claims->sum('tien_thuong');
-        });
+        $claimsByEmp = $openShiftClaims->groupBy('nhan_vien_id');
 
         $now = Carbon::now();
         $rows = [];
@@ -229,6 +233,7 @@ class BangLuongService
             'actualHours'   => 0.0,
             'holidayHours'  => 0.0,
             'basePay'       => 0,
+            'shiftCoefPay'  => 0,
             'holidayPay'    => 0,
             'openShiftBonus'=> 0,
             'total'         => 0,
@@ -248,8 +253,11 @@ class BangLuongService
             $actualHours = 0.0;
             $holidayHours = 0.0;
             $holidayPay = 0;
+            $shiftCoefPay = 0;
             $empShiftCount = 0;
             $shiftDetails = [];
+            // Các ca đã làm xong (có giờ vào + giờ ra): khóa "Y-m-d|ca_mau_id" -> dùng để xét thưởng ca trực mở
+            $completedShiftKeys = [];
 
             foreach ($empShifts as $pc) {
                 $cm = $pc->caMau;
@@ -292,17 +300,30 @@ class BangLuongService
                 }
 
                 $actualHours += $caActual;
+                if ($caActual > 0) {
+                    $completedShiftKeys[$ngayLamStr . '|' . $pc->ca_mau_id] = true;
+                }
 
-                // Tính tiền ngày lễ cho ca này (nếu ca diễn ra vào ngày lễ và có chấm công)
+                // Hệ số ca (ca_maus.he_so_luong, ví dụ ca đêm 1.5); tối thiểu 1.0
+                $shiftMultiplier = max(1.0, (float)($cm->he_so_luong ?? 1.0));
+
+                // Tiền 1 ca = Giờ thực tế × Lương giờ × Hệ số ca × Hệ số lễ (nếu là ngày lễ)
+                // Tách thành 3 phần để hiển thị, tổng 3 phần đúng bằng tích trên:
+                //   - Lương thường      = giờ × lương giờ
+                //   - Phụ trội hệ số ca = giờ × lương giờ × (hệ số ca − 1)
+                //   - Tiền ngày lễ      = giờ × lương giờ × hệ số ca × (hệ số lễ − 1)
+                $caBasePay = (int)round($caActual * $hourlyWage);
+                $caShiftCoefPay = (int)round($caActual * $hourlyWage * ($shiftMultiplier - 1.0));
+                $shiftCoefPay += $caShiftCoefPay;
+
                 $caHolidayPay = 0;
                 if ($isHoliday && $caActual > 0) {
                     $holidayHours += $caActual;
-                    $caHolidayPay = (int)round($caActual * $hourlyWage * $extraHolidayRate);
+                    $caHolidayPay = (int)round($caActual * $hourlyWage * $shiftMultiplier * $extraHolidayRate);
                     $holidayPay += $caHolidayPay;
                 }
 
-                $caBasePay = (int)round($caActual * $hourlyWage);
-                $caTotalPay = $caBasePay + $caHolidayPay;
+                $caTotalPay = $caBasePay + $caShiftCoefPay + $caHolidayPay;
 
                 $shiftDetails[] = [
                     'id'               => $pc->phan_cong_ca_id,
@@ -317,21 +338,25 @@ class BangLuongService
                     'holidayName'      => $holidayObj['name'] ?? null,
                     'holidayMultiplier'=> $holidayMultiplier,
                     'hourlyWage'       => $hourlyWage,
+                    'shiftMultiplier'  => $shiftMultiplier,
                     'basePay'          => $caBasePay,
+                    'shiftCoefPay'     => $caShiftCoefPay,
                     'holidayPay'       => $caHolidayPay,
                     'totalPay'         => $caTotalPay,
                     'status'           => $shiftStatus,
                 ];
             }
 
-            // Thưởng ca trực mở
-            $bonus = (int)($bonusByEmp->get($emp->nhan_vien_id, 0));
+            // Thưởng ca trực mở: chỉ tính các ca trực mở nhân viên đã làm xong (có chấm công đủ giờ vào + giờ ra)
+            $bonus = (int)$claimsByEmp->get($emp->nhan_vien_id, collect())
+                ->filter(fn($c) => isset($completedShiftKeys[Carbon::parse($c->ngay_lam)->format('Y-m-d') . '|' . $c->ca_mau_id]))
+                ->sum('tien_thuong');
 
             // Lương thường = Giờ thực tế * Lương giờ hợp đồng
             $basePay = (int)round($actualHours * $hourlyWage);
 
-            // Tổng lương = Lương thường + Tiền ngày lễ + Thưởng ca trực mở
-            $totalSalary = $basePay + $holidayPay + $bonus;
+            // Tổng lương = Lương thường + Phụ trội hệ số ca + Tiền ngày lễ + Thưởng ca trực mở
+            $totalSalary = $basePay + $shiftCoefPay + $holidayPay + $bonus;
 
             // Chỉ thêm vào bảng lương nếu có giờ làm hoặc có phân công ca hoặc có thưởng
             if ($empShiftCount > 0 || $actualHours > 0 || $bonus > 0) {
@@ -339,6 +364,7 @@ class BangLuongService
                 $totals['actualHours'] += $actualHours;
                 $totals['holidayHours'] += $holidayHours;
                 $totals['basePay'] += $basePay;
+                $totals['shiftCoefPay'] += $shiftCoefPay;
                 $totals['holidayPay'] += $holidayPay;
                 $totals['openShiftBonus'] += $bonus;
                 $totals['total'] += $totalSalary;
@@ -357,6 +383,7 @@ class BangLuongService
                     'actualHours'     => round($actualHours, 2),
                     'holidayHours'    => round($holidayHours, 2),
                     'basePay'         => $basePay,
+                    'shiftCoefPay'    => $shiftCoefPay,
                     'holidayPay'      => $holidayPay,
                     'openShiftBonus'  => $bonus,
                     'total'           => $totalSalary,
@@ -561,6 +588,7 @@ class BangLuongService
                 'actualHours'    => 0,
                 'holidayHours'   => 0,
                 'basePay'        => 0,
+                'shiftCoefPay'   => 0,
                 'holidayPay'     => 0,
                 'openShiftBonus' => 0,
                 'total'          => 0,
@@ -586,9 +614,10 @@ class BangLuongService
             'totalHours'     => $empRow['actualHours'],
             'holidayHours'   => $empRow['holidayHours'],
             'basePay'        => $empRow['basePay'],
+            'shiftCoefPay'   => $empRow['shiftCoefPay'] ?? 0,
             'holidayPay'     => $empRow['holidayPay'],
             'openShiftBonus' => $empRow['openShiftBonus'],
-            'totalSalary'    => $empRow['basePay'] + $empRow['holidayPay'],
+            'totalSalary'    => $empRow['basePay'] + ($empRow['shiftCoefPay'] ?? 0) + $empRow['holidayPay'],
             'netPay'         => $empRow['total'],
             'isLocked'       => $payroll['isLocked'],
         ];

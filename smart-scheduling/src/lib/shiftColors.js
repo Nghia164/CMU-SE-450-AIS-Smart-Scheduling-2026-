@@ -40,6 +40,19 @@ export const SHIFT_COLORS = {
     badgeText: "#27276B",
     rowHeaderBg: "#F7F7FD",
   },
+  // Ca đêm / ca khuya (qua nửa đêm): màu riêng, không gộp với ca tối
+  night: {
+    code: "night",
+    name: "Đêm",
+    shiftName: "Ca Đêm",
+    bg: "#F1ECFA",
+    border: "#7C4DCC",
+    text: "#3B1F6E",
+    dot: "#7C4DCC",
+    badgeBg: "#E7DEF7",
+    badgeText: "#3B1F6E",
+    rowHeaderBg: "#F9F6FD",
+  },
 };
 
 export const NEXT_SHIFT_BAR = {
@@ -130,7 +143,10 @@ export function getShiftColors(shift, customShifts = []) {
   if (raw.includes("chiều") || raw.includes("chieu") || raw.includes("afternoon") || raw.includes("shift_2")) {
     return SHIFT_COLORS.afternoon;
   }
-  if (raw.includes("tối") || raw.includes("toi") || raw.includes("evening") || raw.includes("night") || raw.includes("shift_3")) {
+  if (raw.includes("đêm") || raw.includes("night") || raw.includes("khuya")) {
+    return SHIFT_COLORS.night;
+  }
+  if (raw.includes("tối") || raw.includes("toi") || raw.includes("evening") || raw.includes("shift_3")) {
     return SHIFT_COLORS.evening;
   }
   if (raw.includes("nghỉ") || raw.includes("nghi") || raw.includes("leave")) {

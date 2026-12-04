@@ -162,6 +162,20 @@ export default function PayrollPage() {
             ),
           },
           {
+            key: "shiftCoef",
+            icon: <Icon d={I.clock} />,
+            dot: "#0891b2",
+            label: "Phụ trội hệ số ca",
+            value: formatMoney(totals.shiftCoefPay || 0),
+            note: `${share(totals.shiftCoefPay || 0)}% tổng quỹ`,
+            footer: (
+              <>
+                <span className="whitespace-nowrap">Tỷ trọng:</span>
+                <span className="font-semibold text-cyan-700 tabular-nums whitespace-nowrap">{share(totals.shiftCoefPay || 0)}% tổng quỹ</span>
+              </>
+            ),
+          },
+          {
             key: "holiday",
             icon: <Icon d={I.calendar} />,
             dot: "#d97706",
@@ -438,6 +452,7 @@ export default function PayrollPage() {
           <div className="rounded-lg bg-slate-50 p-3 text-[13px] border border-slate-200 space-y-1">
             <div>• Tổng nhân viên: <strong>{totals.employeeCount} người</strong></div>
             <div>• Tổng giờ thực tế: <strong>{fmtHours(totals.actualHours)} giờ</strong></div>
+            <div>• Tổng phụ trội hệ số ca: <strong>{formatMoney(totals.shiftCoefPay || 0)}</strong></div>
             <div>• Tổng tiền ngày lễ: <strong>{formatMoney(totals.holidayPay)}</strong></div>
             <div>• Tổng thưởng ca mở: <strong>{formatMoney(totals.openShiftBonus)}</strong></div>
             <div>• Tổng chi phí lương: <strong>{formatMoney(totals.total)}</strong></div>

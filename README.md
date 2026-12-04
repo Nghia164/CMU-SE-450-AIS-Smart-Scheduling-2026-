@@ -14,7 +14,7 @@ Hệ thống xếp lịch và quản lý ca làm việc cho cửa hàng bán l�
 2. [Tính năng](#tính-năng)
 3. [Yêu cầu môi trường](#yêu-cầu-môi-trường)
 4. [Cài đặt](#cài-đặt)
-5. [Chạy hệ thống](#chạy-hệ-thống)
+5. [Chạy hệ thống](#chạy-hệ-thống) (chạy nhanh, Docker, đưa lên Firebase)
 6. [Cấu hình (.env)](#cấu-hình-env)
 7. [Email, queue và AI](#email-queue-và-ai)
 8. [Bảo mật và phiên đăng nhập](#bảo-mật-và-phiên-đăng-nhập)
@@ -59,11 +59,11 @@ Nguyên tắc: **mô hình AI không bao giờ đọc database**. Backend tự t
 - **Tổng quan**: giờ làm, chi phí lương, tỷ lệ đi trễ / vắng, lấp đầy ca, ca thiếu người, lịch tuần.
 - **Ca & ràng buộc**: ca mẫu, danh mục vai trò, ràng buộc xếp lịch, cấu hình chung (hạn chốt đăng ký giờ rảnh, ân hạn chấm công, ngày lễ và hệ số lương).
 - **Tạo lịch tự động**: nhu cầu nhân sự theo từng ca và **từng vai trò** (vai trò mới thêm tự xuất hiện), chạy OR-Tools, chỉnh tay, công bố lịch.
-- **Khả năng làm việc**, **Đổi ca**, **Ca trực mở** (chặn tạo trùng, mở từ ca thiếu hoặc từ đơn nghỉ).
+- **Khả năng làm việc**, **Đổi ca**, **Ca trực mở** (chặn tạo trùng, mở từ ca thiếu hoặc từ đơn nghỉ; **khóa lạc quan** bằng cột `version`, ghi đè dữ liệu cũ bị từ chối với HTTP 409; chỉ duyệt hoặc từ chối được đăng ký đang chờ).
 - **Đơn xin nghỉ**: duyệt / từ chối, tạo đơn hộ nhân viên, nút "Gợi ý người thay bằng AI".
 - **Quản lý nhân viên**: hồ sơ, ảnh đại diện, cấp tài khoản, đặt lại mật khẩu (gửi qua email). Ngày sinh hợp lệ từ 15 đến 120 tuổi.
 - **Chấm công & Giờ làm**, **Tính lương** (giờ thường, ngày lễ, thưởng ca mở, chốt kỳ), **Báo cáo** (xuất Excel).
-- **Trợ lý AI**: hỏi tự do về lịch, nhân sự, nghỉ phép, chấm công; AI tự chọn công cụ dữ liệu cần dùng.
+- **Trợ lý AI**: hỏi tự do về lịch, nhân sự, nghỉ phép, chấm công; AI tự chọn công cụ dữ liệu cần dùng; hỏi được cả số liệu quá khứ ("tuần trước nữa", "tháng 9", so sánh hai kỳ).
 - **Hồ sơ cá nhân**, **Thông báo** (cài đặt email riêng cho quản lý), tìm kiếm trong trang kiểu Ctrl+F.
 
 ### Nhân viên
@@ -147,6 +147,55 @@ VITE_API_URL=http://localhost:8000/api
 ---
 
 ## Chạy hệ thống
+
+Có ba cách, tùy mục đích:
+
+| Cách | Địa chỉ | Dữ liệu | Cần gì |
+|---|---|---|---|
+| Chạy nhanh trên Windows | http://localhost:5173 | MySQL trên máy | Đã làm xong phần [Cài đặt](#cài-đặt) |
+| Docker | http://localhost:8080 | Bộ dữ liệu kiểm thử, tách riêng | Docker Desktop |
+| Firebase + đường hầm | `https://<project-id>.web.app` | Như Docker | Docker, Firebase CLI, `cloudflared` |
+
+### Chạy nhanh trên Windows
+
+Bật MySQL, rồi bấm đúp [chay-demo.cmd](chay-demo.cmd) (PowerShell: `.\chay-demo.cmd`). Script mở backend, dịch vụ xếp lịch, dịch vụ AI và giao diện, mỗi dịch vụ một cửa sổ; đóng cửa sổ để tắt.
+
+- `chay-demo.cmd` chạy cả queue worker. Nếu `.env` đang `MAIL_MAILER=smtp` thì **email thật được gửi**, kể cả thư đang chờ trong bảng `jobs`.
+- `chay-demo.cmd khong-queue` không chạy queue worker: email nằm chờ trong bảng `jobs`.
+
+Script dùng đường dẫn `C:\php83\php.exe` (qua `serve-multi.mjs`) và `scheduling-service\venv`.
+
+### Chạy bằng Docker
+
+```powershell
+docker compose up -d --build     # http://localhost:8080
+docker compose down              # tắt, giữ dữ liệu
+docker compose down -v           # tắt và XÓA dữ liệu trong Docker
+```
+
+Database nằm trong Docker, nạp từ `Be_tao_lich/database/smart_scheduling_test_full.sql` ("hôm nay" của bộ dữ liệu là 25/11/2026). Email chỉ ghi log. Khóa Gemini đọc từ `ai-service/.env` lúc chạy, không đóng vào image.
+
+### Đưa lên Firebase Hosting (demo công khai)
+
+Chỉ **giao diện** nằm trên Firebase; backend là bản Docker trên máy bạn, mở qua đường hầm Cloudflare. Máy phải bật thì người khác mới đăng nhập được.
+
+```powershell
+npm install -g firebase-tools; firebase login      # làm một lần
+docker compose up -d
+powershell -ExecutionPolicy Bypass -File .\scripts\dua-len-firebase.ps1 -Project <project-id>
+```
+
+**Đổi mật khẩu mặc định trước khi công khai** (chỉ dùng chữ không dấu, số và `@`):
+
+```powershell
+docker compose exec backend php artisan tinker --execute="DB::table('tai_khoans')->update(['mat_khau'=>Hash::make('MatKhauCuaBan')]);"
+```
+
+- Link backend đổi sau mỗi lần chạy script, nên khởi động lại máy thì chạy lại.
+- Đóng đường hầm: `Stop-Process -Name cloudflared`.
+- Không đưa dữ liệu nhân viên thật lên bản công khai.
+
+### Chạy thủ công từng dịch vụ
 
 Mở **mỗi lệnh ở một cửa sổ riêng**:
 
@@ -303,10 +352,13 @@ Vị trí cửa hàng và bán kính chấm công nằm trong bảng `rang_buoc`
 
 ## Kiểm thử
 
+> **Cảnh báo:** trước khi chạy test hoặc migration, kiểm tra đang trỏ tới database nào. `phpunit.xml` buộc test dùng SQLite trong bộ nhớ và file cấu hình cache riêng; **không bỏ các dòng này**, vì cấu hình đã cache có thể khiến test xóa database thật.
+
 ```powershell
-# Backend (cần PHP >= 8.2 và một database kiểm thử)
+# Backend (PHPUnit, SQLite trong bộ nhớ)
 cd Be_tao_lich
-php artisan test
+C:\php83\php.exe -d extension=pdo_sqlite -d extension=sqlite3 -d extension=gd -d extension=zip vendor\bin\phpunit
+C:\php83\php.exe -d extension=pdo_sqlite -d extension=sqlite3 vendor\bin\phpunit --filter OpenShift
 
 # Giao diện
 cd smart-scheduling
@@ -319,6 +371,8 @@ cd ai-service
 pip install -r requirements-dev.txt
 python -m pytest
 ```
+
+**Test API bằng Postman:** collection và environment nằm trong `postman/`. Collection **ghi dữ liệu**, chỉ chạy với backend trỏ vào bản sao database.
 
 Script SQL kiểm thử nằm trong `Be_tao_lich/database/sql/` (dữ liệu 2 tuần tới cho OR-Tools, đơn nghỉ và đổi ca, báo cáo và lương, dọn ca trực mở bị trùng).
 
@@ -341,9 +395,11 @@ Be_tao_lich/             Backend Laravel
 scheduling-service/      FastAPI + OR-Tools
 ai-service/              FastAPI + Gemini
 chatbot/                 chatbot độc lập (chưa nối vào hệ thống)
-docs/                    tài liệu (luồng chạy, báo cáo, phân tích, AI chatbot)
+postman/                 collection và environment test API
+docker-compose.yml       chạy cả hệ thống bằng Docker
+chay-demo.cmd            bật nhanh các dịch vụ trên Windows
 database/                dữ liệu mẫu (smart_scheduling_19_11.sql)
-scripts/                 script tiện ích, debug/ chứa script PHP kiểm tra DB
+scripts/                 script tiện ích (đưa lên Firebase, thử trên điện thoại), debug/ chứa script PHP kiểm tra DB
 ```
 
 ---

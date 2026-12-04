@@ -287,6 +287,26 @@ export async function adjustAttendance(phanCongCaId, payload = {}) {
 }
 
 /**
+ * [Manager] Đánh dấu lần check-in là gian lận -> ca tính là vắng (0 giờ, không lương, không thưởng ca mở).
+ * Endpoint: POST /api/manager/attendance/{phan_cong_ca_id}/fraud
+ */
+export async function markAttendanceFraud(phanCongCaId, reason) {
+  const res = await httpClient.post(`/manager/attendance/${phanCongCaId}/fraud`, { ly_do: reason ?? "" });
+  notifyAttendanceChange();
+  return res.data;
+}
+
+/**
+ * [Manager] Hủy đánh dấu gian lận, khôi phục giờ chấm công gốc.
+ * Endpoint: POST /api/manager/attendance/{phan_cong_ca_id}/fraud/cancel
+ */
+export async function cancelAttendanceFraud(phanCongCaId, reason = "") {
+  const res = await httpClient.post(`/manager/attendance/${phanCongCaId}/fraud/cancel`, { ly_do: reason });
+  notifyAttendanceChange();
+  return res.data;
+}
+
+/**
  * [Manager] Lấy lịch sử các lần chỉnh sửa chấm công của một ca.
  * Endpoint: GET /api/manager/attendance/{phan_cong_ca_id}/history
  */

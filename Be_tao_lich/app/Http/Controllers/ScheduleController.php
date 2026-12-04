@@ -377,19 +377,10 @@ class ScheduleController extends Controller
                 ->orderBy('gio_bat_dau', 'asc')
                 ->get()
                 ->map(function ($s) {
-                    $code = 'morning';
-                    $shortName = 'Sáng';
-                    $color = 'blue';
-
-                    if (stripos($s->ten_ca, 'chiều') !== false) {
-                        $code = 'afternoon';
-                        $shortName = 'Chiều';
-                        $color = 'amber';
-                    } elseif (stripos($s->ten_ca, 'tối') !== false) {
-                        $code = 'evening';
-                        $shortName = 'Tối';
-                        $color = 'indigo';
-                    }
+                    // Mã ca không trùng nhau (ca đêm có mã riêng, không bị gộp với ca sáng)
+                    $code = \App\Support\MaCa::cua((int) $s->ca_mau_id, $s->ten_ca, $s->gio_bat_dau);
+                    $shortName = \App\Support\MaCa::nhanNgan($code, $s->ten_ca);
+                    $color = \App\Support\MaCa::mau($code);
 
                     return [
                         'id'         => $s->ca_mau_id,
@@ -625,10 +616,9 @@ class ScheduleController extends Controller
                     if (!$shiftId) {
                         // Khớp theo code / tên ca
                         $code = $dItem['id'] ?? '';
-                        foreach ($shifts as $s) {
-                            if ($code === 'morning' && stripos($s->ten_ca, 'sáng') !== false) $shiftId = $s->ca_mau_id;
-                            elseif ($code === 'afternoon' && stripos($s->ten_ca, 'chiều') !== false) $shiftId = $s->ca_mau_id;
-                            elseif ($code === 'evening' && stripos($s->ten_ca, 'tối') !== false) $shiftId = $s->ca_mau_id;
+                        $timThay = array_search($code, \App\Support\MaCa::bang(), true);
+                        if ($timThay !== false) {
+                            $shiftId = $timThay;
                         }
                     }
 

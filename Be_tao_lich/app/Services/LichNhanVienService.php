@@ -136,13 +136,7 @@ class LichNhanVienService
             if ($eMin <= $sMin) $eMin += 1440;
             $durH = round(($eMin - $sMin) / 60.0, 1);
 
-            $cCode = 'morning';
-            $sH = $cm ? (int)substr($cm->gio_bat_dau, 0, 2) : 6;
-            if ($cm && (stripos($cm->ten_ca, 'chiều') !== false || ($sH >= 12 && $sH < 17))) {
-                $cCode = 'afternoon';
-            } elseif ($cm && (stripos($cm->ten_ca, 'tối') !== false || $sH >= 17)) {
-                $cCode = 'evening';
-            }
+            $cCode = \App\Support\MaCa::cua($cm ? (int) $cm->ca_mau_id : null, $cm?->ten_ca, $cm?->gio_bat_dau);
 
             $ngayLam = Carbon::parse($pc->ngay_lam);
             $dayDiff = $mon->diffInDays($ngayLam);
@@ -275,13 +269,7 @@ class LichNhanVienService
 
                 $shiftInfo = [];
                 if ($cm) {
-                    $sH = (int) substr($cm->gio_bat_dau, 0, 2);
-                    $code = 'morning';
-                    if (stripos($cm->ten_ca, 'chiều') !== false || ($sH >= 12 && $sH < 17)) {
-                        $code = 'afternoon';
-                    } elseif (stripos($cm->ten_ca, 'tối') !== false || $sH >= 17) {
-                        $code = 'evening';
-                    }
+                    $code = \App\Support\MaCa::cua((int) $cm->ca_mau_id, $cm->ten_ca, $cm->gio_bat_dau);
                     $shiftInfo = [
                         'shiftId'         => $code,
                         'code'            => $code,
@@ -359,13 +347,7 @@ class LichNhanVienService
             if ($eMin <= $sMin) $eMin += 1440;
             $durH = round(($eMin - $sMin) / 60.0, 1);
 
-            $cCode = 'morning';
-            $sH = (int)substr($cm->gio_bat_dau, 0, 2);
-            if (stripos($cm->ten_ca, 'chiều') !== false || ($sH >= 12 && $sH < 17)) {
-                $cCode = 'afternoon';
-            } elseif (stripos($cm->ten_ca, 'tối') !== false || $sH >= 17) {
-                $cCode = 'evening';
-            }
+            $cCode = \App\Support\MaCa::cua((int) $cm->ca_mau_id, $cm->ten_ca, $cm->gio_bat_dau);
 
             $shiftsConfig[] = [
                 'id'        => $cCode,

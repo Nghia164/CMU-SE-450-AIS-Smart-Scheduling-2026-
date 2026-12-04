@@ -144,8 +144,10 @@ export function validateHourlyWage(raw) {
   if (raw === null || raw === undefined || String(raw).trim() === "") {
     return { valid: false, error: "Vui lòng nhập mức lương theo giờ.", value: 0 };
   }
-  const trimmed = String(raw).trim().replace(/[,.]/g, "");
-  const num = Number(trimmed);
+  const trimmed = String(raw).trim();
+  // Chỉ bỏ dấu phân tách hàng nghìn đúng mẫu (30.000 / 30,000); "25.5" là số lẻ, không phải 255
+  const cleaned = /^\d{1,3}([.,]\d{3})+$/.test(trimmed) ? trimmed.replace(/[,.]/g, "") : trimmed;
+  const num = Number(cleaned);
   if (!Number.isFinite(num) || !Number.isInteger(num) || num <= 0) {
     return { valid: false, error: "Mức lương theo giờ phải là số nguyên dương (> 0 VNĐ).", value: num };
   }
@@ -164,8 +166,10 @@ export function validateBonus(raw) {
   if (raw === null || raw === undefined || String(raw).trim() === "") {
     return { valid: true, error: "", value: 0 };
   }
-  const trimmed = String(raw).trim().replace(/[,.]/g, "");
-  const num = Number(trimmed);
+  const trimmed = String(raw).trim();
+  // Chỉ bỏ dấu phân tách hàng nghìn đúng mẫu (30.000 / 30,000); "25.5" là số lẻ, không phải 255
+  const cleaned = /^\d{1,3}([.,]\d{3})+$/.test(trimmed) ? trimmed.replace(/[,.]/g, "") : trimmed;
+  const num = Number(cleaned);
   if (!Number.isFinite(num) || !Number.isInteger(num) || num < 0) {
     return { valid: false, error: "Tiền thưởng phải là số nguyên không âm (≥ 0 VNĐ).", value: num };
   }
@@ -212,13 +216,17 @@ export function validateNote(raw, { required = false, maxLength = 200, label = "
   return { valid: true, error: "", value: trimmed };
 }
 
-// 9. KIỂM TRA LÝ DO NGHỈ PHÉP (Tối đa 200 ký tự)
-export function isValidLeaveReason(raw, { required = true, maxLength = 200 } = {}) {
-  return isValidNote(raw, { required, maxLength });
+// 9. KIỂM TRA LÝ DO NGHỈ PHÉP (Tối thiểu 5, tối đa 200 ký tự – khớp kiểm tra ở backend)
+export function isValidLeaveReason(raw, { required = true, minLength = 5, maxLength = 200 } = {}) {
+  return validateLeaveReason(raw, { required, minLength, maxLength }).valid;
 }
 
-export function validateLeaveReason(raw, { required = true, maxLength = 200 } = {}) {
-  return validateNote(raw, { required, maxLength, label: "Lý do nghỉ phép" });
+export function validateLeaveReason(raw, { required = true, minLength = 5, maxLength = 200 } = {}) {
+  const res = validateNote(raw, { required, maxLength, label: "Lý do nghỉ phép" });
+  if (res.valid && res.value && res.value.length < minLength) {
+    return { valid: false, error: `Lý do nghỉ phép phải có tối thiểu ${minLength} ký tự.`, value: res.value };
+  }
+  return res;
 }
 
 // 10. KIỂM TRA NGÀY (Không nằm trong quá khứ nếu canBePast = false)

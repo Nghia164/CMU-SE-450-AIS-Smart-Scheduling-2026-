@@ -358,7 +358,8 @@ class ChamCongService
      */
     private function xacDinhTrangThaiAnh(?ChamCong $cc): string
     {
-        if (!$cc || empty($cc->gio_vao)) {
+        // Bản ghi bị đánh dấu gian lận đã cất giờ vào sang gio_vao_goc nhưng vẫn giữ ảnh làm bằng chứng
+        if (!$cc || (empty($cc->gio_vao) && !$cc->gian_lan)) {
             return 'none';
         }
         $disk = (string)config('chamcong.photo_disk', 'local');
@@ -614,6 +615,11 @@ class ChamCongService
             return array_merge($base, ['status' => 'On-Leave']);
         }
 
+        // Quản lý đã đánh dấu check-in gian lận -> ca tính là VẮNG (0 giờ) bất kể thời điểm
+        if ($cc && $cc->gian_lan) {
+            return array_merge($base, ['status' => 'Absent']);
+        }
+
         $hasIn = $cc && !empty($cc->gio_vao);
         $hasOut = $cc && !empty($cc->gio_ra);
 
@@ -754,6 +760,14 @@ class ChamCongService
             'photo_status'          => $photoStatus,
             'has_photo'             => $hasPhoto,
             'photo_url'             => $hasPhoto ? "/manager/attendance/{$pc->phan_cong_ca_id}/photo" : null,
+            'gian_lan'              => (bool)($cc?->gian_lan),
+            'ly_do_gian_lan'        => $cc?->ly_do_gian_lan,
+            'thoi_gian_danh_dau_gian_lan' => $cc && $cc->thoi_gian_danh_dau_gian_lan
+                ? Carbon::parse($cc->thoi_gian_danh_dau_gian_lan, self::TZ)->format('d/m/Y H:i')
+                : null,
+            // Giờ vào/ra gốc nhân viên đã chấm (trước khi bị đánh dấu gian lận)
+            'fraudCheckIn'          => $cc && $cc->gio_vao_goc ? Carbon::parse($cc->gio_vao_goc, self::TZ)->format('H:i') : null,
+            'fraudCheckOut'         => $cc && $cc->gio_ra_goc ? Carbon::parse($cc->gio_ra_goc, self::TZ)->format('H:i') : null,
             'khoang_cach_vao'       => $cc?->khoang_cach_vao,
             'khoang_cach_ra'        => $cc?->khoang_cach_ra,
             'do_chinh_xac_vao'      => $cc?->do_chinh_xac_vao,
@@ -927,6 +941,9 @@ class ChamCongService
         }
 
         $existing = ChamCong::where('phan_cong_ca_id', $pc->phan_cong_ca_id)->first();
+        if ($existing && $existing->gian_lan) {
+            return ['ok' => false, 'status' => 422, 'message' => 'Lần check-in của ca này đã bị Quản lý đánh dấu không hợp lệ (ca tính là vắng). Vui lòng liên hệ Quản lý.'];
+        }
         if ($existing && !empty($existing->gio_vao)) {
             return ['ok' => false, 'status' => 422, 'message' => 'Bạn đã check-in cho ca làm việc này rồi.'];
         }
@@ -1037,6 +1054,9 @@ class ChamCongService
         }
 
         $cc = ChamCong::where('phan_cong_ca_id', $pc->phan_cong_ca_id)->first();
+        if ($cc && $cc->gian_lan) {
+            return ['ok' => false, 'status' => 422, 'message' => 'Lần check-in của ca này đã bị Quản lý đánh dấu không hợp lệ (ca tính là vắng). Vui lòng liên hệ Quản lý.'];
+        }
         if (!$cc || empty($cc->gio_vao)) {
             return ['ok' => false, 'status' => 422, 'message' => 'Bạn phải check-in trước khi thực hiện check-out.'];
         }
@@ -1340,6 +1360,10 @@ class ChamCongService
             return ['ok' => false, 'status' => 422, 'message' => 'Bản ghi thuộc kỳ lương đã chốt, không thể điều chỉnh.'];
         }
 
+        if (ChamCong::where('phan_cong_ca_id', $pc->phan_cong_ca_id)->where('gian_lan', true)->exists()) {
+            return ['ok' => false, 'status' => 422, 'message' => 'Ca này đang bị đánh dấu check-in gian lận. Hãy hủy đánh dấu trước khi điều chỉnh giờ.'];
+        }
+
         $lyDo = trim((string)($input['ly_do'] ?? $input['reason'] ?? ''));
         if ($lyDo === '') {
             return ['ok' => false, 'status' => 422, 'message' => 'Vui lòng nhập lý do điều chỉnh chấm công.'];
@@ -1432,6 +1456,185 @@ class ChamCongService
     }
 
     /**
+     * [Manager] Đánh dấu lần check-in là gian lận (ảnh không hợp lệ, nhờ người chấm hộ...) -> ca tính là VẮNG.
+     * Giờ vào/ra gốc được cất sang gio_vao_goc/gio_ra_goc, giờ vào/ra chính bị xóa nên mọi nơi tính giờ/lương
+     * (bảng lương, giờ làm, dashboard, báo cáo) đều coi ca này là 0 giờ. Ảnh check-in được giữ làm bằng chứng.
+     */
+    public function danhDauGianLan(TaiKhoan $manager, int $phanCongCaId, array $input): array
+    {
+        $pc = PhanCongCa::with(['caMau', 'lichLamViec', 'nhanVien.roleTag'])->find($phanCongCaId);
+        if (!$pc) {
+            return ['ok' => false, 'status' => 404, 'message' => 'Không tìm thấy ca phân công.'];
+        }
+        if (\App\Services\BangLuongService::ngayThuocKyDaChot($pc->ngay_lam)) {
+            return ['ok' => false, 'status' => 422, 'message' => 'Ca thuộc kỳ lương đã chốt, không thể đánh dấu gian lận.'];
+        }
+
+        $lyDo = trim((string)($input['ly_do'] ?? $input['reason'] ?? ''));
+        if (mb_strlen($lyDo) < 5) {
+            return ['ok' => false, 'status' => 422, 'message' => 'Vui lòng nhập lý do đánh dấu gian lận (tối thiểu 5 ký tự).'];
+        }
+        if (mb_strlen($lyDo) > 500) {
+            return ['ok' => false, 'status' => 422, 'message' => 'Lý do không được vượt quá 500 ký tự.'];
+        }
+
+        $now = $this->gioHienTai();
+        $cfg = $this->layCauHinhChamCong();
+
+        $result = DB::transaction(function () use ($pc, $manager, $lyDo, $now) {
+            $cc = ChamCong::where('phan_cong_ca_id', $pc->phan_cong_ca_id)->lockForUpdate()->first();
+            if ($cc && $cc->gian_lan) {
+                return ['ok' => false, 'status' => 422, 'message' => 'Ca này đã được đánh dấu gian lận trước đó.'];
+            }
+            if (!$cc || empty($cc->gio_vao)) {
+                return ['ok' => false, 'status' => 422, 'message' => 'Ca này chưa có lần check-in nào để đánh dấu.'];
+            }
+
+            $gioVaoCu = $cc->gio_vao;
+            $gioRaCu = $cc->gio_ra;
+
+            $cc->gio_vao_goc = $gioVaoCu;
+            $cc->gio_ra_goc = $gioRaCu;
+            $cc->trang_thai_goc = $cc->trang_thai;
+            $cc->gio_vao = null;
+            $cc->gio_ra = null;
+            $cc->trang_thai = 'Absent';
+            $cc->gian_lan = true;
+            $cc->ly_do_gian_lan = $lyDo;
+            $cc->nguoi_danh_dau_gian_lan_id = $manager->tai_khoan_id;
+            $cc->thoi_gian_danh_dau_gian_lan = $now->format('Y-m-d H:i:s');
+            $cc->save();
+
+            ChamCongDieuChinh::create([
+                'cham_cong_id'    => $cc->cham_cong_id,
+                'phan_cong_ca_id' => $pc->phan_cong_ca_id,
+                'nguoi_chinh_id'  => $manager->tai_khoan_id,
+                'gio_vao_cu'      => $gioVaoCu,
+                'gio_ra_cu'       => $gioRaCu,
+                'gio_vao_moi'     => null,
+                'gio_ra_moi'      => null,
+                'ly_do'           => 'Đánh dấu check-in gian lận, tính là vắng: ' . $lyDo,
+                'thoi_diem_chinh' => $now->format('Y-m-d H:i:s'),
+            ]);
+
+            return ['ok' => true, 'cc' => $cc];
+        });
+
+        if (!$result['ok']) {
+            return $result;
+        }
+
+        try {
+            ThongBaoService::guiChoNhanVien(
+                [$pc->nhan_vien_id],
+                'Ca làm việc bị tính là vắng',
+                'Quản lý đã xác định lần check-in ca ngày ' . Carbon::parse($pc->ngay_lam)->format('d/m/Y')
+                    . ' không hợp lệ nên ca này được tính là vắng. Lý do: ' . $lyDo,
+                'attendance',
+                '/employees/attendance'
+            );
+        } catch (\Throwable $e) {
+            Log::warning('Không gửi được thông báo đánh dấu gian lận: ' . $e->getMessage());
+        }
+
+        return [
+            'ok'      => true,
+            'status'  => 200,
+            'message' => 'Đã đánh dấu check-in gian lận. Ca này được tính là vắng.',
+            'row'     => $this->dongSauKhiCapNhat($pc, $result['cc'], $cfg, $now),
+        ];
+    }
+
+    /**
+     * [Manager] Hủy đánh dấu gian lận: khôi phục giờ vào/ra gốc.
+     */
+    public function huyDanhDauGianLan(TaiKhoan $manager, int $phanCongCaId, array $input): array
+    {
+        $pc = PhanCongCa::with(['caMau', 'lichLamViec', 'nhanVien.roleTag'])->find($phanCongCaId);
+        if (!$pc) {
+            return ['ok' => false, 'status' => 404, 'message' => 'Không tìm thấy ca phân công.'];
+        }
+        if (\App\Services\BangLuongService::ngayThuocKyDaChot($pc->ngay_lam)) {
+            return ['ok' => false, 'status' => 422, 'message' => 'Ca thuộc kỳ lương đã chốt, không thể hủy đánh dấu.'];
+        }
+
+        $lyDo = trim((string)($input['ly_do'] ?? $input['reason'] ?? ''));
+        $now = $this->gioHienTai();
+        $cfg = $this->layCauHinhChamCong();
+
+        $result = DB::transaction(function () use ($pc, $manager, $lyDo, $now, $cfg) {
+            $cc = ChamCong::where('phan_cong_ca_id', $pc->phan_cong_ca_id)->lockForUpdate()->first();
+            if (!$cc || !$cc->gian_lan) {
+                return ['ok' => false, 'status' => 422, 'message' => 'Ca này không ở trạng thái bị đánh dấu gian lận.'];
+            }
+
+            $cc->gio_vao = $cc->gio_vao_goc;
+            $cc->gio_ra = $cc->gio_ra_goc;
+            $cc->gian_lan = false;
+            $cc->ly_do_gian_lan = null;
+            $cc->nguoi_danh_dau_gian_lan_id = null;
+            $cc->thoi_gian_danh_dau_gian_lan = null;
+            $cc->gio_vao_goc = null;
+            $cc->gio_ra_goc = null;
+            $cc->trang_thai_goc = null;
+            $cc->trang_thai = $this->doiSoatTrangThai($pc, $cc, $cfg, $now, false)['status'];
+            $cc->save();
+
+            ChamCongDieuChinh::create([
+                'cham_cong_id'    => $cc->cham_cong_id,
+                'phan_cong_ca_id' => $pc->phan_cong_ca_id,
+                'nguoi_chinh_id'  => $manager->tai_khoan_id,
+                'gio_vao_cu'      => null,
+                'gio_ra_cu'       => null,
+                'gio_vao_moi'     => $cc->gio_vao,
+                'gio_ra_moi'      => $cc->gio_ra,
+                'ly_do'           => 'Hủy đánh dấu gian lận, khôi phục giờ chấm công gốc' . ($lyDo !== '' ? ': ' . $lyDo : '.'),
+                'thoi_diem_chinh' => $now->format('Y-m-d H:i:s'),
+            ]);
+
+            return ['ok' => true, 'cc' => $cc];
+        });
+
+        if (!$result['ok']) {
+            return $result;
+        }
+
+        try {
+            ThongBaoService::guiChoNhanVien(
+                [$pc->nhan_vien_id],
+                'Chấm công của bạn đã được khôi phục',
+                'Quản lý đã hủy đánh dấu vắng cho ca ngày ' . Carbon::parse($pc->ngay_lam)->format('d/m/Y')
+                    . '; giờ chấm công gốc được khôi phục.',
+                'attendance',
+                '/employees/attendance'
+            );
+        } catch (\Throwable $e) {
+            Log::warning('Không gửi được thông báo hủy đánh dấu gian lận: ' . $e->getMessage());
+        }
+
+        return [
+            'ok'      => true,
+            'status'  => 200,
+            'message' => 'Đã hủy đánh dấu gian lận và khôi phục giờ chấm công gốc.',
+            'row'     => $this->dongSauKhiCapNhat($pc, $result['cc'], $cfg, $now),
+        ];
+    }
+
+    /** Dòng đối soát mới nhất của 1 ca sau khi cập nhật (dùng chung cho đánh dấu/hủy gian lận). */
+    private function dongSauKhiCapNhat(PhanCongCa $pc, ChamCong $cc, array $cfg, Carbon $now): array
+    {
+        $ngayIso = substr((string)$pc->ngay_lam, 0, 10);
+        $dcs = ChamCongDieuChinh::with(['nguoiChinh.nhanVien'])
+            ->where('phan_cong_ca_id', $pc->phan_cong_ca_id)
+            ->get();
+        $leaveMap = $this->layDanhSachNghiPhep([$pc->nhan_vien_id], $ngayIso, $ngayIso);
+        $onLeave = !empty($leaveMap[$pc->nhan_vien_id . '_' . $ngayIso]);
+        $audit = $this->doiSoatTrangThai($pc, $cc, $cfg, $now, $onLeave);
+
+        return $this->formatBanGhiChamCong($pc, $cc, $audit, $dcs);
+    }
+
+    /**
      * [Manager] Xem lịch sử các lần chỉnh sửa chấm công của một ca phân công.
      */
     public function layLichSuDieuChinh(int $phanCongCaId): array
@@ -1459,7 +1662,7 @@ class ChamCongService
     public function layAnhCheckIn(int $phanCongCaId): array
     {
         $cc = ChamCong::where('phan_cong_ca_id', $phanCongCaId)->first();
-        if (!$cc || empty($cc->gio_vao)) {
+        if (!$cc || (empty($cc->gio_vao) && !$cc->gian_lan)) {
             return [
                 'ok'      => false,
                 'status'  => 404,

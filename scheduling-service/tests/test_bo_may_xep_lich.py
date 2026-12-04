@@ -339,5 +339,17 @@ class TestBoMayXepLich(unittest.TestCase):
         self.assertEqual(set(assigned_ids), {1, 2})
 
 
+    def test_ca_dem_khong_noi_ca_sang_hom_sau(self):
+        """Ca đêm 22:00-06:00 kết thúc sáng hôm sau: không được xếp tiếp ca sáng 06:00 hôm đó (nghỉ 0 giờ)"""
+        from bo_may_xep_lich import KiemTraDuLieu
+        dem = CaMauDauVao(id=4, code="night", name="đêm", start_time="22:00:00", end_time="06:00:00")
+        sang = CaMauDauVao(id=1, code="morning", name="Ca sáng", start_time="06:00:00", end_time="12:00:00")
+        self.assertTrue(KiemTraDuLieu.kiemTraCaDemSangSom(dem, sang, 12.0))
+        # Ca tối 17-21 rồi ca sáng 06:00 hôm sau: nghỉ 9 giờ < 12 giờ -> vi phạm như trước
+        toi = CaMauDauVao(id=3, code="evening", name="Ca tối", start_time="17:00:00", end_time="21:00:00")
+        self.assertTrue(KiemTraDuLieu.kiemTraCaDemSangSom(toi, sang, 12.0))
+        # Ca sáng rồi ca sáng hôm sau: nghỉ 18 giờ -> hợp lệ
+        self.assertFalse(KiemTraDuLieu.kiemTraCaDemSangSom(sang, sang, 12.0))
+
 if __name__ == "__main__":
     unittest.main()

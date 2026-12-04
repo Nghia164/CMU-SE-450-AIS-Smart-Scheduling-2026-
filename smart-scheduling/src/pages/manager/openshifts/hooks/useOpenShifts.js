@@ -102,6 +102,8 @@ export function useOpenShifts() {
         message: err.business ? err.message : (err?.response?.data?.message || "Không thực hiện được, vui lòng thử lại."),
         type: "error",
       });
+      // Tải lại danh sách để có dữ liệu và phiên bản mới nhất (ví dụ khi bị xung đột 409)
+      getOpenShifts({ week: weekMonday }).then(setShifts).catch(() => {});
       return false;
     }
   };
