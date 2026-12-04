@@ -525,6 +525,7 @@ class BaoCaoService
                 'shiftCount' => $r['shiftCount'] ?? 0,
                 'actualHours' => $r['actualHours'] ?? 0.0,
                 'basePay' => (float)($r['basePay'] ?? 0),
+                'shiftCoefPay' => (float)($r['shiftCoefPay'] ?? 0),
                 'holidayPay' => (float)($r['holidayPay'] ?? 0),
                 'openShiftBonus' => (float)($r['openShiftBonus'] ?? 0),
                 'total' => (float)($r['total'] ?? 0),
@@ -536,6 +537,7 @@ class BaoCaoService
             'shiftCount' => array_sum(array_column($rows, 'shiftCount')),
             'actualHours' => round(array_sum(array_column($rows, 'actualHours')), 1),
             'basePay' => array_sum(array_column($rows, 'basePay')),
+            'shiftCoefPay' => array_sum(array_column($rows, 'shiftCoefPay')),
             'holidayPay' => array_sum(array_column($rows, 'holidayPay')),
             'openShiftBonus' => array_sum(array_column($rows, 'openShiftBonus')),
             'total' => array_sum(array_column($rows, 'total')),
@@ -555,6 +557,7 @@ class BaoCaoService
                 ['key' => 'shiftCount', 'label' => 'Số ca', 'align' => 'right', 'format' => 'number', 'width' => 10],
                 ['key' => 'actualHours', 'label' => 'Giờ thực tế', 'align' => 'right', 'format' => 'hours', 'width' => 14],
                 ['key' => 'basePay', 'label' => 'Lương giờ thường', 'align' => 'right', 'format' => 'money', 'width' => 18],
+                ['key' => 'shiftCoefPay', 'label' => 'Phụ trội hệ số ca', 'align' => 'right', 'format' => 'money', 'width' => 18],
                 ['key' => 'holidayPay', 'label' => 'Lương ngày lễ', 'align' => 'right', 'format' => 'money', 'width' => 16],
                 ['key' => 'openShiftBonus', 'label' => 'Thưởng ca mở', 'align' => 'right', 'format' => 'money', 'width' => 16],
                 ['key' => 'total', 'label' => 'Tổng thực nhận', 'align' => 'right', 'format' => 'money', 'width' => 20],
@@ -755,19 +758,19 @@ class BaoCaoService
         $s3 = $spreadsheet->createSheet();
         $s3->setTitle('Chi tiet chi phi luong');
 
-        $s3->mergeCells('A1:H1');
+        $s3->mergeCells('A1:I1');
         $s3->setCellValue('A1', 'CHI TIẾT CHI PHÍ LƯƠNG NHÂN VIÊN (' . strtoupper($periodLabel) . ')');
         $s3->getStyle('A1')->getFont()->setSize(13)->setBold(true)->getColor()->setARGB('FF1E293B');
         $s3->getRowDimension(1)->setRowHeight(28);
 
-        $payrollCols = ['Mã NV', 'Tên nhân viên', 'Vị trí công việc', 'Số ca làm', 'Lương giờ thường', 'Tiền ngày lễ', 'Thưởng ca mở', 'Tổng chi phí lương'];
+        $payrollCols = ['Mã NV', 'Tên nhân viên', 'Vị trí công việc', 'Số ca làm', 'Lương giờ thường', 'Phụ trội hệ số ca', 'Tiền ngày lễ', 'Thưởng ca mở', 'Tổng chi phí lương'];
         for ($i = 0; $i < count($payrollCols); $i++) {
             $colLetter = chr(ord('A') + $i);
             $s3->setCellValue($colLetter . '3', $payrollCols[$i]);
         }
-        $s3->getStyle('A3:H3')->getFont()->setBold(true)->getColor()->setARGB('FFFFFFFF');
-        $s3->getStyle('A3:H3')->getFill()->setFillType(Fill::FILL_SOLID)->getStartColor()->setARGB('FF0D9488');
-        $s3->getStyle('A3:H3')->getAlignment()->setHorizontal(Alignment::HORIZONTAL_CENTER);
+        $s3->getStyle('A3:I3')->getFont()->setBold(true)->getColor()->setARGB('FFFFFFFF');
+        $s3->getStyle('A3:I3')->getFill()->setFillType(Fill::FILL_SOLID)->getStartColor()->setARGB('FF0D9488');
+        $s3->getStyle('A3:I3')->getAlignment()->setHorizontal(Alignment::HORIZONTAL_CENTER);
 
         $rowIdx = 4;
         foreach ($payrollData['rows'] as $pr) {
@@ -776,12 +779,13 @@ class BaoCaoService
             $s3->setCellValue('C' . $rowIdx, $pr['roleTag']);
             $s3->setCellValue('D' . $rowIdx, $pr['shiftCount']);
             $s3->setCellValue('E' . $rowIdx, $pr['basePay']);
-            $s3->setCellValue('F' . $rowIdx, $pr['holidayPay']);
-            $s3->setCellValue('G' . $rowIdx, $pr['openShiftBonus']);
-            $s3->setCellValue('H' . $rowIdx, "=E{$rowIdx}+F{$rowIdx}+G{$rowIdx}");
+            $s3->setCellValue('F' . $rowIdx, $pr['shiftCoefPay'] ?? 0);
+            $s3->setCellValue('G' . $rowIdx, $pr['holidayPay']);
+            $s3->setCellValue('H' . $rowIdx, $pr['openShiftBonus']);
+            $s3->setCellValue('I' . $rowIdx, "=E{$rowIdx}+F{$rowIdx}+G{$rowIdx}+H{$rowIdx}");
 
             if ($rowIdx % 2 === 1) {
-                $s3->getStyle("A{$rowIdx}:H{$rowIdx}")->getFill()->setFillType(Fill::FILL_SOLID)->getStartColor()->setARGB('FFF0FDFA');
+                $s3->getStyle("A{$rowIdx}:I{$rowIdx}")->getFill()->setFillType(Fill::FILL_SOLID)->getStartColor()->setARGB('FFF0FDFA');
             }
             $rowIdx++;
         }
@@ -796,14 +800,15 @@ class BaoCaoService
         $s3->setCellValue('F' . $rowIdx, "=SUM(F4:F{$lastPayrollDataRow})");
         $s3->setCellValue('G' . $rowIdx, "=SUM(G4:G{$lastPayrollDataRow})");
         $s3->setCellValue('H' . $rowIdx, "=SUM(H4:H{$lastPayrollDataRow})");
+        $s3->setCellValue('I' . $rowIdx, "=SUM(I4:I{$lastPayrollDataRow})");
 
-        $s3->getStyle("A{$rowIdx}:H{$rowIdx}")->getFont()->setBold(true);
-        $s3->getStyle("A{$rowIdx}:H{$rowIdx}")->getFill()->setFillType(Fill::FILL_SOLID)->getStartColor()->setARGB('FFE2E8F0');
+        $s3->getStyle("A{$rowIdx}:I{$rowIdx}")->getFont()->setBold(true);
+        $s3->getStyle("A{$rowIdx}:I{$rowIdx}")->getFill()->setFillType(Fill::FILL_SOLID)->getStartColor()->setARGB('FFE2E8F0');
         $s3->getStyle("D4:D{$rowIdx}")->getNumberFormat()->setFormatCode('#,##0');
-        $s3->getStyle("E4:H{$rowIdx}")->getNumberFormat()->setFormatCode('#,##0 "VNĐ"');
-        $s3->getStyle("A3:H{$rowIdx}")->getBorders()->getAllBorders()->setBorderStyle(Border::BORDER_THIN)->getColor()->setARGB('FFCBD5E1');
+        $s3->getStyle("E4:I{$rowIdx}")->getNumberFormat()->setFormatCode('#,##0 "VNĐ"');
+        $s3->getStyle("A3:I{$rowIdx}")->getBorders()->getAllBorders()->setBorderStyle(Border::BORDER_THIN)->getColor()->setARGB('FFCBD5E1');
 
-        foreach (range('A', 'H') as $col) {
+        foreach (range('A', 'I') as $col) {
             $s3->getColumnDimension($col)->setAutoSize(true);
         }
 

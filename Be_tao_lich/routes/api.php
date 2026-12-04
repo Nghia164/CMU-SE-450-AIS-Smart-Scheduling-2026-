@@ -242,6 +242,7 @@ Route::middleware('auth:sanctum')->group(function () {
         Route::get('/role-tags', [CaMauController::class, 'getRoleTags']);
         Route::post('/role-tags', [CaMauController::class, 'storeRoleTag']);
         Route::put('/role-tags/{id?}', [CaMauController::class, 'updateRoleTag']);
+        Route::patch('/role-tags/{id}/status', [CaMauController::class, 'toggleRoleTag']);
         Route::delete('/role-tags/{id?}', [CaMauController::class, 'destroyRoleTag']);
 
         // --- E. TỔNG HỢP KHẢ NĂNG LÀM VIỆC (Manager) ---
@@ -266,6 +267,9 @@ Route::middleware('auth:sanctum')->group(function () {
         Route::post('/schedule/assignments', [XepLichController::class, 'themPhanCong']);
         Route::delete('/schedule/assignments/{id}', [XepLichController::class, 'xoaPhanCong']);
         Route::post('/schedule/confirm', [XepLichController::class, 'xacNhanLich']);
+        // Giải thích kết quả xếp lịch OR-Tools (vì sao đủ/thiếu, vì sao chọn A mà không chọn B)
+        Route::get('/schedule/explanations', [XepLichController::class, 'giaiThichLich']);
+        Route::post('/schedule/explanations/compare', [XepLichController::class, 'soSanhNhanVien']);
         Route::post('/xep-lich/xac-nhan', [XepLichController::class, 'xacNhanLich']);
 
         // --- H. QUẢN LÝ CA TRỰC MỞ (Manager - US18, US19) ---
@@ -396,6 +400,8 @@ Route::middleware('auth:sanctum')->group(function () {
         Route::put('/manager/attendance/{phan_cong_ca_id}', [QuanLyChamCongController::class, 'adjust']);
         Route::get('/manager/attendance/{phan_cong_ca_id}/history', [QuanLyChamCongController::class, 'history']);
         Route::get('/manager/attendance/{phan_cong_ca_id}/photo', [QuanLyChamCongController::class, 'photo']);
+        Route::post('/manager/attendance/{phan_cong_ca_id}/fraud', [QuanLyChamCongController::class, 'markFraud']);
+        Route::post('/manager/attendance/{phan_cong_ca_id}/fraud/cancel', [QuanLyChamCongController::class, 'cancelFraud']);
     });
     });
 });

@@ -37,6 +37,9 @@ class OpenShiftsGroupATest extends TestCase
     {
         parent::setUp();
 
+        // Cố định "hôm nay" trước các ngày ca trong dữ liệu test (tránh test hỏng theo thời gian)
+        \Carbon\Carbon::setTestNow('2026-11-02 06:00:00');
+
         // 1. Tạo vai trò
         $this->rolePhucVu = RoleTag::create([
             'role_tag_id' => 4,

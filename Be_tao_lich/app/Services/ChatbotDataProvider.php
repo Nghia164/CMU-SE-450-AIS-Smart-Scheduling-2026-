@@ -28,6 +28,8 @@ use Illuminate\Support\Facades\Log;
  */
 class ChatbotDataProvider
 {
+    private ?int $phutAnHan = null;
+
     /**
      * Truy vấn gốc cho nhân viên STAFF:
      * - Bao gồm 100% nhân viên có vai trò thực tế STAFF
@@ -115,10 +117,28 @@ class ChatbotDataProvider
             'ASSIGNED'     => 'Đã phân công',
             'AVAILABLE'    => 'Khả dụng',
             'UNAVAILABLE'  => 'Không khả dụng',
+            'WAITING_PEER'    => 'Chờ đồng nghiệp',
+            'WAITING_MANAGER' => 'Chờ quản lý duyệt',
+            'DECLINED'        => 'Đồng nghiệp từ chối',
+            'EXPIRED'         => 'Hết hạn',
+            'ON_LEAVE'        => 'Nghỉ phép',
+            'CLOSED'          => 'Đã đóng',
         ];
 
         $key = strtoupper(trim($status));
         return $map[$key] ?? $status;
+    }
+
+    /** Đi trễ theo đúng quy tắc trang Chấm công: vào sau giờ bắt đầu quá thời gian ân hạn */
+    private function laTre(object $r): bool
+    {
+        if (empty($r->gio_vao) || empty($r->gio_bat_dau) || !empty($r->gian_lan)) {
+            return false;
+        }
+        $this->phutAnHan ??= RangBuoc::gracePeriodMin();
+        $batDau = Carbon::parse(substr((string) $r->ngay_lam, 0, 10) . ' ' . $r->gio_bat_dau);
+
+        return Carbon::parse($r->gio_vao)->gt($batDau->addMinutes($this->phutAnHan));
     }
 
     public function formatDate(?string $date): string
@@ -255,14 +275,14 @@ class ChatbotDataProvider
             ->where('phan_cong_cas.nhan_vien_id', $nhanVienId)
             ->whereBetween('phan_cong_cas.ngay_lam', [$start, $end])
             ->whereNotNull('cham_congs.gio_vao')
-            ->whereRaw('TIME(cham_congs.gio_vao) > ca_maus.gio_bat_dau')
+            ->select(['cham_congs.gio_vao', 'cham_congs.gian_lan', 'phan_cong_cas.ngay_lam', 'ca_maus.gio_bat_dau'])
+            ->get()
+            ->filter(fn ($r) => $this->laTre($r))
             ->count();
 
         $leaves = YeuCauNghi::where('nhan_vien_id', $nhanVienId)
-            ->where(function ($sub) use ($start, $end) {
-                $sub->whereBetween('tu_ngay', [$start, $end])
-                    ->orWhereBetween('den_ngay', [$start, $end]);
-            })
+            ->where('tu_ngay', '<=', $end)
+            ->where('den_ngay', '>=', $start)
             ->get();
 
         $leaveData = [];
@@ -658,10 +678,8 @@ class ChatbotDataProvider
                 $q->where('tai_khoans.vai_tro', '!=', 'MANAGER')
                   ->orWhereNull('tai_khoans.vai_tro');
             })
-            ->where(function ($sub) use ($fromDate, $toDate) {
-                $sub->whereBetween('tu_ngay', [$fromDate, $toDate])
-                    ->orWhereBetween('den_ngay', [$fromDate, $toDate]);
-            })
+            ->where('tu_ngay', '<=', $toDate)
+            ->where('den_ngay', '>=', $fromDate)
             ->select([
                 'yeu_cau_nghis.yeu_cau_nghi_id',
                 'nhan_viens.nhan_vien_id',
@@ -757,7 +775,10 @@ class ChatbotDataProvider
             ]);
 
         if ($status) {
-            $query->where('yeu_cau_doi_cas.trang_thai', $status);
+            $status = strtoupper($status);
+            $query->whereIn('yeu_cau_doi_cas.trang_thai', in_array($status, ['PENDING', 'CHO_DUYET'], true)
+                ? ['PENDING', 'CHO_DUYET', 'WAITING_PEER', 'WAITING_MANAGER']
+                : [$status]);
         }
 
         $rows = $query->orderBy('yeu_cau_doi_cas.created_at', 'desc')->limit(20)->get();
@@ -855,17 +876,25 @@ class ChatbotDataProvider
             })
             ->whereBetween('phan_cong_cas.ngay_lam', [$fromDate, $toDate])
             ->whereNotNull('cham_congs.gio_vao')
-            ->whereRaw('TIME(cham_congs.gio_vao) > ca_maus.gio_bat_dau')
             ->select([
                 'nhan_viens.nhan_vien_id',
                 'nhan_viens.ho_ten',
                 'role_tags.ten_role as vi_tri',
-                DB::raw('COUNT(cham_congs.cham_cong_id) as so_lan_tre')
+                'cham_congs.gio_vao',
+                'cham_congs.gian_lan',
+                'phan_cong_cas.ngay_lam',
+                'ca_maus.gio_bat_dau',
             ])
-            ->groupBy('nhan_viens.nhan_vien_id', 'nhan_viens.ho_ten', 'role_tags.ten_role')
-            ->orderBy('so_lan_tre', 'desc')
-            ->limit($limit)
-            ->get();
+            ->get()
+            ->filter(fn ($r) => $this->laTre($r))
+            ->groupBy('nhan_vien_id')
+            ->map(function ($ds) {
+                $r = $ds->first();
+                $r->so_lan_tre = $ds->count();
+                return $r;
+            })
+            ->sortByDesc('so_lan_tre')
+            ->take($limit);
 
         $result = [];
         foreach ($rows as $r) {
@@ -898,8 +927,8 @@ class ChatbotDataProvider
             })
             ->whereBetween('phan_cong_cas.ngay_lam', [$fromDate, $toDate])
             ->whereNotNull('cham_congs.gio_vao')
-            ->whereRaw('TIME(cham_congs.gio_vao) > ca_maus.gio_bat_dau')
             ->select([
+                'cham_congs.gian_lan',
                 'cham_congs.cham_cong_id',
                 'nhan_viens.ho_ten',
                 'role_tags.ten_role as vi_tri',
@@ -912,7 +941,8 @@ class ChatbotDataProvider
                 'cham_congs.trang_thai'
             ])
             ->orderBy('phan_cong_cas.ngay_lam', 'desc')
-            ->get();
+            ->get()
+            ->filter(fn ($r) => $this->laTre($r));
 
         $result = [];
         foreach ($rows as $row) {
@@ -921,7 +951,7 @@ class ChatbotDataProvider
                 $inTime = Carbon::parse($row->gio_vao);
                 $startTime = Carbon::parse($row->ngay_lam . ' ' . $row->gio_bat_dau);
                 if ($inTime->greaterThan($startTime)) {
-                    $soPhutTre = $inTime->diffInMinutes($startTime);
+                    $soPhutTre = abs((int) $inTime->diffInMinutes($startTime));
                 }
             }
 
@@ -963,6 +993,8 @@ class ChatbotDataProvider
                 'role_tags.ten_role as vi_tri',
                 'ca_maus.ten_ca',
                 'ca_maus.gio_bat_dau',
+                'phan_cong_cas.ngay_lam',
+                'cham_congs.gian_lan',
                 'cham_congs.gio_vao',
                 'cham_congs.gio_ra',
                 'cham_congs.trang_thai'
@@ -985,8 +1017,7 @@ class ChatbotDataProvider
             if ($hasIn && !$hasOut) $missingOutCount++;
 
             if ($hasIn && !empty($r->gio_bat_dau)) {
-                $inTime = Carbon::parse($r->gio_vao)->format('H:i:s');
-                if ($inTime > $r->gio_bat_dau) {
+                if ($this->laTre($r)) {
                     $isLate = true;
                     $lateCount++;
                 } else {
@@ -1028,6 +1059,7 @@ class ChatbotDataProvider
             ->select([
                 'nhu_cau_cas.nhu_cau_ca_id',
                 'nhu_cau_cas.ca_mau_id',
+                'nhu_cau_cas.role_tag_id',
                 'ca_maus.ten_ca',
                 'ca_maus.gio_bat_dau',
                 'ca_maus.gio_ket_thuc',
@@ -1037,11 +1069,11 @@ class ChatbotDataProvider
             ->get();
 
         $assignments = PhanCongCa::query()
-            ->where('ngay_lam', $date)
-            ->select('ca_mau_id', DB::raw('COUNT(phan_cong_ca_id) as da_phan_cong'))
-            ->groupBy('ca_mau_id')
-            ->pluck('da_phan_cong', 'ca_mau_id')
-            ->toArray();
+            ->join('nhan_viens', 'phan_cong_cas.nhan_vien_id', '=', 'nhan_viens.nhan_vien_id')
+            ->where('phan_cong_cas.ngay_lam', $date)
+            ->whereNotIn('phan_cong_cas.trang_thai', ['CANCELLED', 'REJECTED', 'UNFILLED', 'ON_LEAVE'])
+            ->select(['phan_cong_cas.ca_mau_id', 'nhan_viens.role_tag_id'])
+            ->get();
 
         $leaves = $this->getActiveLeavesOnDate($date);
         $openShifts = $this->getOpenShifts($date, $date);
@@ -1050,7 +1082,9 @@ class ChatbotDataProvider
         $totalDeficit = 0;
 
         foreach ($demands as $d) {
-            $assigned = $assignments[$d->ca_mau_id] ?? 0;
+            $assigned = $assignments->where('ca_mau_id', $d->ca_mau_id)
+                ->when($d->role_tag_id, fn ($c) => $c->where('role_tag_id', $d->role_tag_id))
+                ->count();
             $deficit = max(0, (int)$d->so_luong_can - $assigned);
 
             if ($deficit > 0) {
@@ -1129,6 +1163,8 @@ class ChatbotDataProvider
             ->whereNotNull('cham_congs.gio_vao')
             ->select([
                 'cham_congs.gio_vao',
+                'cham_congs.gian_lan',
+                'phan_cong_cas.ngay_lam',
                 'ca_maus.gio_bat_dau',
             ])
             ->get();
@@ -1136,8 +1172,7 @@ class ChatbotDataProvider
         $totalAttCount = $attendances->count();
         $onTimeCount = 0;
         foreach ($attendances as $att) {
-            $inTime = Carbon::parse($att->gio_vao)->format('H:i:s');
-            if ($inTime <= $att->gio_bat_dau) {
+            if (!$this->laTre($att)) {
                 $onTimeCount++;
             }
         }
@@ -1242,6 +1277,7 @@ class ChatbotDataProvider
         $chartCompletion = [];
         $chartLate = [];
         $chartHours = [];
+        $soLanTre = array_column($this->getTopLateStaff($startDate, $endDate, 1000), 'so_lan_tre', 'ma_nv');
 
         foreach ($base['top_staff'] as $st) {
             $chartHours[] = [
@@ -1256,8 +1292,8 @@ class ChatbotDataProvider
             ];
             $chartLate[] = [
                 'name'  => $st['ho_ten'],
-                'late'  => 0,
-                'value' => 0,
+                'late'  => $soLanTre[$st['ma_nv']] ?? 0,
+                'value' => $soLanTre[$st['ma_nv']] ?? 0,
             ];
         }
 

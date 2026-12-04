@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
-import { Cpu, Calendar, AlertCircle } from "lucide-react";
+import { Cpu, Calendar } from "lucide-react";
 import {
   PageCard,
   StatStrip,
@@ -15,18 +15,16 @@ import {
   inputClass,
 } from "../../../components/PageKit";
 import { Button } from "../../../components/FormKit";
-import {
-  employeeRoster,
-  isScheduleConfirmed,
-} from "./scheduleShared";
 import CreatedScheduleGridView from "./components/CreatedScheduleGridView";
 import CreatedScheduleListView from "./components/CreatedScheduleListView";
+import ScheduleExplanationView from "./components/ScheduleExplanationView";
 import ShiftAssignmentModal from "./components/ShiftAssignmentModal";
 import ConfirmScheduleModal from "./components/ConfirmScheduleModal";
 import { confirmWeeklySchedule, notifyScheduleChange } from "./scheduleShared";
 import { exportScheduleExcel } from "./exportScheduleExcel";
 import { useCreatedScheduleData } from "./hooks/useCreatedScheduleData.js";
 import { usePagination } from "../../../lib/hooks";
+import { formatShiftName } from "../../../lib/formatters";
 
 import { useRoleTags } from "../../../lib/useRoleTags";
 const PERIOD_OPTIONS = [
@@ -53,6 +51,9 @@ export default function CreatedSchedulePage() {
     schedules,
     period,
     setPeriod,
+    goPrevWeek,
+    goNextWeek,
+    justGenerated,
     search,
     setSearch,
     roleFilter,
@@ -77,6 +78,7 @@ export default function CreatedSchedulePage() {
     hasSchedule,
     scheduleInfo,
     availableEmployees,
+    shiftDemands,
   } = useCreatedScheduleData({ showToast });
 
   const [confirmOpen, setConfirmOpen] = useState(false);
@@ -128,7 +130,16 @@ export default function CreatedSchedulePage() {
         tabs={SCHEDULE_TABS}
         actions={
           <div className="flex flex-wrap items-center gap-2.5">
-            <PeriodControl label="Khoảng ngày" options={PERIOD_OPTIONS} value={period} onChange={setPeriod}>
+            <PeriodControl
+              label="Khoảng ngày"
+              options={period === "custom" ? [...PERIOD_OPTIONS, { value: "custom", label: "Tuần đã chọn" }] : PERIOD_OPTIONS}
+              value={period}
+              onChange={setPeriod}
+              onPrev={goPrevWeek}
+              onNext={goNextWeek}
+              prevTitle="Tuần trước"
+              nextTitle="Tuần sau"
+            >
               <span className="whitespace-nowrap tabular-nums">{weekLabel}</span>
             </PeriodControl>
             {canConfirm && (
@@ -144,25 +155,45 @@ export default function CreatedSchedulePage() {
         }
         stats={<StatStrip items={statItems} />}
         notices={
-          hasSchedule && stats.deficientShiftsCount > 0 && (
-            <NoticeBar
-              label="Cảnh báo"
-              message={`Có ${stats.deficientShiftsCount} ca chưa đủ định biên nhân sự theo quy định. Mở chi tiết ca để phân công thêm hoặc tạo ca mở.`}
-              badgeTone="danger"
-              action={
-                <button
-                  type="button"
-                  onClick={() => {
-                    const defKey = Object.keys(schedules).find((k) => (schedules[k]?.assigned?.length || 0) < (schedules[k]?.required || 4));
-                    if (defKey) handleOpenShiftModal(defKey);
-                  }}
-                  className="font-semibold text-[#0F172A] underline underline-offset-2 hover:text-slate-600 cursor-pointer"
-                >
-                  Xem ca thiếu người
-                </button>
-              }
-            />
-          )
+          <>
+            {hasSchedule && canConfirm && (
+              <NoticeBar
+                label={justGenerated ? "Lịch vừa tạo" : "Bản nháp"}
+                message={
+                  justGenerated
+                    ? "Đây là lịch nháp vừa được OR-Tools tạo, nhân viên chưa thấy lịch này. Xem phân bổ ở Bảng lịch tuần, xem ca thiếu người và lý do chọn / không chọn ở tab Giải thích; chỉnh sửa xong mới bấm “Xác nhận & Áp dụng”."
+                    : "Lịch tuần này đang là bản nháp, chưa công bố cho nhân viên. Có thể xem phân bổ, giải thích và chỉnh sửa trước khi xác nhận."
+                }
+                action={
+                  view !== "explain" && (
+                    <button
+                      type="button"
+                      onClick={() => setView("explain")}
+                      className="font-semibold text-[#0F172A] underline underline-offset-2 hover:text-slate-600 cursor-pointer"
+                    >
+                      Mở tab Giải thích
+                    </button>
+                  )
+                }
+              />
+            )}
+            {hasSchedule && stats.deficientShiftsCount > 0 && (
+              <NoticeBar
+                label="Cảnh báo"
+                message={`Có ${stats.deficientShiftsCount} ca chưa đủ định biên nhân sự theo quy định. Mở chi tiết ca để phân công thêm hoặc tạo ca mở.`}
+                badgeTone="danger"
+                action={
+                  <button
+                    type="button"
+                    onClick={() => setView("explain")}
+                    className="font-semibold text-[#0F172A] underline underline-offset-2 hover:text-slate-600 cursor-pointer"
+                  >
+                    Xem vì sao thiếu người
+                  </button>
+                }
+              />
+            )}
+          </>
         }
       >
         {notice && <Alert tone="success" className="mb-4">{notice}</Alert>}
@@ -189,9 +220,11 @@ export default function CreatedSchedulePage() {
                 className={`${inputClass} w-44`}
               >
                 <option value="all">Tất cả các ca</option>
-                <option value="morning">Ca sáng (06:00 - 12:00)</option>
-                <option value="afternoon">Ca chiều (12:00 - 17:00)</option>
-                <option value="evening">Ca tối (17:00 - 22:00)</option>
+                {shiftDemands.map((sd) => (
+                  <option key={sd.id} value={sd.id}>
+                    {formatShiftName(sd.shortName || sd.name)} ({sd.time})
+                  </option>
+                ))}
               </select>
             </>
           }
@@ -199,7 +232,7 @@ export default function CreatedSchedulePage() {
           canClear={canClear}
           viewToggle={
             <div className="inline-flex h-10 items-center rounded-xl border border-slate-200 bg-slate-50 p-0.5 text-[13.5px]">
-              {[["grid", "Bảng lịch tuần"], ["list", "Danh sách"]].map(([v, label]) => (
+              {[["grid", "Bảng lịch tuần"], ["list", "Danh sách"], ["explain", "Giải thích"]].map(([v, label]) => (
                 <button
                   key={v}
                   type="button"
@@ -240,7 +273,7 @@ export default function CreatedSchedulePage() {
                 <span className="text-xs text-slate-400">• Chưa có lịch được lưu</span>
               )}
               <span className="ml-auto hidden lg:inline text-xs text-slate-400">
-                {view === "grid" ? "Bấm vào ô để điều chỉnh phân công ca" : "Bấm vào dòng để xem chi tiết ca"}
+                {view === "grid" ? "Bấm vào ô để điều chỉnh phân công ca" : view === "explain" ? "Bấm vào từng suất để xem vì sao chọn / không chọn" : "Bấm vào dòng để xem chi tiết ca"}
               </span>
             </div>
           }
@@ -269,6 +302,14 @@ export default function CreatedSchedulePage() {
                 </Button>
               </div>
             </div>
+          ) : view === "explain" ? (
+            <ScheduleExplanationView
+              key={scheduleInfo?.weekMonday || "none"}
+              weekMonday={scheduleInfo?.weekMonday}
+              search={search}
+              refreshKey={scheduleInfo?.totalAssignments}
+              onGoToCurrentWeek={() => setPeriod("week")}
+            />
           ) : view === "list" ? (
             <CreatedScheduleListView
               filteredAssignments={filteredAssignments}
@@ -286,7 +327,7 @@ export default function CreatedSchedulePage() {
         </div>
 
         {/* PHÂN TRANG */}
-        {!isLoading && hasSchedule && activeItems.length > 0 && (
+        {!isLoading && hasSchedule && view !== "explain" && activeItems.length > 0 && (
           <Pagination
             page={page}
             pageSize={pageSize}

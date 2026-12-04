@@ -9,6 +9,7 @@ use App\Models\RoleTag;
 use App\Models\TaiKhoan;
 use Illuminate\Http\Request;
 use App\Services\MatKhauTamService;
+use App\Services\GiaiPhongCaService;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
 
@@ -174,8 +175,17 @@ class NhanVienController extends Controller
                 $roleTagId = $roleTag ? $roleTag->role_tag_id : null;
             }
             if (!$roleTagId) {
-                $firstRole = RoleTag::where('ten_role', 'Phục vụ')->first() ?? RoleTag::first();
+                $firstRole = RoleTag::where('ten_role', 'Phục vụ')->where('trang_thai', 'ACTIVE')->first()
+                    ?? RoleTag::where('trang_thai', 'ACTIVE')->first();
                 $roleTagId = $firstRole ? $firstRole->role_tag_id : 4;
+            }
+            // Vai trò đang tắt: không được gán cho nhân viên mới
+            if (RoleTag::where('role_tag_id', $roleTagId)->where('trang_thai', '!=', 'ACTIVE')->exists()) {
+                DB::rollBack();
+                return response()->json([
+                    'status'  => false,
+                    'message' => 'Vai trò này đang tắt, không thể gán cho nhân viên. Hãy bật lại vai trò trong Ca & ràng buộc hoặc chọn vai trò khác.',
+                ], 422);
             }
 
             // 2. Chuẩn hóa loại hợp đồng
@@ -341,6 +351,14 @@ class NhanVienController extends Controller
                 if ($roleTag) {
                     $roleTagId = $roleTag->role_tag_id;
                 }
+            }
+            if ($roleTagId && (int) $roleTagId !== (int) $nhanVien->role_tag_id
+                && RoleTag::where('role_tag_id', $roleTagId)->where('trang_thai', '!=', 'ACTIVE')->exists()) {
+                DB::rollBack();
+                return response()->json([
+                    'status'  => false,
+                    'message' => 'Vai trò này đang tắt, không thể chuyển nhân viên sang vai trò này.',
+                ], 422);
             }
 
             // 2. Chuẩn hóa hợp đồng & trạng thái
@@ -696,16 +714,18 @@ class NhanVienController extends Controller
                     ->update(['trang_thai' => 'LOCKED']);
             }
 
-            $message = 'Đã chuyển nhân viên ' . $nhanVien->ho_ten . ' sang trạng thái nghỉ việc.';
-            if ($futureCount > 0) {
-                $message .= " (Lưu ý: Nhân viên còn {$futureCount} ca làm việc tương lai cần được phân công lại).";
-            }
+            // Nghỉ việc: gỡ khỏi các ca sắp tới và hủy yêu cầu đang chờ để quản lý xếp người khác
+            $giaiPhong = app(GiaiPhongCaService::class)->giaiPhong($nhanVien->nhan_vien_id, 'Nhân viên đã nghỉ việc');
+
+            $message = 'Đã chuyển nhân viên ' . $nhanVien->ho_ten . ' sang trạng thái nghỉ việc. '
+                . GiaiPhongCaService::moTa($giaiPhong);
 
             return response()->json([
                 'status'              => true,
                 'message'             => $message,
                 'future_shifts_count' => $futureCount,
                 'future_shifts'       => $futureShifts,
+                'released_shifts'     => $giaiPhong,
             ]);
         } catch (\Exception $e) {
             return response()->json([
@@ -799,16 +819,23 @@ class NhanVienController extends Controller
             }
 
             $taiKhoan->update(['trang_thai' => $newStatus]);
+            $giaiPhong = null;
             if ($newStatus === 'LOCKED') {
                 $taiKhoan->tokens()->delete(); // Thu hồi toàn bộ phiên đăng nhập
+                // Người bị khóa không làm được ca: gỡ khỏi các ca sắp tới và hủy yêu cầu đang chờ
+                $giaiPhong = app(GiaiPhongCaService::class)->giaiPhong($nhanVien->nhan_vien_id, 'Tài khoản nhân viên đã bị khóa');
             }
 
             $msg = ($newStatus === 'ACTIVE') ? 'Đã mở khóa tài khoản thành công' : 'Đã khóa tài khoản thành công';
+            if ($giaiPhong) {
+                $msg .= '. ' . GiaiPhongCaService::moTa($giaiPhong);
+            }
 
             return response()->json([
-                'status'     => true,
-                'message'    => $msg,
-                'new_status' => strtolower($newStatus),
+                'status'          => true,
+                'message'         => $msg,
+                'new_status'      => strtolower($newStatus),
+                'released_shifts' => $giaiPhong,
             ]);
         } catch (\Exception $e) {
             return response()->json([

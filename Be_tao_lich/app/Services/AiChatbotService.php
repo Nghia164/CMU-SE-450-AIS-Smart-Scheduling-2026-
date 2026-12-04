@@ -31,6 +31,9 @@ class AiChatbotService
     protected ChatbotDataProvider $dataProvider;
     protected ChatbotToolRegistry $toolRegistry;
 
+    /** Câu hỏi về việc tồn đọng chờ quản lý (so khớp trên chữ không dấu) */
+    private const MAU_VIEC_CAN_XU_LY = '/\b(?:can (?:toi |minh )?(?:xu ly|duyet)|cho (?:toi|minh) (?:xu ly|duyet)|viec can lam|ton dong)\b/';
+
     /** Mốc thời gian (microtime) phải trả lời xong câu hỏi hiện tại */
     protected float $deadline = 0.0;
 
@@ -63,7 +66,8 @@ class AiChatbotService
         $norm = $this->normalizeText($question);
         $padded = ' ' . $norm . ' ';
         $contextWords = ['ban ay', 'anh ay', 'chi ay', 'co ay', 'em ay', 'nguoi do', 'nhan vien do', 'ho', 'con', 'thi sao', 'vay', 'do', 'kia', 'tren', 'cau truoc', 'vua roi'];
-        $contextual = false;
+        // Câu rất ngắn ("tuần trước nữa?") hầu như luôn dựa vào lượt trước
+        $contextual = count(explode(' ', $norm)) <= 6;
         foreach ($contextWords as $w) {
             if (str_contains($padded, ' ' . $w . ' ')) {
                 $contextual = true;
@@ -240,7 +244,7 @@ class AiChatbotService
         }
 
         // 3. GUARDRAIL 3: NGOÀI PHẠM VI NGHIỆP VỤ
-        if ($this->isOutOfScopeQuestion($trimQuestion)) {
+        if ($this->isOutOfScopeQuestion($trimQuestion) && !$this->isFollowUp($trimQuestion, $history)) {
             return [
                 'text' => self::OUT_OF_SCOPE_REPLY,
                 'blocks' => [
@@ -376,13 +380,21 @@ class AiChatbotService
         $weekEnd = $now->copy()->endOfWeek()->toDateString();
         $dayName = $now->copy()->locale('vi')->dayName;
 
+        $mocThoiGian = $this->timeContext($question, $now);
+
         $system = <<<EOT
 Bạn là Trợ lý AI Quản lý Nhân sự của hệ thống Smart Scheduling (cửa hàng bán lẻ / F&B). Bạn trả lời cho QUẢN LÝ.
 Hôm nay là {$dayName}, {$now->toDateString()}, giờ hiện tại {$now->format('H:i')} (múi giờ Việt Nam).
 Tuần hiện tại: Thứ Hai {$weekStart} đến Chủ Nhật {$weekEnd}.
+{$mocThoiGian}
 
 CÁCH LÀM VIỆC:
 1. Muốn có số liệu (lịch, ca, nhân viên, nghỉ phép, chấm công, giờ làm, ca trống...), PHẢI gọi công cụ được cung cấp. Có thể gọi nhiều công cụ. Tự quy đổi "hôm nay / ngày mai / thứ X / tuần này / tuần sau" ra ngày YYYY-MM-DD đúng theo lịch ở trên.
+   - Hệ thống LƯU đầy đủ lịch sử: tuần trước nữa, vài tháng trước hay năm ngoái đều tra được bằng khoảng ngày. KHÔNG được trả lời là không xem được quá khứ khi chưa gọi công cụ.
+   - Khoảng dài hoặc quá khứ ưu tiên: get_period_overview, get_attendance_report, get_employee_history, get_schedule_by_range, get_staffing_coverage, get_open_shift_history, get_leave_report, get_shift_exchange_history, compare_periods.
+   - Câu nối tiếp ("còn tuần trước nữa?", "thế tháng 9 thì sao?") giữ nguyên chủ đề và nhân viên của câu trước, chỉ đổi thời gian.
+   - Bảng có "tong_so_dong" lớn hơn số dòng nhận được là đã cắt bớt: dùng số trong "chi_so"/"tom_tat", không tự đếm lại.
+   - Luôn ghi rõ khoảng ngày đã tra trong câu trả lời.
 2. Chỉ dùng số liệu do công cụ trả về. Tuyệt đối không bịa tên, mã nhân viên hay con số. Công cụ không có dữ liệu thì nói rõ là chưa có.
 3. Câu hỏi đề xuất / tư vấn (ví dụ "nên xếp ai vào ca...", "vì sao thiếu người") thì lấy dữ liệu bằng công cụ rồi phân tích và đưa khuyến nghị cụ thể, nêu căn cứ từ dữ liệu.
 4. KHÔNG tiết lộ: lương, thưởng, mật khẩu, token, số điện thoại, địa chỉ, email cá nhân. Nếu được hỏi thì từ chối lịch sự và chỉ tới phân hệ tương ứng.
@@ -460,8 +472,10 @@ EOT;
                 }
                 $json = json_encode($result, JSON_UNESCAPED_UNICODE | JSON_PARTIAL_OUTPUT_ON_ERROR);
                 // Kết quả quá dài làm prompt các vòng sau phình to và mô hình trả lời chậm
-                if (mb_strlen((string) $json) > $maxResultChars) {
-                    $result = ['truncated' => true, 'data' => mb_substr((string) $json, 0, $maxResultChars)];
+                // Báo cáo theo kỳ đã giới hạn số dòng sẵn nên được phép dài hơn, tránh cắt giữa bảng
+                $limit = ($result['topic'] ?? '') === 'REPORT' ? max($maxResultChars, 12000) : $maxResultChars;
+                if (mb_strlen((string) $json) > $limit) {
+                    $result = ['truncated' => true, 'data' => mb_substr((string) $json, 0, $limit)];
                 }
                 $responseParts[] = ['functionResponse' => ['name' => $name, 'response' => ['result' => $result]]];
             }
@@ -469,6 +483,30 @@ EOT;
         }
 
         return $this->parseAgentAnswer($lastText);
+    }
+
+    /** Quy đổi sẵn các mốc thời gian cho mô hình, tránh để mô hình tự tính sai */
+    protected function timeContext(string $question, Carbon $now): string
+    {
+        $resolver = $this->timeResolver();
+        $dong = [];
+        foreach (['tuần trước', 'tuần trước nữa', '3 tuần trước', 'tháng này', 'tháng trước', 'tháng trước nữa'] as $cum) {
+            $p = $resolver->moc($cum, $now);
+            $dong[] = "- {$cum}: {$p['from']} đến {$p['to']}";
+        }
+        $text = "Bảng quy đổi:\n" . implode("\n", $dong);
+
+        $dau = $this->toolRegistry->analytics()->ngayDauDuLieu();
+        if ($dau) {
+            $text .= "\nDữ liệu lịch làm việc có từ ngày {$dau}.";
+        }
+
+        $trongCau = array_map(fn ($p) => "{$p['label']} = {$p['from']} đến {$p['to']}", $this->periodsIn($question, $now));
+        if ($trongCau) {
+            $text .= "\nMốc thời gian trong câu hỏi này (dùng đúng các ngày sau): " . implode('; ', $trongCau) . '.';
+        }
+
+        return $text;
     }
 
     /** Chuyển câu trả lời cuối của mô hình (JSON hoặc văn bản) thành cấu trúc blocks cho giao diện */
@@ -709,7 +747,8 @@ EOT;
 
     public function isSalaryQuestion(string $q): bool
     {
-        $normalized = mb_strtolower($q, 'UTF-8');
+        // "so luong", "chat luong" gõ không dấu là số lượng/chất lượng, không phải tiền lương
+        $normalized = preg_replace('/\b(so|chat|khoi) luong\b/u', '$1', mb_strtolower($q, 'UTF-8'));
         $salaryKeywords = [
             'lương', 'luong', 'tiền lương', 'tien luong', 'payroll', 'payslip',
             'thu nhập', 'thu nhap', 'mức lương', 'muc luong', 'thù lao', 'thu lao',
@@ -787,7 +826,17 @@ EOT;
             }
         }
 
-        return !$hasBusiness;
+        if ($hasBusiness) {
+            return false;
+        }
+
+        // Câu chỉ nêu mốc thời gian hoặc chủ đề không dấu ("con thang 9?", "viec can xu ly")
+        $norm = $this->timeResolver()->chuanHoa($q);
+
+        return $this->timeResolver()->moc($q) === null
+            && $this->detectTopic($norm) === null
+            && !preg_match(self::MAU_VIEC_CAN_XU_LY, $norm)
+            && !preg_match('/\b(?:giai trinh|ca mau)\b/', $norm);
     }
 
     public function resolveConversationContext(string $question, array $history): array
@@ -797,10 +846,24 @@ EOT;
             'last_employee_id'   => null,
             'last_topic'         => null,
             'last_date'          => null,
+            'last_question'      => null,
         ];
 
         if (empty($history)) {
             return $context;
+        }
+
+        // Câu hỏi gần nhất của quản lý có nêu rõ chủ đề, để hiểu câu nối tiếp "còn tuần trước nữa thì sao?"
+        for ($i = count($history) - 1; $i >= 0; $i--) {
+            $msg = $history[$i];
+            if (!is_array($msg) || ($msg['role'] ?? $msg['sender'] ?? 'user') !== 'user') {
+                continue;
+            }
+            $text = (string) ($msg['content'] ?? $msg['text'] ?? '');
+            if (trim($text) !== trim($question) && $this->detectTopic($this->timeResolver()->boThoiGian($text)) !== null) {
+                $context['last_question'] = $text;
+                break;
+            }
         }
 
         $staffList = $this->dataProvider->getStaffList('ACTIVE', 30);
@@ -830,166 +893,51 @@ EOT;
         return $context;
     }
 
+    protected function timeResolver(): ChatbotTimeResolver
+    {
+        return new ChatbotTimeResolver();
+    }
+
+    /** Các mốc thời gian được nhắc trong câu hỏi */
+    protected function periodsIn(string $q, Carbon $now): array
+    {
+        return $this->timeResolver()->phanTich($q, $now, $this->toolRegistry->analytics()->ngayDauDuLieu());
+    }
+
+    /** Khoảng ngày được hỏi (mặc định tuần hiện tại). Một ngày lẻ được mở rộng thành tuần chứa ngày đó. */
     public function resolveRequestedWeek(string $q, Carbon $now): array
     {
-        $normalized = mb_strtolower($q, 'UTF-8');
-
-        if (preg_match('/(\d{1,2})[\/\-](\d{1,2})(?:[\/\-](\d{4}))?\s*(?:đến|-|\sto\s)\s*(\d{1,2})[\/\-](\d{1,2})[\/\-](\d{4})/iu', $q, $m)) {
-            $fromYear = !empty($m[3]) ? $m[3] : $m[6];
-            $fromDate = sprintf('%04d-%02d-%02d', (int)$fromYear, (int)$m[2], (int)$m[1]);
-            $toDate = sprintf('%04d-%02d-%02d', (int)$m[6], (int)$m[5], (int)$m[4]);
-
-            return [
-                'startDate'      => $fromDate,
-                'endDate'        => $toDate,
-                'label'          => "từ {$this->dataProvider->formatDate($fromDate)} đến {$this->dataProvider->formatDate($toDate)}",
-                'isExplicitWeek' => true,
-                'isSevenDays'    => false,
-            ];
-        }
-
-        if (preg_match('/(\d{1,2})[\/\-](\d{1,2})\s*(?:đến|-|\sto\s)\s*(\d{1,2})[\/\-](\d{1,2})/iu', $q, $m)) {
-            $year = $now->year;
-            $fromDate = sprintf('%04d-%02d-%02d', $year, (int)$m[2], (int)$m[1]);
-            $toDate = sprintf('%04d-%02d-%02d', $year, (int)$m[4], (int)$m[3]);
-
-            return [
-                'startDate'      => $fromDate,
-                'endDate'        => $toDate,
-                'label'          => "từ {$this->dataProvider->formatDate($fromDate)} đến {$this->dataProvider->formatDate($toDate)}",
-                'isExplicitWeek' => true,
-                'isSevenDays'    => false,
-            ];
-        }
-
-        if (preg_match('/(?:ngày\s*)?(\d{1,2})[\/\-](\d{1,2})[\/\-](\d{4})/iu', $q, $m)) {
-            $d = Carbon::createFromDate((int)$m[3], (int)$m[2], (int)$m[1]);
-            $fromDate = $d->copy()->startOfWeek()->toDateString();
-            $toDate = $d->copy()->endOfWeek()->toDateString();
-
-            return [
-                'startDate'      => $fromDate,
-                'endDate'        => $toDate,
-                'label'          => "tuần chứa ngày {$this->dataProvider->formatDate($d->toDateString())} ({$this->dataProvider->formatDate($fromDate)} đến {$this->dataProvider->formatDate($toDate)})",
-                'isExplicitWeek' => true,
-                'isSevenDays'    => false,
-            ];
-        }
-
-        if (mb_strpos($normalized, '7 ngày') !== false || mb_strpos($normalized, '7 ngay') !== false) {
-            $fromDate = $now->copy()->subDays(6)->toDateString();
-            $toDate = $now->toDateString();
-
-            return [
-                'startDate'      => $fromDate,
-                'endDate'        => $toDate,
-                'label'          => "7 ngày qua ({$this->dataProvider->formatDate($fromDate)} đến {$this->dataProvider->formatDate($toDate)})",
-                'isExplicitWeek' => true,
-                'isSevenDays'    => true,
-            ];
-        }
-
-        if (mb_strpos($normalized, 'tuần trước') !== false || mb_strpos($normalized, 'tuan truoc') !== false) {
-            $lastWeek = $now->copy()->subWeek();
-            $fromDate = $lastWeek->copy()->startOfWeek()->toDateString();
-            $toDate = $lastWeek->copy()->endOfWeek()->toDateString();
-
-            return [
-                'startDate'      => $fromDate,
-                'endDate'        => $toDate,
-                'label'          => "tuần trước ({$this->dataProvider->formatDate($fromDate)} đến {$this->dataProvider->formatDate($toDate)})",
-                'isExplicitWeek' => true,
-                'isSevenDays'    => false,
-            ];
-        }
-
-        if (mb_strpos($normalized, 'tuần sau') !== false || mb_strpos($normalized, 'tuan sau') !== false ||
-            mb_strpos($normalized, 'tuần tới') !== false || mb_strpos($normalized, 'tuan toi') !== false) {
-            $nextWeek = $now->copy()->addWeek();
-            $fromDate = $nextWeek->copy()->startOfWeek()->toDateString();
-            $toDate = $nextWeek->copy()->endOfWeek()->toDateString();
-
-            return [
-                'startDate'      => $fromDate,
-                'endDate'        => $toDate,
-                'label'          => "tuần tới ({$this->dataProvider->formatDate($fromDate)} đến {$this->dataProvider->formatDate($toDate)})",
-                'isExplicitWeek' => true,
-                'isSevenDays'    => false,
-            ];
-        }
-
-        if (mb_strpos($normalized, 'tuần này') !== false || mb_strpos($normalized, 'tuan nay') !== false ||
-            mb_strpos($normalized, 'hiện tại') !== false || mb_strpos($normalized, 'hien tai') !== false) {
-            $fromDate = $now->copy()->startOfWeek()->toDateString();
-            $toDate = $now->copy()->endOfWeek()->toDateString();
-
-            return [
-                'startDate'      => $fromDate,
-                'endDate'        => $toDate,
-                'label'          => "tuần này ({$this->dataProvider->formatDate($fromDate)} đến {$this->dataProvider->formatDate($toDate)})",
-                'isExplicitWeek' => true,
-                'isSevenDays'    => false,
-            ];
-        }
-
-        $fromDate = $now->copy()->startOfWeek()->toDateString();
-        $toDate = $now->copy()->endOfWeek()->toDateString();
-
-        return [
-            'startDate'      => $fromDate,
-            'endDate'        => $toDate,
-            'label'          => "tuần này ({$this->dataProvider->formatDate($fromDate)} đến {$this->dataProvider->formatDate($toDate)})",
-            'isExplicitWeek' => false,
-            'isSevenDays'    => false,
+        $p = $this->periodsIn($q, $now)[0] ?? null;
+        $norm = $this->timeResolver()->chuanHoa($q);
+        $khoang = fn (string $from, string $to) => $this->dataProvider->formatDate($from) . ' đến ' . $this->dataProvider->formatDate($to);
+        $ketQua = fn (string $from, string $to, string $label, bool $explicit, bool $seven = false) => [
+            'startDate' => $from, 'endDate' => $to, 'label' => $label, 'isExplicitWeek' => $explicit, 'isSevenDays' => $seven,
         ];
+
+        $sevenFrom = $now->copy()->subDays(6)->toDateString();
+        if (str_contains($norm, '7 ngay') && ($p === null || ($p['from'] === $sevenFrom && $p['to'] === $now->toDateString()))) {
+            return $ketQua($sevenFrom, $now->toDateString(), "7 ngày qua ({$khoang($sevenFrom, $now->toDateString())})", true, true);
+        }
+
+        if ($p !== null && $p['type'] !== 'day') {
+            return $ketQua($p['from'], $p['to'], $p['label'], true);
+        }
+
+        $d = $p ? Carbon::parse($p['from']) : $now->copy();
+        $from = $d->copy()->startOfWeek()->toDateString();
+        $to = $d->copy()->endOfWeek()->toDateString();
+        if ($from === $now->copy()->startOfWeek()->toDateString()) {
+            return $ketQua($from, $to, "tuần này ({$khoang($from, $to)})", $p !== null);
+        }
+
+        return $ketQua($from, $to, "tuần chứa ngày {$this->dataProvider->formatDate($d->toDateString())} ({$khoang($from, $to)})", true);
     }
 
     public function resolveTargetDate(string $q, Carbon $now): array
     {
-        $normalized = mb_strtolower($q, 'UTF-8');
-
-        if (preg_match('/(\d{1,2})[\/\-](\d{1,2})[\/\-](\d{4})/u', $q, $m)) {
-            $date = sprintf('%04d-%02d-%02d', (int)$m[3], (int)$m[2], (int)$m[1]);
-            return ['date' => $date, 'label' => "ngày {$this->dataProvider->formatDate($date)}"];
-        }
-
-        if (mb_strpos($normalized, 'ngày mai') !== false || mb_strpos($normalized, 'ngay mai') !== false || mb_strpos($normalized, 'mai') !== false) {
-            $d = $now->copy()->addDay()->toDateString();
-            return ['date' => $d, 'label' => 'ngày mai (' . $this->dataProvider->formatDate($d) . ')'];
-        }
-
-        if (mb_strpos($normalized, 'hôm qua') !== false || mb_strpos($normalized, 'hom qua') !== false) {
-            $d = $now->copy()->subDay()->toDateString();
-            return ['date' => $d, 'label' => 'hôm qua (' . $this->dataProvider->formatDate($d) . ')'];
-        }
-
-        $dayOfWeekMap = [
-            'thứ hai'  => Carbon::MONDAY,
-            'thu hai'  => Carbon::MONDAY,
-            'thứ 2'    => Carbon::MONDAY,
-            'thứ ba'   => Carbon::TUESDAY,
-            'thu ba'   => Carbon::TUESDAY,
-            'thứ 3'    => Carbon::TUESDAY,
-            'thứ tư'   => Carbon::WEDNESDAY,
-            'thu tu'   => Carbon::WEDNESDAY,
-            'thứ 4'    => Carbon::WEDNESDAY,
-            'thứ năm'  => Carbon::THURSDAY,
-            'thu nam'  => Carbon::THURSDAY,
-            'thứ 5'    => Carbon::THURSDAY,
-            'thứ sáu'  => Carbon::FRIDAY,
-            'thu sau'  => Carbon::FRIDAY,
-            'thứ 6'    => Carbon::FRIDAY,
-            'thứ bảy'  => Carbon::SATURDAY,
-            'thu bay'  => Carbon::SATURDAY,
-            'thứ 7'    => Carbon::SATURDAY,
-            'chủ nhật' => Carbon::SUNDAY,
-            'chu nhat' => Carbon::SUNDAY,
-        ];
-
-        foreach ($dayOfWeekMap as $name => $dow) {
-            if (mb_strpos($normalized, $name) !== false) {
-                $d = $now->copy()->startOfWeek()->addDays($dow - 1)->toDateString();
-                return ['date' => $d, 'label' => "{$name} (" . $this->dataProvider->formatDate($d) . ')'];
+        foreach ($this->periodsIn($q, $now) as $p) {
+            if ($p['type'] === 'day') {
+                return ['date' => $p['from'], 'label' => $p['label']];
             }
         }
 
@@ -997,11 +945,190 @@ EOT;
         return ['date' => $today, 'label' => 'hôm nay (' . $this->dataProvider->formatDate($today) . ')'];
     }
 
+    /** Chủ đề nghiệp vụ của câu hỏi (so khớp trên chữ không dấu) */
+    protected function detectTopic(string $norm): ?string
+    {
+        $topics = [
+            'coverage'   => 'thieu nguoi|thieu nhan su|thieu nhan vien|du nguoi|dinh bien|nhu cau',
+            'open_shift' => 'ca mo|ca trong|open shift',
+            'exchange'   => 'doi ca',
+            'attendance' => 'di tre|tre|di muon|muon|ve som|vang|cham cong|check ?in|check ?out|chuyen can|dung gio|gio lam|so gio|tong gio|bao nhieu gio|gio ra',
+            'leave'      => 'nghi|phep',
+            'schedule'   => 'lich|ai lam|ai di lam|ca nao|phan cong|xep ca|ca sang|ca chieu|ca toi|may ca|bao nhieu ca',
+            'overview'   => 'tinh hinh|tong ket|tong quan|bao cao|danh gia|tom tat|thong ke|hoat dong|the nao|ra sao',
+        ];
+        foreach ($topics as $topic => $pattern) {
+            if (preg_match('/\b(?:' . $pattern . ')\b/', $norm)) {
+                return $topic;
+            }
+        }
+
+        return null;
+    }
+
+    protected function isFollowUp(string $q, array $history): bool
+    {
+        $norm = $this->normalizeText($q);
+
+        return !empty($history)
+            && str_word_count($norm) <= 12
+            && preg_match('/^(?:con|the|vay|neu)\b|\b(?:thi sao|thi the nao|truoc nua|truoc do)\b/', $norm) === 1;
+    }
+
+    /** Nhân viên được nêu trong câu: theo mã, họ tên đầy đủ hoặc tên gọi viết hoa (không trùng) */
+    protected function staffMentioned(string $q): ?string
+    {
+        $norm = ' ' . $this->normalizeText($q) . ' ';
+        if (preg_match('/ (nv ?\d+) /', $norm, $m)) {
+            return $m[1];
+        }
+        $staff = $this->dataProvider->getStaffList('ACTIVE', 200);
+        foreach ($staff as $s) {
+            if (str_contains($norm, ' ' . $this->normalizeText($s['ho_ten']) . ' ')) {
+                return $s['ma_nv'];
+            }
+        }
+        $found = [];
+        foreach ($staff as $s) {
+            $parts = preg_split('/\s+/', trim($s['ho_ten']));
+            $ten = end($parts);
+            // Bỏ qua từ đầu câu để "Ai", "Ca"... không bị coi là tên người
+            if (mb_strlen($ten) > 1 && preg_match('/(?<=\s)' . preg_quote($ten, '/') . '(?![\p{L}])/u', $q)) {
+                $found[] = $s['ma_nv'];
+            }
+        }
+
+        return count($found) === 1 ? $found[0] : null;
+    }
+
+    /**
+     * Câu hỏi về quá khứ, khoảng dài, so sánh, việc tồn đọng... khi không có mô hình AI.
+     * Trả về null để các luật cũ (ngày/tuần hiện tại) xử lý.
+     */
+    protected function dispatchHistoryIntent(string $q, array $context): ?array
+    {
+        $now = Carbon::now();
+        $norm = $this->timeResolver()->chuanHoa($q);
+        $periods = $this->periodsIn($q, $now);
+        $weekStart = $now->copy()->startOfWeek()->toDateString();
+        $range = fn (array $p) => ['from_date' => $p['from'], 'to_date' => $p['to']];
+
+        if (preg_match(self::MAU_VIEC_CAN_XU_LY, $norm)) {
+            return $this->toolRegistry->executeTool('get_pending_actions');
+        }
+        if (str_contains($norm, 'giai trinh')) {
+            return $this->toolRegistry->executeTool('get_attendance_explanations', $periods ? $range($periods[0]) : []);
+        }
+        if (preg_match('/\b(?:ca mau|cac loai ca|khung gio (?:cac )?ca)\b/', $norm)) {
+            return $this->toolRegistry->executeTool('get_shift_templates');
+        }
+        if (preg_match('/\bchua (?:gui|nop|dang ky)\b.*\b(?:kha dung|ranh|lich dang ky)\b/', $norm)) {
+            $monday = $periods ? $periods[0]['from'] : $now->copy()->addWeek()->startOfWeek()->toDateString();
+            return $this->toolRegistry->executeTool('get_availability_submission', ['week_monday' => $monday]);
+        }
+
+        if (preg_match('/\b(?:so sanh|so voi|tang hay giam)\b/', $norm) && $periods) {
+            $a = $periods[0];
+            $b = $periods[1] ?? null;
+            if ($b === null) {
+                // Chỉ nêu một kỳ: đối chiếu kỳ hiện tại cùng loại với kỳ đó
+                $thang = $a['type'] === 'month';
+                $b = $a;
+                $a = [
+                    'from' => ($thang ? $now->copy()->startOfMonth() : $now->copy()->startOfWeek())->toDateString(),
+                    'to'   => ($thang ? $now->copy()->endOfMonth() : $now->copy()->endOfWeek())->toDateString(),
+                ];
+            }
+            $lastWeek = $now->copy()->subWeek()->startOfWeek()->toDateString();
+            $froms = [$a['from'], $b['from']];
+            sort($froms);
+            // Cặp "tuần này / tuần trước" giữ bảng so sánh lịch quen thuộc
+            if ($froms !== [$lastWeek, $weekStart] || ($a['type'] ?? 'week') === 'month') {
+                return $this->toolRegistry->executeTool('compare_periods', [
+                    'from_date_1' => $a['from'], 'to_date_1' => $a['to'],
+                    'from_date_2' => $b['from'], 'to_date_2' => $b['to'],
+                ]);
+            }
+            return null;
+        }
+
+        $topic = $this->detectTopic($this->timeResolver()->boThoiGian($q, $now));
+        $followUp = false;
+        if (!empty($context['last_question']) && ($topic === null || $topic === 'overview') && $this->isFollowUp($q, [1])) {
+            $previous = $this->detectTopic($this->timeResolver()->boThoiGian($context['last_question'], $now));
+            if ($previous !== null) {
+                $topic = $previous;
+                $followUp = true;
+                $periods = $periods ?: $this->periodsIn($context['last_question'], $now);
+            }
+        }
+
+        $p = $periods[0] ?? null;
+        $isHistory = $p !== null
+            && !str_contains($norm, '7 ngay')
+            && ($p['to'] < $weekStart || in_array($p['type'], ['month', 'year', 'all'], true) || ($p['type'] === 'range' && $p['from'] < $weekStart));
+        if ($p === null || (!$isHistory && !$followUp)) {
+            return null;
+        }
+
+        $staff = $this->staffMentioned($q);
+        if ($staff === null && $followUp && !empty($context['last_question'])) {
+            $staff = $this->staffMentioned($context['last_question']);
+        }
+        if ($staff === null && !empty($context['last_employee_id']) && preg_match('/\b(?:ban ay|anh ay|chi ay|co ay|nguoi do|nhan vien do)\b/', $norm)) {
+            $staff = 'NV' . $context['last_employee_id'];
+        }
+        // Câu nối tiếp về một ngày gần đây của một người ("còn ngày mai?") đã có luật cũ trả lời trực tiếp
+        if (!$isHistory && $staff !== null && $p['type'] === 'day') {
+            return null;
+        }
+        if (!$isHistory && $topic === 'schedule' && $p['type'] === 'day') {
+            return $this->toolRegistry->executeTool('get_schedule_by_date', ['date' => $p['from']]);
+        }
+        if ($staff !== null) {
+            return $this->toolRegistry->executeTool('get_employee_history', ['query' => $staff] + $range($p));
+        }
+
+        // Báo cáo điều hành của đúng một tuần đã có mẫu hiển thị riêng
+        $motTuan = $p['type'] === 'week' || ($p['type'] === 'range' && Carbon::parse($p['from'])->isMonday()
+            && Carbon::parse($p['from'])->addDays(6)->toDateString() === $p['to']);
+        if ($motTuan && preg_match('/\b(?:bao cao dieu hanh|bao cao tuan|workforce report)\b/', $norm)) {
+            return null;
+        }
+        if (preg_match('/\b(?:chua duoc phan cong|chua co ca|chua xep ca)\b/', $norm)) {
+            return null;
+        }
+        // Xếp hạng đi trễ đã có mẫu riêng
+        if (preg_match('/\b(?:tre|muon)\b.*\bnhieu nhat\b|\bhay (?:di )?(?:tre|muon)\b|\bthuong xuyen (?:di )?(?:tre|muon)\b/', $norm)) {
+            return $this->toolRegistry->executeTool('get_top_late_staff', $range($p) + ['limit' => 5]);
+        }
+
+        $tools = [
+            'coverage'   => 'get_staffing_coverage',
+            'open_shift' => 'get_open_shift_history',
+            'exchange'   => 'get_shift_exchange_history',
+            'attendance' => 'get_attendance_report',
+            'leave'      => 'get_leave_report',
+            'schedule'   => 'get_schedule_by_range',
+            'overview'   => 'get_period_overview',
+        ];
+        if ($topic === 'schedule' && $p['type'] === 'day') {
+            return null;
+        }
+
+        return $this->toolRegistry->executeTool($tools[$topic ?? 'overview'], $range($p));
+    }
+
     /**
      * Fallback NLU & Dispatcher: Lập kế hoạch và thực thi công cụ khi không gọi Gemini API
      */
     public function dispatchBusinessIntentFallback(string $q, array $context): ?array
     {
+        $history = $this->dispatchHistoryIntent($q, $context);
+        if ($history !== null) {
+            return $history;
+        }
+
         $normalized = mb_strtolower($q, 'UTF-8');
         $now = Carbon::now();
         $today = $now->toDateString();
@@ -1014,6 +1141,10 @@ EOT;
         $dateRes = $this->resolveTargetDate($q, $now);
         $targetDate = $dateRes['date'];
         $dateLabel = $dateRes['label'];
+
+        // Khoảng dùng cho danh sách (nghỉ, đi trễ, ca thiếu...): hỏi đúng một ngày thì chỉ lấy ngày đó
+        $period = $this->periodsIn($q, $now)[0] ?? null;
+        [$from, $to] = ($period && $period['type'] === 'day') ? [$period['from'], $period['to']] : [$startOfWeek, $endOfWeek];
 
         // Xác định nhân viên
         $targetStaff = null;
@@ -1103,10 +1234,7 @@ EOT;
         );
 
         if ($isWhyShortage) {
-            $diagDate = (mb_strpos($normalized, 'ngày mai') !== false || mb_strpos($normalized, 'mai') !== false)
-                ? $now->copy()->addDay()->toDateString()
-                : $today;
-            return $this->toolRegistry->executeTool('diagnose_workforce_shortage', ['date' => $diagDate]);
+            return $this->toolRegistry->executeTool('diagnose_workforce_shortage', ['date' => $targetDate]);
         }
 
         // 3. NHÂN VIÊN CHƯA ĐƯỢC XẾP CA
@@ -1136,7 +1264,7 @@ EOT;
                 ];
             }
 
-            $isSpecificDayCheck = (
+            $isSpecificDayCheck = ($period && $period['type'] === 'day') || (
                 mb_strpos($normalized, 'hôm nay') !== false ||
                 mb_strpos($normalized, 'ngày mai') !== false ||
                 mb_strpos($normalized, 'mai') !== false ||
@@ -1166,8 +1294,8 @@ EOT;
         if (mb_strpos($normalized, 'chưa có người đăng ký') !== false || mb_strpos($normalized, 'chua co nguoi dang ky') !== false ||
             mb_strpos($normalized, 'chưa ai nhận') !== false || mb_strpos($normalized, 'chua ai nhan') !== false) {
             return $this->toolRegistry->executeTool('get_open_shifts', [
-                'from_date'      => $startOfWeek,
-                'to_date'        => $endOfWeek,
+                'from_date'      => $from,
+                'to_date'        => $to,
                 'only_unclaimed' => true,
             ]);
         }
@@ -1186,8 +1314,8 @@ EOT;
 
         if ($isShortageShifts) {
             return $this->toolRegistry->executeTool('get_open_shifts', [
-                'from_date'      => $startOfWeek,
-                'to_date'        => $endOfWeek,
+                'from_date'      => $from,
+                'to_date'        => $to,
                 'only_unclaimed' => false,
             ]);
         }
@@ -1272,9 +1400,13 @@ EOT;
                 return $this->toolRegistry->executeTool('get_active_leaves_today', ['date' => $today]);
             }
 
+            if ($period && $period['type'] === 'day') {
+                return $this->toolRegistry->executeTool('get_active_leaves_today', ['date' => $period['from']]);
+            }
+
             return $this->toolRegistry->executeTool('get_leaves_by_range', [
-                'from_date' => $startOfWeek,
-                'to_date'   => $endOfWeek,
+                'from_date' => $from,
+                'to_date'   => $to,
             ]);
         }
 
@@ -1289,7 +1421,7 @@ EOT;
         );
 
         if ($isTotalAttendance) {
-            return $this->toolRegistry->executeTool('get_today_attendance_summary', ['date' => $today]);
+            return $this->toolRegistry->executeTool('get_today_attendance_summary', ['date' => $targetDate]);
         }
 
         // 13. TOP NHÂN VIÊN ĐI TRỄ NHẤT THÁNG
@@ -1310,8 +1442,8 @@ EOT;
             mb_strpos($normalized, 'giờ ra') !== false) {
 
             return $this->toolRegistry->executeTool('get_late_attendance_list', [
-                'from_date' => $startOfWeek,
-                'to_date'   => $endOfWeek,
+                'from_date' => $from,
+                'to_date'   => $to,
             ]);
         }
 
@@ -1321,8 +1453,8 @@ EOT;
             mb_strpos($normalized, 'thời gian làm việc') !== false || mb_strpos($normalized, 'bao nhiêu giờ') !== false) {
 
             return $this->toolRegistry->executeTool('get_work_hours_summary', [
-                'from_date' => $startOfWeek,
-                'to_date'   => $endOfWeek,
+                'from_date' => $from,
+                'to_date'   => $to,
             ]);
         }
 
@@ -1379,6 +1511,9 @@ EOT;
         $data = $topicData['data'] ?? [];
 
         switch ($topic) {
+            case 'REPORT':
+                return $this->formatReport($title, $data);
+
             case 'WEEKLY_SUMMARY':
                 return [
                     'text' => "Báo cáo tổng kết 7 ngày qua: Đã phân công {$data['shifts_assigned']} ca trực, ghi nhận tỷ lệ đúng giờ đạt {$data['punctuality_rate']}%.",
@@ -2107,6 +2242,34 @@ EOT;
                     'suggestions' => $this->getDefaultSuggestions()
                 ];
         }
+    }
+
+    /** Hiển thị báo cáo theo kỳ của ChatbotAnalyticsProvider */
+    protected function formatReport(string $title, array $report): array
+    {
+        $blocks = [['type' => 'text', 'text' => "### {$title}\n{$report['tom_tat']}"]];
+        if (!empty($report['chi_so'])) {
+            $items = [];
+            foreach ($report['chi_so'] as $label => $value) {
+                $items[] = ['label' => $label, 'value' => (string) $value];
+            }
+            $blocks[] = ['type' => 'stats', 'items' => $items];
+        }
+        foreach ($report['bang'] as $bang) {
+            $hien = count($bang['dong']);
+            $blocks[] = [
+                'type'    => 'table',
+                'title'   => $bang['tieu_de'] . ($bang['tong_so_dong'] > $hien ? " (hiển thị {$hien}/{$bang['tong_so_dong']} dòng)" : ''),
+                'columns' => $bang['cot'],
+                'rows'    => $bang['dong'],
+            ];
+        }
+
+        return [
+            'text'        => $report['tom_tat'],
+            'blocks'      => $blocks,
+            'suggestions' => ['Còn tuần trước nữa thì sao?', 'Tổng quan tháng trước', 'Việc gì đang chờ tôi xử lý?', 'Ai đi trễ nhiều nhất tháng trước?'],
+        ];
     }
 
     public function getDefaultSuggestions(): array

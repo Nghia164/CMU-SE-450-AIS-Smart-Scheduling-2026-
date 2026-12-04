@@ -108,11 +108,11 @@ class ManagerPayrollTest extends TestCase
 
     /**
      * Test 1 & 2 & 3:
-     * - 10 giờ × 28.000 = 280.000 đồng
-     * - Có thưởng 50.000 → tổng 330.000 đồng
-     * - Ca đêm không phát sinh phụ trội
+     * - 10 giờ × 28.000 = 280.000 đồng (lương thường)
+     * - Ca đêm 5 giờ hệ số 1.3 → phụ trội hệ số ca 5 × 28.000 × 0.3 = 42.000 đồng
+     * - Có thưởng 50.000 (ca trực mở đã chấm công) → tổng 372.000 đồng
      */
-    public function test_ten_hours_wage_bonus_and_no_night_surcharge()
+    public function test_ten_hours_wage_bonus_and_night_shift_coefficient()
     {
         Sanctum::actingAs($this->managerAccount);
 
@@ -185,12 +185,104 @@ class ManagerPayrollTest extends TestCase
         // 2. Kiểm tra lương thường = 10 × 28.000 = 280.000 đồng
         $this->assertEquals(280000, $row['basePay']);
 
-        // 3. Ca đêm không phát sinh phụ trội (holidayPay = 0)
+        // 3. Không phải ngày lễ → holidayPay = 0; ca đêm hệ số 1.3 → phụ trội 5h × 28.000 × 0.3 = 42.000
         $this->assertEquals(0, $row['holidayPay']);
+        $this->assertEquals(42000, $row['shiftCoefPay']);
 
-        // 4. Có thưởng 50.000 → Tổng lương = 280.000 + 0 + 50.000 = 330.000 đồng
+        // 4. Thưởng 50.000 → Tổng lương = 280.000 + 42.000 + 0 + 50.000 = 372.000 đồng
         $this->assertEquals(50000, $row['openShiftBonus']);
-        $this->assertEquals(330000, $row['total']);
+        $this->assertEquals(372000, $row['total']);
+    }
+
+    /**
+     * Ca đêm (hệ số 1.3) rơi vào ngày lễ (1.5): tiền ca = giờ × lương × hệ số ca × hệ số lễ
+     */
+    public function test_shift_coefficient_multiplies_with_holiday()
+    {
+        Sanctum::actingAs($this->managerAccount);
+
+        $nv = NhanVien::create([
+            'ho_ten'        => 'Phạm Đêm Lễ',
+            'role_tag_id'   => $this->roleTag->role_tag_id,
+            'tai_khoan_id'  => $this->staffAccount->tai_khoan_id,
+            'loai_hop_dong' => 'PART_TIME',
+            'muc_luong_gio' => 20000,
+            'trang_thai'    => 'ACTIVE',
+        ]);
+
+        // Ca đêm 4 giờ ngày 2026-05-01 (lễ, hệ số 1.5)
+        $pc = PhanCongCa::create([
+            'lich_id'       => $this->lich->lich_id,
+            'nhu_cau_ca_id' => $this->nhuCau->nhu_cau_ca_id,
+            'nhan_vien_id'  => $nv->nhan_vien_id,
+            'ca_mau_id'     => $this->caDem->ca_mau_id,
+            'ngay_lam'      => '2026-05-01',
+            'trang_thai'    => 'CONFIRMED',
+        ]);
+        ChamCong::create([
+            'phan_cong_ca_id' => $pc->phan_cong_ca_id,
+            'gio_vao'         => '2026-05-01 22:00:00',
+            'gio_ra'          => '2026-05-02 02:00:00',
+            'trang_thai'      => 'COMPLETED',
+        ]);
+
+        $response = $this->getJson('/api/manager/payroll/summary?from=2026-05-01&to=2026-05-01');
+        $response->assertStatus(200);
+        $row = collect($response->json('rows'))->firstWhere('nhanVienId', $nv->nhan_vien_id);
+
+        // Lương thường 4 × 20.000 = 80.000; phụ trội ca 80.000 × 0.3 = 24.000;
+        // tiền lễ 80.000 × 1.3 × 0.5 = 52.000; tổng = 156.000 = 4 × 20.000 × 1.3 × 1.5
+        $this->assertEquals(80000, $row['basePay']);
+        $this->assertEquals(24000, $row['shiftCoefPay']);
+        $this->assertEquals(52000, $row['holidayPay']);
+        $this->assertEquals(156000, $row['total']);
+    }
+
+    /**
+     * Thưởng ca trực mở chỉ được tính khi nhân viên có chấm công đủ giờ vào + giờ ra cho ca đó
+     */
+    public function test_open_shift_bonus_requires_attendance()
+    {
+        Sanctum::actingAs($this->managerAccount);
+
+        $nv = NhanVien::create([
+            'ho_ten'        => 'Võ Vắng Ca',
+            'role_tag_id'   => $this->roleTag->role_tag_id,
+            'tai_khoan_id'  => $this->staffAccount->tai_khoan_id,
+            'loai_hop_dong' => 'PART_TIME',
+            'muc_luong_gio' => 30000,
+            'trang_thai'    => 'ACTIVE',
+        ]);
+
+        // Được duyệt nhận ca trực mở (thưởng 60.000) và có phân công, nhưng KHÔNG chấm công
+        PhanCongCa::create([
+            'lich_id'       => $this->lich->lich_id,
+            'nhu_cau_ca_id' => $this->nhuCau->nhu_cau_ca_id,
+            'nhan_vien_id'  => $nv->nhan_vien_id,
+            'ca_mau_id'     => $this->caSang->ca_mau_id,
+            'ngay_lam'      => '2026-10-22',
+            'trang_thai'    => 'CONFIRMED',
+        ]);
+        $ct = CaTrong::create([
+            'ca_mau_id'    => $this->caSang->ca_mau_id,
+            'ngay_lam'     => '2026-10-22',
+            'role_tag_id'  => $this->roleTag->role_tag_id,
+            'so_luong_can' => 1,
+            'tien_thuong'  => 60000,
+            'trang_thai'   => 'FILLED',
+        ]);
+        DangKyCaTrong::create([
+            'ca_trong_id'       => $ct->ca_trong_id,
+            'nhan_vien_id'      => $nv->nhan_vien_id,
+            'thoi_gian_dang_ky' => '2026-10-21 10:00:00',
+            'trang_thai'        => 'APPROVED',
+        ]);
+
+        $response = $this->getJson('/api/manager/payroll/summary?from=2026-10-19&to=2026-10-25');
+        $row = collect($response->json('rows'))->firstWhere('nhanVienId', $nv->nhan_vien_id);
+
+        $this->assertEquals(0, $row['openShiftBonus']);
+        $this->assertEquals(0, $row['total']);
     }
 
     /**

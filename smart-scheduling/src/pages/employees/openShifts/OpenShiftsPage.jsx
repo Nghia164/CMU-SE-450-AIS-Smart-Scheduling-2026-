@@ -126,17 +126,21 @@ export default function OpenShiftsPage() {
     loadData();
   }, [loadData]);
 
-  // Tự động đồng bộ detailShift khi dữ liệu shifts thay đổi
+  // Tự động đồng bộ detailShift khi dữ liệu thay đổi.
+  // Tìm trong danh sách của tab đang xem trước (Ca phù hợp = eligibleShifts, Ca đã nhận = shifts),
+  // không thấy mới tìm sang danh sách còn lại; chỉ đóng khi ca không còn ở cả hai.
   useEffect(() => {
     if (!detailShift) return;
-    const current = shifts.find((s) => s.id === detailShift.id && !s.cancelled);
+    const match = (s) => s.id === detailShift.id && !s.cancelled;
+    const [primary, secondary] = tab === "open" ? [eligibleShifts, shifts] : [shifts, eligibleShifts];
+    const current = primary.find(match) ?? secondary.find(match);
     if (!current) {
       showToast("info", "Không còn thông tin");
       setDetailShift(null);
     } else if (current !== detailShift) {
       setDetailShift(current);
     }
-  }, [shifts, detailShift, showToast]);
+  }, [shifts, eligibleShifts, tab, detailShift, showToast]);
 
   // Bộ đếm tab
   const tabCounts = useMemo(() => {

@@ -91,6 +91,30 @@ export const getRoleTags = async () => {
 };
 
 /**
+ * Danh mục vai trò đầy đủ (kể cả vai trò đang tắt) cho trang quản lý vai trò:
+ * [{ id, name, active, holder_count }]
+ * Endpoint: GET /api/role-tags?all=1
+ */
+export const getRoleCatalog = async () => {
+  const res = await httpClient.get("/role-tags", { params: { all: 1 } });
+  return Array.isArray(res.data?.data) ? res.data.data : [];
+};
+
+/**
+ * Bật / tắt vai trò. Tắt: không còn hiện ở các nơi tạo / gán vai trò; người đang giữ vẫn giữ nguyên.
+ * Endpoint: PATCH /api/role-tags/{id}/status
+ */
+export const setRoleTagActive = async (id, active) => {
+  const res = await httpClient.patch(`/role-tags/${id}/status`, { active });
+  // Cập nhật danh sách vai trò dùng chung (chỉ vai trò đang bật) cho mọi ô chọn trong ứng dụng
+  if (Array.isArray(res.data?.roles)) publishRoles(res.data.roles);
+  return {
+    catalog: Array.isArray(res.data?.data) ? res.data.data : [],
+    message: res.data?.message || "",
+  };
+};
+
+/**
  * 4. Thêm vai trò mới
  * Endpoint: POST /api/role-tags
  */

@@ -78,6 +78,14 @@ class MoHinhXepLich:
         # Danh sách các thành phần đưa vào hàm mục tiêu (Objective)
         self.muc_tieu_phat: List[Any] = []
         self.muc_tieu_thuong: List[Any] = []
+        # Thành phần mục tiêu theo nhóm: nhom -> [(dấu, biểu thức)] (dấu -1 là điểm thưởng)
+        self.thanh_phan_muc_tieu: Dict[str, List[Tuple[int, Any]]] = {}
+
+    def themMucTieu(self, nhom: str, bieu_thuc: Any, thuong: bool = False):
+        """Thêm một thành phần vào hàm mục tiêu, gắn nhãn nhóm để giải thích kết quả sau khi giải.
+        thuong=True: thành phần được TRỪ khỏi mục tiêu (điểm thưởng)."""
+        (self.muc_tieu_thuong if thuong else self.muc_tieu_phat).append(bieu_thuc)
+        self.thanh_phan_muc_tieu.setdefault(nhom, []).append((-1 if thuong else 1, bieu_thuc))
 
     def layRangBuoc(self, ma_rang_buoc: str) -> Optional[Any]:
         return self.map_rang_buoc.get(ma_rang_buoc.upper())
@@ -162,7 +170,7 @@ class MoHinhXepLich:
 
             # Phạt nặng cho mỗi nhân sự còn thiếu (Ưu tiên số 1 tuyệt đối của bài toán)
             HE_SO_PHAT_THIEU_NGUOI = 100000
-            self.muc_tieu_phat.append(slack_var * HE_SO_PHAT_THIEU_NGUOI)
+            self.themMucTieu("THIEU_NGUOI", slack_var * HE_SO_PHAT_THIEU_NGUOI)
 
         # Nếu vai trò r không có nhu cầu trong ca (d, s), ép x_role = 0
         for nv in self.nhan_viens:
@@ -203,7 +211,7 @@ class MoHinhXepLich:
                     # Khi nhân viên đăng ký RẢNH (AVAILABLE): Thưởng điểm ưu tiên xếp ca (Soft Constraint)
                     elif kd_status == "AVAILABLE" and prefer_avail_enabled:
                         HE_SO_THUONG_RANH = 100
-                        self.muc_tieu_thuong.append(self.x_shift[(nv.id, d, c.id)] * HE_SO_THUONG_RANH)
+                        self.themMucTieu("THUONG_DANG_KY_RANH", self.x_shift[(nv.id, d, c.id)] * HE_SO_THUONG_RANH, thuong=True)
 
     def thietLapRangBuocTrungCaVaGioiHanNgay(self):
         """
@@ -376,7 +384,7 @@ class MoHinhXepLich:
                         self.model.Add(tong_ca_nv[nv.id] == 0).OnlyEnforceIf(is_zero)
                         self.model.Add(tong_ca_nv[nv.id] >= 1).OnlyEnforceIf(is_zero.Not())
                         HE_SO_PHAT_KHONG_CA = 5000
-                        self.muc_tieu_phat.append(is_zero * HE_SO_PHAT_KHONG_CA)
+                        self.themMucTieu("NHAN_VIEN_KHONG_CO_CA", is_zero * HE_SO_PHAT_KHONG_CA)
 
                     # 3. Phạt lệch số ca so với target_shifts [floor, ceil]
                     dev_over = self.model.NewIntVar(0, max(14, target_shifts_ceil), f"dev_over_nv{nv.id}")
@@ -384,19 +392,19 @@ class MoHinhXepLich:
                     self.model.Add(tong_ca_nv[nv.id] - target_shifts_ceil <= dev_over)
                     self.model.Add(target_shifts_floor - tong_ca_nv[nv.id] <= dev_under)
                     HE_SO_LECH_CA = 300
-                    self.muc_tieu_phat.append((dev_over + dev_under) * HE_SO_LECH_CA)
+                    self.themMucTieu("LECH_SO_CA_MUC_TIEU", (dev_over + dev_under) * HE_SO_LECH_CA)
 
                     # 4. Phạt lệch phút làm việc so với giờ trung bình nhóm vai trò
                     dev_phut = self.model.NewIntVar(0, 100000, f"dev_phut_nv{nv.id}")
                     self.model.AddAbsEquality(dev_phut, tong_phut_nv[nv.id] - target_phut_tb)
                     HE_SO_LECH_PHUT = 2
-                    self.muc_tieu_phat.append(dev_phut * HE_SO_LECH_PHUT)
+                    self.themMucTieu("LECH_GIO_TRUNG_BINH", dev_phut * HE_SO_LECH_PHUT)
 
                 # Phạt chênh lệch Max - Min giữa các nhân viên trong cùng vai trò
                 chênh_lech = self.model.NewIntVar(0, 14, f"disparity_r{r_id}")
                 self.model.Add(chênh_lech == max_shifts_var - min_shifts_var)
                 HE_SO_DISPARITY = 800
-                self.muc_tieu_phat.append(chênh_lech * HE_SO_DISPARITY)
+                self.themMucTieu("CHENH_LECH_TRONG_NHOM", chênh_lech * HE_SO_DISPARITY)
 
         # Chia đều ca cuối tuần (T7 d=5, CN d=6) (Soft constraint)
         fair_weekend_enabled = self.kiemTraRangBuocBat("BALANCE_WEEKEND_SHIFTS")
@@ -422,7 +430,7 @@ class MoHinhXepLich:
                 self.model.AddAbsEquality(lech_t7cn, so_ca_cuoi_tuan_nv[nv.id] - tb_cuoi_tuan)
 
                 HE_SO_LECH_CUOI_TUAN = 50
-                self.muc_tieu_phat.append(lech_t7cn * HE_SO_LECH_CUOI_TUAN)
+                self.themMucTieu("LECH_CA_CUOI_TUAN", lech_t7cn * HE_SO_LECH_CUOI_TUAN)
 
     def thietLapHamMucTieu(self):
         """

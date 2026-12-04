@@ -29,6 +29,17 @@ class ChamCong extends Model
         'do_chinh_xac_ra',
         'device_id_vao',
         'device_id_ra',
+        'gian_lan',
+        'ly_do_gian_lan',
+        'nguoi_danh_dau_gian_lan_id',
+        'thoi_gian_danh_dau_gian_lan',
+        'gio_vao_goc',
+        'gio_ra_goc',
+        'trang_thai_goc',
+    ];
+
+    protected $casts = [
+        'gian_lan' => 'boolean',
     ];
 
     /**

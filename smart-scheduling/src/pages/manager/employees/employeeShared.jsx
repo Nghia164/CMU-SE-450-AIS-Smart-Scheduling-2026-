@@ -68,7 +68,10 @@ export function PasswordInput({ error, ...props }) {
 export function EmployeeFields({ form, onChange, onBlur, errors = {} }) {
   const liveRoles = useRoleTags();
   const birthLimits = getBirthDateLimits();
-  const selectedRole = form.role || (Array.isArray(form.roles) && form.roles[0]) || "Phục vụ";
+  const selectedRole =
+    form.role || (Array.isArray(form.roles) && form.roles[0]) || (liveRoles.includes("Phục vụ") ? "Phục vụ" : liveRoles[0]) || "";
+  // Nhân viên đang giữ vai trò đã bị tắt: vẫn hiện để không vô tình đổi vai trò khi sửa thông tin khác
+  const roleDisabled = Boolean(selectedRole) && liveRoles.length > 0 && !liveRoles.includes(selectedRole);
 
   const handleRoleChange = (e) => {
     const chosen = e.target.value;
@@ -125,12 +128,20 @@ export function EmployeeFields({ form, onChange, onBlur, errors = {} }) {
           onChange={handleRoleChange}
           className={getFieldClass(Boolean(errors.role || errors.roles))}
         >
+          {roleDisabled && (
+            <option value={selectedRole}>{selectedRole} (đã tắt)</option>
+          )}
           {liveRoles.map((r) => (
             <option key={r} value={r}>
               {r}
             </option>
           ))}
         </select>
+        {roleDisabled && (
+          <p className="mt-1 text-[12.5px] text-amber-700">
+            Vai trò này đã tắt: nhân viên vẫn giữ được, nhưng nếu đổi sang vai trò khác thì không chọn lại được.
+          </p>
+        )}
       </Field>
       <Field label="Lương theo giờ (VNĐ)" error={errors.hourlyWage}>
         <input

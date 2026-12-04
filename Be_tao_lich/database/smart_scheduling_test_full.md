@@ -20,6 +20,8 @@ Các chức năng phụ thuộc thời gian thực (khung giờ check-in, đơn 
 
 ## 3. Tài khoản (mật khẩu chung `Password@123`)
 
+> Các tài khoản dưới đây chỉ có khi nạp file `smart_scheduling_test_full.sql`. DB đang dùng để phát triển/demo có thể dùng tài khoản khác (ví dụ không có `manager@example.com`); khi đó hỏi nhóm tài khoản Quản lý của DB đó.
+
 | Tài khoản | Mã NV | Vai trò | Dùng để thử |
 |-----------|-------|---------|-------------|
 | manager@example.com | NV001 | Quản lý | Mọi chức năng quản lý |

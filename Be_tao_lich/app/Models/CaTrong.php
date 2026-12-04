@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Exceptions\XungDotPhienBanException;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 
@@ -33,7 +34,12 @@ class CaTrong extends Model
         'nguoi_mo_id',
     ];
 
+    protected $attributes = [
+        'version' => 1,
+    ];
+
     protected $casts = [
+        'version'          => 'integer',
         'han_dang_ky'      => 'datetime',
         'dong_luc'         => 'datetime',
         'ngay_lam'         => 'date:Y-m-d',
@@ -41,6 +47,31 @@ class CaTrong extends Model
         'so_luong_da_nhan' => 'integer',
         'tien_thuong'      => 'float',
     ];
+
+    /**
+     * Optimistic Locking: chỉ ghi khi version trong DB vẫn bằng version đã đọc, đồng thời tăng version.
+     * Mọi thay đổi trên ca trực mở phải đi qua hàm này (không dùng save() trực tiếp).
+     *
+     * @throws XungDotPhienBanException khi ca đã bị người khác thay đổi
+     */
+    public function luuVoiKhoaLacQuan(): void
+    {
+        $phienBan = (int) $this->version;
+        $thayDoi = $this->getDirty();
+        $thayDoi['version'] = $phienBan + 1;
+
+        $soDong = static::query()
+            ->where($this->getKeyName(), $this->getKey())
+            ->where('version', $phienBan)
+            ->update($thayDoi);
+
+        if ($soDong === 0) {
+            throw new XungDotPhienBanException();
+        }
+
+        $this->version = $phienBan + 1;
+        $this->syncOriginal();
+    }
 
     public function phanCongCa()
     {

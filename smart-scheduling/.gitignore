@@ -45,3 +45,7 @@ tests/e2e/downloads/
 *.njsproj
 *.sln
 *.sw?
+
+# Firebase
+.firebase/
+.firebaserc

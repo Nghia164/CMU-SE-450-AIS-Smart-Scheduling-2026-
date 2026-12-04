@@ -20,6 +20,16 @@ from .xu_ly_du_lieu import (
 )
 from .mo_hinh_xep_lich import MoHinhXepLich
 from .bo_may_xep_lich import BoMayXepLich
+from .giai_thich import (
+    GiaiThichKetQua,
+    GiaiThichSuat,
+    GiaiThichYeuCau,
+    KetQuaGiaiThich,
+    KetQuaSoSanh,
+    SoSanhYeuCau,
+    SoSanhYeuCauLoi,
+    PhanCongHienTai,
+)
 __all__ = [
     "CaMauDauVao",
     "VaiTroDauVao",
@@ -37,4 +47,12 @@ __all__ = [
     "KiemTraDuLieu",
     "MoHinhXepLich",
     "BoMayXepLich",
+    "GiaiThichKetQua",
+    "GiaiThichSuat",
+    "GiaiThichYeuCau",
+    "KetQuaGiaiThich",
+    "KetQuaSoSanh",
+    "SoSanhYeuCau",
+    "SoSanhYeuCauLoi",
+    "PhanCongHienTai",
 ]

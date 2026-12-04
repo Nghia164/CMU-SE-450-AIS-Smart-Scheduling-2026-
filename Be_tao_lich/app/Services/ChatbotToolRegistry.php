@@ -124,7 +124,7 @@ class ChatbotToolRegistry
             ],
             [
                 'name' => 'get_late_attendance_list',
-                'description' => 'Lấy danh sách chi tiết các ca làm việc bị đi trễ hoặc thiếu giờ ra, bao gồm giờ quy định, giờ vào thực tế và số phút trễ.',
+                'description' => 'Lấy danh sách chi tiết các ca làm việc bị đi trễ hoặc thiếu giờ ra, bao gồm giờ quy định, giờ vào thực tế và số phút trễ. Chỉ dùng cho khoảng tối đa 1 tuần; khoảng dài hơn dùng get_attendance_report.',
                 'parameters' => [
                     'from_date' => ['type' => 'string', 'required' => true, 'description' => 'Ngày bắt đầu YYYY-MM-DD'],
                     'to_date'   => ['type' => 'string', 'required' => true, 'description' => 'Ngày kết thúc YYYY-MM-DD']
@@ -180,7 +180,108 @@ class ChatbotToolRegistry
                 'name' => 'get_replacement_guidance',
                 'description' => 'Xem quy trình và 4 tiêu chí cốt lõi của tính năng AI gợi ý nhân viên thay ca tự động.',
                 'parameters' => []
-            ]
+            ],
+            [
+                'name' => 'get_period_overview',
+                'description' => 'Tổng quan một khoảng ngày BẤT KỲ trong quá khứ hoặc tương lai (tuần trước nữa, tháng 9, quý, năm...): số ca, giờ làm, đi trễ, vắng, nghỉ phép, đổi ca, ca mở và diễn biến theo ngày/tuần/tháng.',
+                'parameters' => [
+                    'from_date' => ['type' => 'string', 'required' => true, 'description' => 'Ngày bắt đầu YYYY-MM-DD'],
+                    'to_date'   => ['type' => 'string', 'required' => true, 'description' => 'Ngày kết thúc YYYY-MM-DD']
+                ]
+            ],
+            [
+                'name' => 'compare_periods',
+                'description' => 'So sánh số liệu hai khoảng ngày bất kỳ (tuần với tuần, tháng với tháng).',
+                'parameters' => [
+                    'from_date_1' => ['type' => 'string', 'required' => true, 'description' => 'Ngày đầu kỳ 1 (kỳ mới hơn) YYYY-MM-DD'],
+                    'to_date_1'   => ['type' => 'string', 'required' => true, 'description' => 'Ngày cuối kỳ 1 YYYY-MM-DD'],
+                    'from_date_2' => ['type' => 'string', 'required' => true, 'description' => 'Ngày đầu kỳ 2 (kỳ đối chiếu) YYYY-MM-DD'],
+                    'to_date_2'   => ['type' => 'string', 'required' => true, 'description' => 'Ngày cuối kỳ 2 YYYY-MM-DD']
+                ]
+            ],
+            [
+                'name' => 'get_attendance_report',
+                'description' => 'Báo cáo chấm công trong khoảng ngày bất kỳ: đi trễ, về sớm, vắng mặt, thiếu giờ ra, giờ làm theo từng nhân viên và chi tiết sự cố.',
+                'parameters' => [
+                    'from_date' => ['type' => 'string', 'required' => true, 'description' => 'Ngày bắt đầu YYYY-MM-DD'],
+                    'to_date'   => ['type' => 'string', 'required' => true, 'description' => 'Ngày kết thúc YYYY-MM-DD']
+                ]
+            ],
+            [
+                'name' => 'get_employee_history',
+                'description' => 'Lịch sử của MỘT nhân viên trong khoảng ngày bất kỳ (kể cả người đã nghỉ việc): ca làm, giờ làm, đi trễ, vắng, đơn nghỉ, đổi ca.',
+                'parameters' => [
+                    'query'     => ['type' => 'string', 'required' => true, 'description' => 'Họ tên, tên gọi hoặc mã NV'],
+                    'from_date' => ['type' => 'string', 'required' => true, 'description' => 'Ngày bắt đầu YYYY-MM-DD'],
+                    'to_date'   => ['type' => 'string', 'required' => true, 'description' => 'Ngày kết thúc YYYY-MM-DD']
+                ]
+            ],
+            [
+                'name' => 'get_schedule_by_range',
+                'description' => 'Lịch phân công của nhiều ngày (cả tuần, cả tháng, quá khứ hoặc tương lai): ai làm ca nào, số ca mỗi người.',
+                'parameters' => [
+                    'from_date'  => ['type' => 'string', 'required' => true, 'description' => 'Ngày bắt đầu YYYY-MM-DD'],
+                    'to_date'    => ['type' => 'string', 'required' => true, 'description' => 'Ngày kết thúc YYYY-MM-DD'],
+                    'shift_name' => ['type' => 'string', 'description' => 'Tên ca cần lọc nếu có']
+                ]
+            ],
+            [
+                'name' => 'get_staffing_coverage',
+                'description' => 'Đối chiếu nhu cầu nhân sự với số người đã xếp trong khoảng ngày bất kỳ: ca nào thiếu, thiếu bao nhiêu. Dùng cho câu hỏi thiếu người trong quá khứ hoặc nhiều ngày.',
+                'parameters' => [
+                    'from_date' => ['type' => 'string', 'required' => true, 'description' => 'Ngày bắt đầu YYYY-MM-DD'],
+                    'to_date'   => ['type' => 'string', 'required' => true, 'description' => 'Ngày kết thúc YYYY-MM-DD']
+                ]
+            ],
+            [
+                'name' => 'get_open_shift_history',
+                'description' => 'Mọi ca mở trong khoảng ngày kể cả đã đóng hoặc đã hủy, số người đăng ký và đã nhận. Dùng cho ca mở trong quá khứ.',
+                'parameters' => [
+                    'from_date' => ['type' => 'string', 'required' => true, 'description' => 'Ngày bắt đầu YYYY-MM-DD'],
+                    'to_date'   => ['type' => 'string', 'required' => true, 'description' => 'Ngày kết thúc YYYY-MM-DD']
+                ]
+            ],
+            [
+                'name' => 'get_leave_report',
+                'description' => 'Thống kê đơn nghỉ phép theo nhân viên trong khoảng ngày bất kỳ: số đơn, số ngày, trạng thái.',
+                'parameters' => [
+                    'from_date' => ['type' => 'string', 'required' => true, 'description' => 'Ngày bắt đầu YYYY-MM-DD'],
+                    'to_date'   => ['type' => 'string', 'required' => true, 'description' => 'Ngày kết thúc YYYY-MM-DD']
+                ]
+            ],
+            [
+                'name' => 'get_shift_exchange_history',
+                'description' => 'Yêu cầu đổi ca được gửi trong khoảng ngày bất kỳ và trạng thái.',
+                'parameters' => [
+                    'from_date' => ['type' => 'string', 'required' => true, 'description' => 'Ngày bắt đầu YYYY-MM-DD'],
+                    'to_date'   => ['type' => 'string', 'required' => true, 'description' => 'Ngày kết thúc YYYY-MM-DD']
+                ]
+            ],
+            [
+                'name' => 'get_attendance_explanations',
+                'description' => 'Đơn giải trình chấm công (quên check-out...) và trạng thái duyệt. Bỏ trống ngày để lấy tất cả.',
+                'parameters' => [
+                    'from_date' => ['type' => 'string', 'description' => 'Ngày làm bắt đầu YYYY-MM-DD'],
+                    'to_date'   => ['type' => 'string', 'description' => 'Ngày làm kết thúc YYYY-MM-DD']
+                ]
+            ],
+            [
+                'name' => 'get_pending_actions',
+                'description' => 'Tổng hợp mọi việc đang chờ quản lý xử lý: đơn nghỉ, đổi ca, đăng ký ca mở, giải trình công, lịch nháp.',
+                'parameters' => []
+            ],
+            [
+                'name' => 'get_availability_submission',
+                'description' => 'Nhân viên nào đã hoặc chưa gửi đăng ký ca khả dụng của một tuần.',
+                'parameters' => [
+                    'week_monday' => ['type' => 'string', 'required' => true, 'description' => 'Thứ Hai của tuần YYYY-MM-DD']
+                ]
+            ],
+            [
+                'name' => 'get_shift_templates',
+                'description' => 'Danh sách ca mẫu: tên ca, giờ bắt đầu, giờ kết thúc, trạng thái.',
+                'parameters' => []
+            ],
         ];
     }
 
@@ -441,9 +542,82 @@ class ChatbotToolRegistry
                     ]
                 ];
 
+            case 'get_period_overview':
+                return $this->report($toolName, 'Tổng quan kỳ', $this->analytics()->tongQuanKy(...$this->range($params)));
+
+            case 'compare_periods':
+                return $this->report($toolName, 'So sánh hai kỳ', $this->analytics()->soSanhKy(
+                    $this->date($params, 'from_date_1'), $this->date($params, 'to_date_1'),
+                    $this->date($params, 'from_date_2'), $this->date($params, 'to_date_2')
+                ));
+
+            case 'get_attendance_report':
+                return $this->report($toolName, 'Báo cáo chấm công', $this->analytics()->baoCaoChamCong(...$this->range($params)));
+
+            case 'get_employee_history':
+                return $this->report($toolName, 'Lịch sử nhân viên', $this->analytics()->lichSuNhanVien((string) ($params['query'] ?? ''), ...$this->range($params)));
+
+            case 'get_schedule_by_range':
+                [$from, $to] = $this->range($params);
+                return $this->report($toolName, 'Lịch làm việc theo kỳ', $this->analytics()->lichTheoKhoang($from, $to, $params['shift_name'] ?? null));
+
+            case 'get_staffing_coverage':
+                return $this->report($toolName, 'Mức đáp ứng nhân sự', $this->analytics()->doPhuNhanSu(...$this->range($params)));
+
+            case 'get_open_shift_history':
+                return $this->report($toolName, 'Lịch sử ca mở', $this->analytics()->lichSuCaMo(...$this->range($params)));
+
+            case 'get_leave_report':
+                return $this->report($toolName, 'Thống kê nghỉ phép', $this->analytics()->thongKeNghiPhep(...$this->range($params)));
+
+            case 'get_shift_exchange_history':
+                return $this->report($toolName, 'Lịch sử đổi ca', $this->analytics()->lichSuDoiCa(...$this->range($params)));
+
+            case 'get_attendance_explanations':
+                $has = !empty($params['from_date']) && !empty($params['to_date']);
+                [$from, $to] = $has ? $this->range($params) : [null, null];
+                return $this->report($toolName, 'Đơn giải trình chấm công', $this->analytics()->giaiTrinhChamCong($from, $to));
+
+            case 'get_pending_actions':
+                return $this->report($toolName, 'Việc đang chờ xử lý', $this->analytics()->viecCanXuLy());
+
+            case 'get_availability_submission':
+                return $this->report($toolName, 'Tình trạng đăng ký ca khả dụng', $this->analytics()->dangKyKhaDungTuan($this->date($params, 'week_monday')));
+
+            case 'get_shift_templates':
+                return $this->report($toolName, 'Danh sách ca mẫu', $this->analytics()->danhSachCaMau());
+
             default:
                 throw new \InvalidArgumentException("Công cụ '{$toolName}' không được hỗ trợ.");
         }
     }
-}
 
+    public function analytics(): ChatbotAnalyticsProvider
+    {
+        return app(ChatbotAnalyticsProvider::class);
+    }
+
+    /** Ngày do mô hình gửi lên: thiếu hoặc sai định dạng thì lấy hôm nay */
+    private function date(array $params, string $key): string
+    {
+        try {
+            return \Carbon\Carbon::parse($params[$key] ?? null)->toDateString();
+        } catch (\Throwable) {
+            return \Carbon\Carbon::now()->toDateString();
+        }
+    }
+
+    /** @return array{0: string, 1: string} */
+    private function range(array $params): array
+    {
+        $range = [$this->date($params, 'from_date'), $this->date($params, 'to_date')];
+        sort($range);
+
+        return $range;
+    }
+
+    private function report(string $tool, string $title, array $data): array
+    {
+        return ['tool' => $tool, 'topic' => 'REPORT', 'title' => $title, 'data' => $data];
+    }
+}

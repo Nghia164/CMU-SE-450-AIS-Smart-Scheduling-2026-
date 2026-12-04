@@ -646,7 +646,14 @@ export default function AttendancePage() {
                     description="Không có ca làm việc nào trong khoảng thời gian đã chọn."
                   />
                 ) : view === "photos" ? (
-                  <AttendancePhotosView rows={allRows} defaultDate={todayISO()} />
+                  <AttendancePhotosView
+                    rows={allRows}
+                    defaultDate={todayISO()}
+                    onChanged={(msg) => {
+                      setNotice(msg);
+                      setRefreshKey((k) => k + 1);
+                    }}
+                  />
                 ) : view === "grid" ? (
                   <>
                     {(period === "today" || (data?.from && data?.to && data.from === data.to)) && (

@@ -15,7 +15,7 @@ const HINT = {
 // Ràng buộc có giá trị thì phải là số nguyên trong khoảng min–max.
 const isValid = (c) => c.value === undefined || (Number.isInteger(c.value) && c.value >= c.min && c.value <= c.max);
 
-function Switch({ checked, label, onChange }) {
+export function Switch({ checked, label, onChange, disabled = false }) {
   return (
     <button
       type="button"
@@ -23,7 +23,8 @@ function Switch({ checked, label, onChange }) {
       aria-checked={checked}
       aria-label={label}
       onClick={onChange}
-      className={`relative h-6 w-11 shrink-0 rounded-full transition-colors cursor-pointer ${checked ? "bg-[#0F172A]" : "bg-slate-300"}`}
+      disabled={disabled}
+      className={`relative h-6 w-11 shrink-0 rounded-full transition-colors cursor-pointer disabled:cursor-wait disabled:opacity-60 ${checked ? "bg-[#0F172A]" : "bg-slate-300"}`}
     >
       <span className={`absolute left-0.5 top-0.5 h-5 w-5 rounded-full bg-white shadow transition-transform ${checked ? "translate-x-5" : ""}`} />
     </button>

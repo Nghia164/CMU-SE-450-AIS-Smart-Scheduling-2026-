@@ -79,6 +79,8 @@ class DuLieuDauVao(BaseModel):
     approved_leaves: List[NghiPhepDauVao] = []
     constraints: List[RangBuocDauVao] = []
     solver_config: Optional[CauHinhSolver] = None
+    # Kèm lời giải thích kết quả (vì sao đủ/thiếu, vì sao chọn người này) trong kết quả trả về
+    explain: bool = True
 
 
 # --- CẤU TRÚC KẾT QUẢ ĐẦU RA ---
@@ -123,6 +125,10 @@ class KetQuaXepLich(BaseModel):
     unfilled_demands: List[NhuCauThieuDauRa] = []
     statistics: Optional[ThongKeDauRa] = None
     warnings: List[str] = []
+    # Điểm từng thành phần của hàm mục tiêu: [{code, label, value}]
+    objective_breakdown: List[Dict[str, Any]] = []
+    # Giải thích từng suất (ngày, ca, vai trò): xem bo_may_xep_lich/giai_thich.py (GiaiThichSuat)
+    explanations: List[Dict[str, Any]] = []
 
 
 class KiemTraDuLieu:
@@ -170,7 +176,11 @@ class KiemTraDuLieu:
         Kiểm tra ca trước (ngày d) và ca sau (ngày d+1) có vi phạm thời gian nghỉ tối thiểu không.
         Giờ kết thúc ca trước đến giờ bắt đầu ca sau (ngày hôm sau: +24h)
         """
+        start_truoc = KiemTraDuLieu.doiGioSangPhut(s_truoc.start_time)
         end_truoc = KiemTraDuLieu.doiGioSangPhut(s_truoc.end_time)
+        # Ca qua đêm (vd 22:00 - 06:00) kết thúc vào sáng HÔM SAU, không phải sáng cùng ngày
+        if end_truoc <= start_truoc:
+            end_truoc += 24 * 60
         start_sau = KiemTraDuLieu.doiGioSangPhut(s_sau.start_time) + 24 * 60
         rest_min = start_sau - end_truoc
         return rest_min < int(min_rest_hours * 60)

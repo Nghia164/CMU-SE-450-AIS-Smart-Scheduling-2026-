@@ -6,6 +6,8 @@ import {
   addRoleTag,
   updateRoleTag,
   deleteRoleTag,
+  getRoleCatalog,
+  setRoleTagActive,
   deleteShift as deleteShiftApi,
   pauseShift as pauseShiftApi,
 } from "../../../../services/shiftConfigService";
@@ -26,6 +28,9 @@ export function useShiftConfig() {
   const [constraints, setConstraints] = useState(initialConstraints);
   const [generalSettings, setGeneralSettings] = useState(initialGeneralSettings);
   const [roleTags, setRoleTags] = useState([]);
+  // Danh mục đầy đủ kể cả vai trò đang tắt: [{ id, name, active, holder_count }]
+  const [roleCatalog, setRoleCatalog] = useState([]);
+  const [roleBusyId, setRoleBusyId] = useState(null);
   const [roleError, setRoleError] = useState("");
   const [loading, setLoading] = useState(true);
   const [offline, setOffline] = useState(false);
@@ -71,15 +76,38 @@ export function useShiftConfig() {
       .finally(() => setLoading(false));
   };
 
+  const loadRoleCatalog = () =>
+    getRoleCatalog()
+      .then(setRoleCatalog)
+      .catch(() => {});
+
   useEffect(() => {
     loadData();
+    loadRoleCatalog();
   }, []);
+
+  const handleRoleToggle = async (role) => {
+    setRoleError("");
+    setRoleBusyId(role.id);
+    try {
+      const { catalog, message } = await setRoleTagActive(role.id, !role.active);
+      if (catalog.length) setRoleCatalog(catalog);
+      else await loadRoleCatalog();
+      setRoleTags(catalog.filter((r) => r.active).map((r) => r.name));
+      notify(message || (role.active ? `Đã tắt vai trò “${role.name}”.` : `Đã bật vai trò “${role.name}”.`));
+    } catch (err) {
+      setRoleError(err.response?.data?.message || err.message || "Lỗi khi đổi trạng thái vai trò.");
+    } finally {
+      setRoleBusyId(null);
+    }
+  };
 
   const handleRoleAdd = async (roleName) => {
     setRoleError("");
     try {
       const updated = await addRoleTag(roleName);
       setRoleTags(updated);
+      loadRoleCatalog();
       notify(`Đã thêm vai trò “${roleName}”.`);
     } catch (err) {
       setRoleError(err.response?.data?.message || err.message || "Lỗi khi thêm vai trò.");
@@ -91,6 +119,7 @@ export function useShiftConfig() {
     try {
       const updated = await updateRoleTag(oldRole, newRole);
       setRoleTags(updated);
+      loadRoleCatalog();
       notify(`Đã đổi tên vai trò thành “${newRole}”.`);
     } catch (err) {
       setRoleError(err.response?.data?.message || err.message || "Lỗi khi sửa vai trò.");
@@ -102,6 +131,7 @@ export function useShiftConfig() {
     try {
       const updated = await deleteRoleTag(roleName);
       setRoleTags(updated);
+      loadRoleCatalog();
       notify(`Đã xóa vai trò “${roleName}”.`);
     } catch (err) {
       setRoleError(err.response?.data?.message || err.message || "Vai trò đang được sử dụng");
@@ -226,7 +256,7 @@ export function useShiftConfig() {
 
   const tabs = [
     ["shifts", "Danh mục ca", shifts.length],
-    ["roles", "Danh mục vai trò", roleTags.length],
+    ["roles", "Danh mục vai trò", roleCatalog.length || roleTags.length],
     ["constraints", "Ràng buộc", `${constraints.filter((c) => c.enabled).length}/${constraints.length}`],
     ["general", "Cấu hình chung", "3 mục"],
   ];
@@ -238,6 +268,9 @@ export function useShiftConfig() {
     constraints,
     generalSettings,
     roleTags,
+    roleCatalog,
+    roleBusyId,
+    handleRoleToggle,
     roleError,
     loading,
     offline,

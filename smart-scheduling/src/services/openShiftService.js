@@ -420,15 +420,16 @@ export async function claimOpenShift(shiftId, employee, expectedVersion) {
 
   const rawShiftId = String(actualShiftId).replace(/\D/g, "");
 
+  // Optimistic Locking: gửi kèm phiên bản ca mà nhân viên đang thấy, server trả 409 nếu đã cũ
+  const body = {
+    employee_id: actualEmployee?.employeeId || actualEmployee?.id,
+    note: actualEmployee?.note || "",
+    version: expectedVersion,
+  };
+
   try {
-    const res = await httpClient.post(`/staff/open-shifts/${rawShiftId}/claim`, {
-      employee_id: actualEmployee?.employeeId || actualEmployee?.id,
-      note: actualEmployee?.note || "",
-    }).catch(() =>
-      httpClient.post(`/employees/open-shifts/${rawShiftId}/claim`, {
-        employee_id: actualEmployee?.employeeId || actualEmployee?.id,
-        note: actualEmployee?.note || "",
-      })
+    const res = await httpClient.post(`/staff/open-shifts/${rawShiftId}/claim`, body).catch(() =>
+      httpClient.post(`/employees/open-shifts/${rawShiftId}/claim`, body)
     );
 
     createNotification({

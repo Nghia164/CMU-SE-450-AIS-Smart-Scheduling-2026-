@@ -1,4 +1,4 @@
-# ===== Secrets / environment =====
+# ===== Bí mật / cấu hình máy =====
 .env
 .env.*
 !.env.example
@@ -9,25 +9,27 @@
 credentials*.json
 service-account*.json
 auth.json
+.firebase/
+.firebaserc
 
-# ===== Logs =====
+# ===== Log =====
 *.log
 logs/
 
-# ===== PHP / Laravel =====
+# ===== Thư viện và file build =====
 vendor/
-Be_tao_lich/storage/*.key
+node_modules/
+dist/
+dist-ssr/
+coverage/
+
+# ===== PHP / Laravel =====
 Be_tao_lich/storage/backups/
 Be_tao_lich/public/storage
 Be_tao_lich/public/hot
 Be_tao_lich/public/build
 .phpunit.result.cache
-
-# ===== Node / React =====
-node_modules/
-dist/
-dist-ssr/
-coverage/
+.phpunit.cache/
 
 # ===== Python =====
 __pycache__/
@@ -38,13 +40,31 @@ venv/
 .mypy_cache/
 .ruff_cache/
 
-# ===== Exported data (may contain real payroll data) =====
+# ===== Database =====
+*.sqlite
+*.sqlite3
+# Bản sinh cho buổi tập (bản chính thức nằm trong Be_tao_lich/database/demo/sql/)
+Be_tao_lich/database/demo/sql_tap/
+Be_tao_lich/database/demo/.mail_truoc_demo
+
+# ===== Dữ liệu xuất ra (có thể chứa lương thật) =====
 *.xlsx
 *.xls
+# Ngoại trừ tài liệu nộp của nhóm
+!Capston_C1SE.57/**/*.xlsx
 
-# ===== Editor / OS =====
+# ===== Nháp, bản sao lưu, ngoài phạm vi nộp =====
+Out-Scope/
+_to_delete/
+scratch/
+*.zip
+*.bak
+~$*
+
+# ===== Trình soạn thảo / hệ điều hành =====
 .vscode/
 .idea/
 .DS_Store
 Thumbs.db
+desktop.ini
 *.swp

@@ -391,13 +391,7 @@ class XinNghiController extends Controller
                 $startTime = $cm ? substr($cm->gio_bat_dau, 0, 5) : '06:00';
                 $endTime = $cm ? substr($cm->gio_ket_thuc, 0, 5) : '12:00';
 
-                $cCode = 'morning';
-                $sH = $cm ? (int)substr($cm->gio_bat_dau, 0, 2) : 6;
-                if ($cm && (stripos($cm->ten_ca, 'chiều') !== false || ($sH >= 12 && $sH < 17))) {
-                    $cCode = 'afternoon';
-                } elseif ($cm && (stripos($cm->ten_ca, 'tối') !== false || $sH >= 17)) {
-                    $cCode = 'evening';
-                }
+                $cCode = \App\Support\MaCa::cua($cm ? (int) $cm->ca_mau_id : null, $cm?->ten_ca, $cm?->gio_bat_dau);
 
                 $shifts[] = [
                     'id'               => 'shift_' . $pc->phan_cong_ca_id,

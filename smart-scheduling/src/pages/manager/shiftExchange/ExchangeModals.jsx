@@ -7,7 +7,7 @@ import { validateNote } from "../../../lib/validators";
 const outlineBtn = "h-10 rounded-lg border border-slate-200 bg-white px-4 text-[14px] font-medium text-slate-800 hover:bg-slate-50";
 
 // Một bên của yêu cầu (người xin đổi / người nhận đổi) trong hộp thoại chi tiết
-function Side({ title, name, role, tag, shift }) {
+function Side({ title, name, role, tag, shift, emptyText = "Trực thay ca (không đổi lại ca)", emptyClass = "font-medium text-teal-700" }) {
   return (
     <div>
       <p className="text-[12px] font-semibold uppercase tracking-wide text-slate-500">{title}</p>
@@ -20,18 +20,44 @@ function Side({ title, name, role, tag, shift }) {
             <p className="text-slate-600">{shiftText(shift)}</p>
           </>
         ) : (
-          <p className="font-medium text-teal-700">Trực thay ca (không đổi lại ca)</p>
+          <p className={emptyClass}>{emptyText}</p>
         )}
       </div>
     </div>
   );
 }
 
-const CHECKS = [
-  (r) => <>Kỹ năng tương thích: cả hai đều có vai trò <b>{r.requesterRole}</b></>,
-  () => <>Không trùng với ca làm khác trong ngày</>,
-  () => <>Thời gian nghỉ tối thiểu giữa hai ca (≥ 8 giờ)</>,
-];
+// Kết quả kiểm tra điều kiện do backend tính thật (DoiCaService::danhSachKiemTraDoiCa)
+function CheckList({ checks }) {
+  if (!Array.isArray(checks) || checks.length === 0) {
+    return (
+      <p className="text-[13px] text-slate-500">
+        Yêu cầu đã được xử lý; điều kiện xếp lịch được kiểm tra tại thời điểm duyệt.
+      </p>
+    );
+  }
+  return (
+    <ul className="space-y-1.5 text-[13px] text-slate-700">
+      {checks.map((c) => (
+        <li key={c.key} className="flex items-start gap-2">
+          {c.ok ? (
+            <svg viewBox="0 0 20 20" fill="none" stroke="#10b981" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" className="mt-0.5 h-4 w-4 shrink-0" aria-label="Đạt">
+              <path d="m4 10 4 4 8-8" />
+            </svg>
+          ) : (
+            <svg viewBox="0 0 20 20" fill="none" stroke="#e11d48" strokeWidth="2.2" strokeLinecap="round" className="mt-0.5 h-4 w-4 shrink-0" aria-label="Không đạt">
+              <path d="M5 5l10 10M15 5L5 15" />
+            </svg>
+          )}
+          <span>
+            <span className={c.ok ? "" : "font-medium text-rose-700"}>{c.label}</span>
+            {!c.ok && c.detail && <span className="block text-[12.5px] text-rose-600">{c.detail}</span>}
+          </span>
+        </li>
+      ))}
+    </ul>
+  );
+}
 
 // Hộp thoại chi tiết + đối soát ràng buộc (US 2.13)
 export function ExchangeDetailModal({ req, onClose, onApprove, onReject }) {
@@ -47,7 +73,15 @@ export function ExchangeDetailModal({ req, onClose, onApprove, onReject }) {
           </div>
 
           <div className="grid gap-6 sm:grid-cols-2 sm:divide-x sm:divide-slate-100">
-            <Side title="Người xin đổi" name={req.requesterName} role={req.requesterRole} tag={req.requesterRoleTag} shift={req.requesterShift} />
+            <Side
+              title="Người xin đổi"
+              name={req.requesterName}
+              role={req.requesterRole}
+              tag={req.requesterRoleTag}
+              shift={req.requesterShift}
+              emptyText="Ca gốc không còn trong lịch"
+              emptyClass="font-medium text-slate-500"
+            />
             <div className="sm:pl-6">
               <Side title="Người nhận đổi" name={req.targetEmployeeName} role={req.targetEmployeeRole} tag={req.targetEmployeeRoleTag} shift={req.targetShift} />
             </div>
@@ -55,16 +89,7 @@ export function ExchangeDetailModal({ req, onClose, onApprove, onReject }) {
 
           <div>
             <p className="mb-2 font-semibold">Kiểm tra điều kiện xếp lịch</p>
-            <ul className="space-y-1.5 text-[13px] text-slate-700">
-              {CHECKS.map((c, i) => (
-                <li key={i} className="flex items-start gap-2">
-                  <svg viewBox="0 0 20 20" fill="none" stroke="#10b981" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true">
-                    <path d="m4 10 4 4 8-8" />
-                  </svg>
-                  <span>{c(req)}</span>
-                </li>
-              ))}
-            </ul>
+            <CheckList checks={req.checks} />
           </div>
 
           <p className="text-[13px] text-slate-600">
@@ -80,7 +105,13 @@ export function ExchangeDetailModal({ req, onClose, onApprove, onReject }) {
                 <button type="button" onClick={() => onReject(req)} className="h-10 rounded-lg border border-rose-200 bg-white px-4 text-[14px] font-medium text-rose-600 hover:bg-rose-50">
                   Từ chối
                 </button>
-                <button type="button" onClick={() => onApprove(req.id)} className="h-10 rounded-lg bg-[#0F172A] px-4 text-[14px] font-medium text-white hover:bg-[#1E293B] cursor-pointer">
+                <button
+                  type="button"
+                  onClick={() => onApprove(req.id)}
+                  disabled={req.checksPassed === false}
+                  title={req.checksPassed === false ? "Còn điều kiện không đạt, không thể phê duyệt" : undefined}
+                  className="h-10 rounded-lg bg-[#0F172A] px-4 text-[14px] font-medium text-white hover:bg-[#1E293B] cursor-pointer disabled:cursor-not-allowed disabled:opacity-50"
+                >
                   Phê duyệt & cập nhật lịch
                 </button>
               </>

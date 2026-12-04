@@ -4,14 +4,11 @@ import {
   employeeRoster,
   initialConstraints,
   initialShiftDemands,
-  getSavedSchedules,
   saveSchedules,
   confirmSchedule,
-  isScheduleConfirmed,
   getShiftInfo,
   getWeekDays,
   getCurrentWeekLabel,
-  subscribeSchedule,
   getScheduleInputConfig,
   saveScheduleDemand,
   generateScheduleORTools,
@@ -126,15 +123,17 @@ export function useScheduleManagement() {
       const timeRange = s.startTime && s.endTime ? `${s.startTime.slice(0, 5)} - ${s.endTime.slice(0, 5)}` : "";
       const defaultName = s.name ? (timeRange ? `${s.name} (${timeRange})` : s.name) : `Ca ${shiftId}`;
 
+      // Tên, nhãn, giờ, màu luôn lấy theo ca mẫu hiện tại (backend). Cấu hình đã lưu trước đây có thể mang
+      // nhãn sai (vd ca đêm từng bị lưu nhãn "Sáng"), chỉ giữ lại số lượng nhân sự từ cấu hình đã lưu.
       const base = existing
         ? {
             ...existing,
             id: code,
             shiftId,
-            name: existing.name || defaultName,
-            shortName: existing.shortName || s.shortName || s.name,
-            time: existing.time || timeRange,
-            color: existing.color || s.color || "blue",
+            name: defaultName || existing.name,
+            shortName: s.shortName || s.name || existing.shortName,
+            time: timeRange || existing.time,
+            color: s.color || existing.color || "blue",
           }
         : {
             id: code,
@@ -446,6 +445,10 @@ export function useScheduleManagement() {
         setTimeout(() => {
           setGenerationSuccess(false);
           setActiveModal(null);
+          // Mở ngay lịch nháp vừa tạo (đúng tuần) để xem phân bổ, ca thiếu và giải thích trước khi xác nhận
+          navigate("/manager/schedule/created", {
+            state: { weekMonday: currentWeekMonday, view: "grid", justGenerated: true },
+          });
         }, 900);
       } else {
         throw new Error(res?.message || "Không thể tạo lịch");

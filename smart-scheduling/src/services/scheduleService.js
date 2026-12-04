@@ -115,6 +115,25 @@ export async function removeScheduleAssignment(phanCongCaId) {
   return res.data;
 }
 
+/**
+ * Giải thích lịch tuần đang áp dụng: vì sao mỗi suất đủ / thiếu, vì sao chọn / không chọn từng người
+ * (do bộ máy OR-Tools tính lại theo đúng ràng buộc; phản ánh cả các chỉnh sửa tay)
+ */
+export async function getScheduleExplanations(weekMonday) {
+  const res = await httpClient.get("/schedule/explanations", { params: { weekMonday } });
+  return res.data;
+}
+
+/**
+ * Vì sao chọn A mà không chọn B cho một suất: giải lại khi ép B vào suất đó và so điểm
+ */
+export async function compareScheduleCandidates({ weekMonday, date, shiftId, roleTagId, chosenEmployeeId, alternativeEmployeeId }) {
+  const res = await httpClient.post("/schedule/explanations/compare", {
+    weekMonday, date, shiftId, roleTagId, chosenEmployeeId, alternativeEmployeeId,
+  });
+  return res.data;
+}
+
 export async function confirmWeeklySchedule(weekMonday) {
   const res = await httpClient.post("/schedule/confirm", { weekMonday });
   return res.data;

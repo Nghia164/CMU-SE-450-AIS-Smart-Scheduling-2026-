@@ -68,7 +68,8 @@ export function OpenShiftFormModal({ shift, shifts, catalog, prefill, weekMonday
     if (!noteCheck.valid) return setError(noteCheck.error);
 
     const payload = {
-      ...(shift && { id: shift.id }),
+      // version: phiên bản ca lúc mở form, để server phát hiện người khác đã thay đổi (Optimistic Locking)
+      ...(shift && { id: shift.id, version: shift.version }),
       date: form.date,
       shiftCode: form.shiftCode,
       shiftName: picked?.name,

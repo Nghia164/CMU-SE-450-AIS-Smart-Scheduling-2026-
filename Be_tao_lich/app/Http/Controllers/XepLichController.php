@@ -19,6 +19,7 @@ use App\Services\ThongBaoService;
 use App\Models\RangBuoc;
 use App\Models\LichLamViec;
 use App\Models\PhanCongCa;
+use App\Support\MaCa;
 
 class XepLichController extends Controller
 {
@@ -39,9 +40,8 @@ class XepLichController extends Controller
             ->map(function ($s) {
                 $start = $s->gio_bat_dau;
                 $end = $s->gio_ket_thuc;
-                $code = 'morning';
-                if (stripos($s->ten_ca, 'chiều') !== false) $code = 'afternoon';
-                elseif (stripos($s->ten_ca, 'tối') !== false) $code = 'evening';
+                // Mã ca không trùng (ca đêm có mã riêng, không bị gộp với ca sáng)
+                $code = MaCa::cua((int) $s->ca_mau_id, $s->ten_ca, $start);
 
                 $sMin = (int)substr($start, 0, 2) * 60 + (int)substr($start, 3, 2);
                 $eMin = (int)substr($end, 0, 2) * 60 + (int)substr($end, 3, 2);
@@ -76,6 +76,8 @@ class XepLichController extends Controller
             ->join('tai_khoans', 'nhan_viens.tai_khoan_id', '=', 'tai_khoans.tai_khoan_id')
             ->where('tai_khoans.vai_tro', 'STAFF')
             ->where('nhan_viens.trang_thai', 'ACTIVE')
+            // Tài khoản bị khóa không đăng nhập / chấm công được: không đưa vào xếp lịch
+            ->where('tai_khoans.trang_thai', '!=', 'LOCKED')
             ->orderBy('nhan_viens.nhan_vien_id', 'asc')
             ->get()
             ->map(function ($nv) {
@@ -101,6 +103,10 @@ class XepLichController extends Controller
             $scheduleCtrl->getInputConfig(new Request(['weekMonday' => $weekMonday]));
             $demandsQuery = NhuCauCa::whereBetween('ngay_lam', [$monDate, $sunDate])->get();
         }
+
+        // Vai trò đang tắt: bỏ định biên cũ của vai trò đó (quản lý không còn thấy / chỉnh được trong cấu hình định biên)
+        $vaiTroDangBat = collect($roles)->pluck('id')->map(fn ($v) => (int) $v)->all();
+        $demandsQuery = $demandsQuery->filter(fn ($nc) => in_array((int) $nc->role_tag_id, $vaiTroDangBat, true))->values();
 
         $demands = $demandsQuery->map(function ($nc) use ($mon) {
             $dayIdx = $mon->diffInDays(Carbon::parse($nc->ngay_lam));
@@ -220,7 +226,17 @@ class XepLichController extends Controller
      */
     public function goiPythonSolver(array $payload): array
     {
-        $pythonServiceUrl = config('services.scheduling.url', 'http://127.0.0.1:8010/api/v1/xep-lich');
+        return $this->goiDichVuXepLich('', '--solve', $payload, 'status');
+    }
+
+    /**
+     * Gọi một chức năng của scheduling-service: qua HTTP, không được thì chạy CLI.
+     * $duongDan: '' (xếp lịch), '/giai-thich', '/so-sanh'; $cheDoCli: --solve | --giai-thich | --so-sanh;
+     * $khoaBatBuoc: khóa phải có trong JSON kết quả để coi là hợp lệ.
+     */
+    public function goiDichVuXepLich(string $duongDan, string $cheDoCli, array $payload, string $khoaBatBuoc): array
+    {
+        $pythonServiceUrl = rtrim(config('services.scheduling.url', 'http://127.0.0.1:8010/api/v1/xep-lich'), '/') . $duongDan;
         $httpTimeout = (int) config('services.scheduling.timeout', 30);
 
         // 1. Thử gọi qua HTTP tới FastAPI service (với connectTimeout ngắn 3s để fallback nhanh nếu service chưa bật)
@@ -228,7 +244,7 @@ class XepLichController extends Controller
             $response = Http::connectTimeout(3)->timeout($httpTimeout)->post($pythonServiceUrl, $payload);
             if ($response->successful()) {
                 $data = $response->json();
-                if (is_array($data) && isset($data['status'])) {
+                if (is_array($data) && array_key_exists($khoaBatBuoc, $data)) {
                     return $data;
                 }
                 throw new \Exception('Kết quả JSON từ Python FastAPI không hợp lệ: ' . $response->body());
@@ -248,7 +264,7 @@ class XepLichController extends Controller
         }
 
         $pythonExecutable = config('services.scheduling.python_path', 'python');
-        $process = new Process([$pythonExecutable, 'main.py', '--solve'], $serviceDir);
+        $process = new Process([$pythonExecutable, 'main.py', $cheDoCli], $serviceDir);
         // php artisan serve (Windows) chỉ truyền một số biến môi trường cho tiến trình web:
         // thiếu SystemRoot -> lỗi Winsock; thiếu USERPROFILE/APPDATA -> Python không thấy thư viện cài theo user (pip --user).
         if (DIRECTORY_SEPARATOR === '\\') {
@@ -274,7 +290,7 @@ class XepLichController extends Controller
         }
 
         $output = json_decode($process->getOutput(), true);
-        if (!$output || !isset($output['status'])) {
+        if (!is_array($output) || !array_key_exists($khoaBatBuoc, $output)) {
             throw new \Exception('Kết quả trả về từ Python Solver không hợp lệ: ' . $process->getOutput());
         }
 
@@ -410,7 +426,8 @@ class XepLichController extends Controller
                 $dateA = $a['date'];
                 $shiftId = (int)$a['shift_id'];
                 $roleId = (int)$a['role_tag_id'];
-                $nhuCauId = $mapNhuCau["{$dateA}_{$shiftId}_{$roleId}"] ?? ($nhuCauCas->first()?->nhu_cau_ca_id ?? 1);
+                // Không có nhu cầu ca tương ứng thì để NULL (khóa ngoại không cho trỏ tới id giả)
+                $nhuCauId = $mapNhuCau["{$dateA}_{$shiftId}_{$roleId}"] ?? ($nhuCauCas->first()?->nhu_cau_ca_id ?? null);
 
                 $batchPhanCong[] = [
                     'lich_id'        => $lich->lich_id,
@@ -438,83 +455,9 @@ class XepLichController extends Controller
                 '/manager/schedule'
             );
 
-            // D. Tạo ma trận đầy đủ 21 ô schedules kèm demand từ MySQL để React hiển thị tức thì
+            // D. Ma trận ô lịch (mỗi ca đang hoạt động × 7 ngày) kèm định biên để React hiển thị tức thì
             $dayKeys = ['T2', 'T3', 'T4', 'T5', 'T6', 'T7', 'CN'];
-            $shiftKeys = ['morning', 'afternoon', 'evening'];
-            $schedulesMap = [];
-
-            // 1. Khởi tạo sẵn 21 ô
-            foreach ($shiftKeys as $sKey) {
-                foreach ($dayKeys as $idx => $dKey) {
-                    $curDate = $mon->copy()->addDays($idx)->format('Y-m-d');
-                    $sName = $sKey === 'morning' ? 'Ca sáng (06:00 - 12:00)' : ($sKey === 'afternoon' ? 'Ca chiều (12:00 - 17:00)' : 'Ca tối (17:00 - 21:00)');
-                    $sShort = $sKey === 'morning' ? 'Sáng' : ($sKey === 'afternoon' ? 'Chiều' : 'Tối');
-                    $sTime = $sKey === 'morning' ? '06:00 - 12:00' : ($sKey === 'afternoon' ? '12:00 - 17:00' : '17:00 - 21:00');
-
-                    $key = "{$sKey}_{$dKey}";
-                    $schedulesMap[$key] = [
-                        'key'           => $key,
-                        'shiftId'       => $sKey,
-                        'dayId'         => $dKey,
-                        'date'          => $curDate,
-                        'required'      => 0,
-                        'total'         => 0,
-                        'phucVu'        => 0,
-                        'phaChe'        => 0,
-                        'thuNgan'       => 0,
-                        'assigned'      => [],
-                        'assigned_count'=> 0,
-                        'missing'       => 0,
-                        'is_satisfied'  => true,
-                        'demand'        => [
-                            'id'        => $sKey,
-                            'name'      => $sName,
-                            'shortName' => $sShort,
-                            'time'      => $sTime,
-                            'total'     => 0,
-                            'phucVu'    => 0,
-                            'phaChe'    => 0,
-                            'thuNgan'   => 0,
-                        ],
-                    ];
-                }
-            }
-
-            // 2. Điền định biên nhu cầu từ bảng nhu_cau_cas
-            $caMauList = CaMau::where('trang_thai', 'ACTIVE')->get();
-            $caCodeMap = [];
-            foreach ($caMauList as $cm) {
-                $cCode = 'morning';
-                if (stripos($cm->ten_ca, 'chiều') !== false) $cCode = 'afternoon';
-                elseif (stripos($cm->ten_ca, 'tối') !== false) $cCode = 'evening';
-                $caCodeMap[$cm->ca_mau_id] = $cCode;
-            }
-
-            foreach ($nhuCauCas as $nc) {
-                $dayDiff = $mon->diffInDays(Carbon::parse($nc->ngay_lam));
-                $dKey = $dayKeys[$dayDiff] ?? 'T2';
-                $cCode = $caCodeMap[$nc->ca_mau_id] ?? 'morning';
-                $cellKey = "{$cCode}_{$dKey}";
-
-                if (isset($schedulesMap[$cellKey])) {
-                    $soLuong = (int)$nc->so_luong_can;
-                    $schedulesMap[$cellKey]['required'] += $soLuong;
-                    $schedulesMap[$cellKey]['total'] += $soLuong;
-                    $schedulesMap[$cellKey]['demand']['total'] += $soLuong;
-
-                    $rId = (int)$nc->role_tag_id;
-                    if ($rId === 1 || $rId === 4) {
-                        $schedulesMap[$cellKey]['phucVu'] += $soLuong;
-                        $schedulesMap[$cellKey]['demand']['phucVu'] += $soLuong;
-                    } elseif ($rId === 2) {
-                        $schedulesMap[$cellKey]['phaChe'] += $soLuong;
-                        $schedulesMap[$cellKey]['demand']['phaChe'] += $soLuong;
-                    } elseif ($rId === 3) {
-                        $schedulesMap[$cellKey]['thuNgan'] += $soLuong;
-                        $schedulesMap[$cellKey]['demand']['thuNgan'] += $soLuong;
-                    }
-                }
-            }
+            [$schedulesMap] = $this->khoiTaoMaTranLich($mon, $nhuCauCas);
 
             // 3. Phân bổ danh sách nhân viên vào từng ca
             $shiftsById = collect($duLieuDauVao['shifts'])->keyBy('id');
@@ -643,91 +586,18 @@ class XepLichController extends Controller
                 ]);
             }
 
-            // Nhóm theo shiftKey dạng morning_T2, afternoon_T3... để tương thích với React
+            // Nhóm theo khóa "<mã ca>_<ngày>" (ví dụ morning_T2, night_T3) để tương thích với React
             $dayKeys = ['T2', 'T3', 'T4', 'T5', 'T6', 'T7', 'CN'];
-            $shiftKeys = ['morning', 'afternoon', 'evening'];
-            $schedulesMap = [];
-
-            // 1. Khởi tạo sẵn toàn bộ 21 ô ma trận
-            foreach ($shiftKeys as $sKey) {
-                foreach ($dayKeys as $idx => $dKey) {
-                    $curDate = $mon->copy()->addDays($idx)->format('Y-m-d');
-                    $sName = $sKey === 'morning' ? 'Ca sáng (06:00 - 12:00)' : ($sKey === 'afternoon' ? 'Ca chiều (12:00 - 17:00)' : 'Ca tối (17:00 - 21:00)');
-                    $sShort = $sKey === 'morning' ? 'Sáng' : ($sKey === 'afternoon' ? 'Chiều' : 'Tối');
-                    $sTime = $sKey === 'morning' ? '06:00 - 12:00' : ($sKey === 'afternoon' ? '12:00 - 17:00' : '17:00 - 21:00');
-
-                    $key = "{$sKey}_{$dKey}";
-                    $schedulesMap[$key] = [
-                        'key'           => $key,
-                        'shiftId'       => $sKey,
-                        'dayId'         => $dKey,
-                        'date'          => $curDate,
-                        'required'      => 0,
-                        'total'         => 0,
-                        'phucVu'        => 0,
-                        'phaChe'        => 0,
-                        'thuNgan'       => 0,
-                        'assigned'      => [],
-                        'assigned_count'=> 0,
-                        'missing'       => 0,
-                        'is_satisfied'  => true,
-                        'demand'        => [
-                            'id'        => $sKey,
-                            'name'      => $sName,
-                            'shortName' => $sShort,
-                            'time'      => $sTime,
-                            'total'     => 0,
-                            'phucVu'    => 0,
-                            'phaChe'    => 0,
-                            'thuNgan'   => 0,
-                        ],
-                    ];
-                }
-            }
-
-            // 2. Điền định biên nhu cầu từ bảng nhu_cau_cas
-            $caMauList = CaMau::where('trang_thai', 'ACTIVE')->get();
-            $caCodeMap = [];
-            foreach ($caMauList as $cm) {
-                $cCode = 'morning';
-                if (stripos($cm->ten_ca, 'chiều') !== false) $cCode = 'afternoon';
-                elseif (stripos($cm->ten_ca, 'tối') !== false) $cCode = 'evening';
-                $caCodeMap[$cm->ca_mau_id] = $cCode;
-            }
-
-            $nhuCaus = NhuCauCa::whereBetween('ngay_lam', [$monDate, $sunDate])->get();
-
-            foreach ($nhuCaus as $nc) {
-                $dayDiff = $mon->diffInDays(Carbon::parse($nc->ngay_lam));
-                $dKey = $dayKeys[$dayDiff] ?? 'T2';
-                $cCode = $caCodeMap[$nc->ca_mau_id] ?? 'morning';
-                $cellKey = "{$cCode}_{$dKey}";
-
-                if (isset($schedulesMap[$cellKey])) {
-                    $soLuong = (int)$nc->so_luong_can;
-                    $schedulesMap[$cellKey]['required'] += $soLuong;
-                    $schedulesMap[$cellKey]['total'] += $soLuong;
-                    $schedulesMap[$cellKey]['demand']['total'] += $soLuong;
-
-                    $rId = (int)$nc->role_tag_id;
-                    if ($rId === 1 || $rId === 4) {
-                        $schedulesMap[$cellKey]['phucVu'] += $soLuong;
-                        $schedulesMap[$cellKey]['demand']['phucVu'] += $soLuong;
-                    } elseif ($rId === 2) {
-                        $schedulesMap[$cellKey]['phaChe'] += $soLuong;
-                        $schedulesMap[$cellKey]['demand']['phaChe'] += $soLuong;
-                    } elseif ($rId === 3) {
-                        $schedulesMap[$cellKey]['thuNgan'] += $soLuong;
-                        $schedulesMap[$cellKey]['demand']['thuNgan'] += $soLuong;
-                    }
-                }
-            }
+            [$schedulesMap, $caCodeMap] = $this->khoiTaoMaTranLich(
+                $mon,
+                NhuCauCa::whereBetween('ngay_lam', [$monDate, $sunDate])->get()
+            );
 
             // 3. Phân bổ các phân công từ bảng phan_cong_cas
             foreach ($phanCongs as $pc) {
                 $dayDiff = $mon->diffInDays(Carbon::parse($pc->ngay_lam));
                 $dayId = $dayKeys[$dayDiff] ?? 'T2';
-                $cCode = $caCodeMap[$pc->ca_mau_id] ?? 'morning';
+                $cCode = $caCodeMap[$pc->ca_mau_id] ?? MaCa::cua((int) $pc->ca_mau_id, $pc->caMau?->ten_ca, $pc->caMau?->gio_bat_dau);
                 $key = "{$cCode}_{$dayId}";
 
                 $nv = $pc->nhanVien;
@@ -909,6 +779,10 @@ class XepLichController extends Controller
         if (!$nv || $nv->trang_thai !== 'ACTIVE' || !$ca) {
             return response()->json(['status' => false, 'message' => 'Nhân viên hoặc ca không hợp lệ.'], 422);
         }
+        // Tài khoản bị khóa: không đăng nhập, không chấm công được nên không được xếp ca
+        if (strtoupper((string) ($nv->taiKhoan?->trang_thai ?? '')) === 'LOCKED') {
+            return response()->json(['status' => false, 'message' => 'Tài khoản của nhân viên đang bị khóa, không thể xếp ca.'], 422);
+        }
         // Đơn nghỉ đã duyệt
         if (YeuCauNghi::whereIn('trang_thai', ['APPROVED', 'DA_DUYET'])->where('nhan_vien_id', $nvId)->where('tu_ngay', '<=', $date)->where('den_ngay', '>=', $date)->exists()) {
             return response()->json(['status' => false, 'message' => 'Nhân viên có đơn nghỉ phép đã duyệt vào ngày này.'], 422);
@@ -954,5 +828,181 @@ class XepLichController extends Controller
         }
         $pc->delete();
         return response()->json(['status' => true, 'message' => 'Đã xóa nhân viên khỏi ca.']);
+    }
+
+    /**
+     * Lịch đang áp dụng của tuần, theo định dạng scheduling-service: [{employee_id, day_index, shift_id, role_tag_id}]
+     * (vai trò lấy từ nhu cầu ca đã gán; không có thì lấy vai trò của nhân viên)
+     */
+    private function phanCongHienTai(string $monDate, string $sunDate): array
+    {
+        $lich = LichLamViec::where('tu_ngay', '<=', $monDate)
+            ->where('den_ngay', '>=', $sunDate)
+            ->uuTien()
+            ->first();
+        if (!$lich) {
+            return [];
+        }
+
+        $mon = Carbon::parse($monDate);
+        return PhanCongCa::query()
+            ->leftJoin('nhu_cau_cas', 'nhu_cau_cas.nhu_cau_ca_id', '=', 'phan_cong_cas.nhu_cau_ca_id')
+            ->join('nhan_viens', 'nhan_viens.nhan_vien_id', '=', 'phan_cong_cas.nhan_vien_id')
+            ->where('phan_cong_cas.lich_id', $lich->lich_id)
+            ->where('phan_cong_cas.trang_thai', '!=', 'ON_LEAVE')
+            ->whereBetween('phan_cong_cas.ngay_lam', [$monDate, $sunDate])
+            ->get([
+                'phan_cong_cas.nhan_vien_id', 'phan_cong_cas.ca_mau_id', 'phan_cong_cas.ngay_lam',
+                DB::raw('COALESCE(nhu_cau_cas.role_tag_id, nhan_viens.role_tag_id) as vai_tro_id'),
+            ])
+            ->map(fn ($pc) => [
+                'employee_id' => (int) $pc->nhan_vien_id,
+                'day_index'   => (int) $mon->diffInDays(Carbon::parse($pc->ngay_lam)),
+                'shift_id'    => (int) $pc->ca_mau_id,
+                'role_tag_id' => (int) $pc->vai_tro_id,
+            ])
+            ->values()
+            ->toArray();
+    }
+
+    /**
+     * Giải thích lịch tuần đang áp dụng (kể cả đã chỉnh tay):
+     * vì sao mỗi suất đủ / thiếu người, vì sao chọn người này, vì sao không chọn người kia.
+     * Endpoint: GET /api/schedule/explanations?weekMonday=YYYY-MM-DD
+     */
+    public function giaiThichLich(Request $request)
+    {
+        $weekMonday = $request->query('weekMonday') ?? $request->query('week_monday');
+        if (!$weekMonday || !strtotime($weekMonday)) {
+            return response()->json(['status' => false, 'message' => 'Thiếu hoặc sai weekMonday (YYYY-MM-DD).'], 422);
+        }
+        $mon = Carbon::parse($weekMonday)->startOfWeek(Carbon::MONDAY);
+        $monDate = $mon->format('Y-m-d');
+        $sunDate = $mon->copy()->addDays(6)->format('Y-m-d');
+
+        try {
+            $phanCong = $this->phanCongHienTai($monDate, $sunDate);
+            if (empty($phanCong)) {
+                return response()->json(['status' => true, 'has_schedule' => false, 'weekMonday' => $monDate,
+                    'message' => 'Tuần này chưa có lịch để giải thích.', 'explanations' => []]);
+            }
+            $ketQua = $this->goiDichVuXepLich('/giai-thich', '--giai-thich', [
+                'du_lieu'             => $this->layDuLieuXepLich($monDate),
+                'current_assignments' => $phanCong,
+            ], 'explanations');
+
+            return response()->json(array_merge(['status' => true, 'has_schedule' => true, 'weekMonday' => $monDate], $ketQua));
+        } catch (\Throwable $e) {
+            Log::error('Lỗi giải thích lịch: ' . $e->getMessage());
+            return response()->json(['status' => false, 'message' => 'Không tạo được phần giải thích: ' . $e->getMessage()], 500);
+        }
+    }
+
+    /**
+     * Vì sao chọn nhân viên A mà không chọn B cho một suất (ngày, ca, vai trò)?
+     * Endpoint: POST /api/schedule/explanations/compare
+     * Body: weekMonday, date (YYYY-MM-DD), shiftId, roleTagId, chosenEmployeeId, alternativeEmployeeId
+     */
+    public function soSanhNhanVien(Request $request)
+    {
+        $data = $request->validate([
+            'weekMonday'            => 'required|date',
+            'date'                  => 'required|date',
+            'shiftId'               => 'required|integer',
+            'roleTagId'             => 'required|integer',
+            'chosenEmployeeId'      => 'required|integer',
+            'alternativeEmployeeId' => 'required|integer|different:chosenEmployeeId',
+        ]);
+        $mon = Carbon::parse($data['weekMonday'])->startOfWeek(Carbon::MONDAY);
+        $monDate = $mon->format('Y-m-d');
+        $sunDate = $mon->copy()->addDays(6)->format('Y-m-d');
+        $dayIndex = (int) $mon->diffInDays(Carbon::parse($data['date']), false);
+        if ($dayIndex < 0 || $dayIndex > 6) {
+            return response()->json(['status' => false, 'message' => 'Ngày cần so sánh không thuộc tuần đã chọn.'], 422);
+        }
+
+        try {
+            $ketQua = $this->goiDichVuXepLich('/so-sanh', '--so-sanh', [
+                'du_lieu'                 => $this->layDuLieuXepLich($monDate),
+                'current_assignments'     => $this->phanCongHienTai($monDate, $sunDate),
+                'day_index'               => $dayIndex,
+                'shift_id'                => (int) $data['shiftId'],
+                'role_tag_id'             => (int) $data['roleTagId'],
+                'chosen_employee_id'      => (int) $data['chosenEmployeeId'],
+                'alternative_employee_id' => (int) $data['alternativeEmployeeId'],
+            ], 'verdict');
+
+            return response()->json(array_merge(['status' => true], $ketQua));
+        } catch (\Throwable $e) {
+            Log::error('Lỗi so sánh phương án xếp lịch: ' . $e->getMessage());
+            return response()->json(['status' => false, 'message' => 'Không so sánh được: ' . $e->getMessage()], 500);
+        }
+    }
+
+    /**
+     * Dựng ma trận ô lịch tuần: mỗi ca đang hoạt động × 7 ngày, khóa "<mã ca>_<ngày>"
+     * (mã ca không trùng nhau, xem App\Support\MaCa), rồi điền định biên từ nhu_cau_cas.
+     * Trả về [schedulesMap, [ca_mau_id => mã ca]].
+     */
+    private function khoiTaoMaTranLich(Carbon $mon, $nhuCaus): array
+    {
+        $dayKeys = ['T2', 'T3', 'T4', 'T5', 'T6', 'T7', 'CN'];
+        $caCodeMap = MaCa::bang();
+        $schedulesMap = [];
+
+        foreach (MaCa::danhSachCa() as $ca) {
+            foreach ($dayKeys as $idx => $dKey) {
+                $key = "{$ca['code']}_{$dKey}";
+                $schedulesMap[$key] = [
+                    'key'            => $key,
+                    'shiftId'        => $ca['code'],
+                    'caMauId'        => $ca['ca_mau_id'],
+                    'dayId'          => $dKey,
+                    'date'           => $mon->copy()->addDays($idx)->format('Y-m-d'),
+                    'required'       => 0,
+                    'total'          => 0,
+                    'phucVu'         => 0,
+                    'phaChe'         => 0,
+                    'thuNgan'        => 0,
+                    'assigned'       => [],
+                    'assigned_count' => 0,
+                    'missing'        => 0,
+                    'is_satisfied'   => true,
+                    'demand'         => [
+                        'id'        => $ca['code'],
+                        'caMauId'   => $ca['ca_mau_id'],
+                        'name'      => "{$ca['name']} ({$ca['time']})",
+                        'shortName' => $ca['short'],
+                        'time'      => $ca['time'],
+                        'total'     => 0,
+                        'phucVu'    => 0,
+                        'phaChe'    => 0,
+                        'thuNgan'   => 0,
+                    ],
+                ];
+            }
+        }
+
+        foreach ($nhuCaus as $nc) {
+            $cCode = $caCodeMap[(int) $nc->ca_mau_id] ?? null;
+            $dKey = $dayKeys[$mon->diffInDays(Carbon::parse($nc->ngay_lam))] ?? null;
+            $cellKey = "{$cCode}_{$dKey}";
+            if (!$cCode || !$dKey || !isset($schedulesMap[$cellKey])) {
+                continue; // ca đã ngừng hoạt động
+            }
+            $soLuong = (int) $nc->so_luong_can;
+            $schedulesMap[$cellKey]['required'] += $soLuong;
+            $schedulesMap[$cellKey]['total'] += $soLuong;
+            $schedulesMap[$cellKey]['demand']['total'] += $soLuong;
+
+            $rId = (int) $nc->role_tag_id;
+            $nhom = ($rId === 1 || $rId === 4) ? 'phucVu' : ($rId === 2 ? 'phaChe' : ($rId === 3 ? 'thuNgan' : null));
+            if ($nhom) {
+                $schedulesMap[$cellKey][$nhom] += $soLuong;
+                $schedulesMap[$cellKey]['demand'][$nhom] += $soLuong;
+            }
+        }
+
+        return [$schedulesMap, $caCodeMap];
     }
 }

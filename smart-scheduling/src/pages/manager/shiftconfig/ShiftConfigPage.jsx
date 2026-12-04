@@ -3,7 +3,7 @@ import { CheckCircle2, Plus, Edit2, Trash2, Check, X } from "lucide-react";
 import { Button } from "../../../components/FormKit";
 import { PageCard, SearchInput, StatusTabs, Toolbar, Alert, inputClass } from "../../../components/PageKit";
 import { SHIFT_STATUS } from "./shiftConfigData";
-import ConstraintsTab from "./components/ConstraintsTab";
+import ConstraintsTab, { Switch } from "./components/ConstraintsTab";
 import GeneralSettingsTab from "./components/GeneralSettingsTab";
 import ShiftTemplatesTab from "./components/ShiftTemplatesTab";
 import { ShiftFormModal, DeleteShiftModal } from "./components/ShiftModals";
@@ -49,6 +49,9 @@ export default function ShiftConfigPage() {
     saveConstraints,
     saveGeneral,
     roleTags,
+    roleCatalog,
+    roleBusyId,
+    handleRoleToggle,
     roleError,
     handleRoleAdd,
     handleRoleUpdate,
@@ -136,6 +139,9 @@ export default function ShiftConfigPage() {
           <div className="pb-6">
             <RoleTagsTab
               roleTags={roleTags}
+              roleCatalog={roleCatalog}
+              busyId={roleBusyId}
+              onToggle={handleRoleToggle}
               onAdd={handleRoleAdd}
               onUpdate={handleRoleUpdate}
               onDelete={handleRoleDelete}
@@ -185,6 +191,9 @@ const roleTh = "px-4 py-3.5 text-left text-[13px] font-semibold text-slate-600 b
 
 function RoleTagsTab({
   roleTags = [],
+  roleCatalog = [],
+  busyId = null,
+  onToggle,
   onAdd,
   onUpdate,
   onDelete,
@@ -220,6 +229,11 @@ function RoleTagsTab({
     cancelEdit();
   };
 
+  // Dùng danh mục đầy đủ (có trạng thái bật/tắt); chưa tải được thì dùng danh sách tên vai trò đang bật
+  const rowsData = roleCatalog.length
+    ? roleCatalog
+    : roleTags.map((name) => ({ id: null, name, active: true, holder_count: null }));
+
   return (
     <div className="space-y-4">
       {error && (
@@ -242,6 +256,11 @@ function RoleTagsTab({
         </Button>
       </form>
 
+      <p className="text-[13px] text-slate-500">
+        Tắt vai trò: vai trò không còn hiện khi thêm / sửa nhân viên, cấu hình định biên ca, ca trực mở và xếp lịch tự động.
+        Nhân viên đang giữ vai trò đó vẫn giữ nguyên.
+      </p>
+
       {/* Bảng danh sách vai trò */}
       <div className="overflow-x-auto rounded-xl border border-slate-200">
         <table className="w-full min-w-[500px] text-[14px]">
@@ -249,14 +268,17 @@ function RoleTagsTab({
             <tr className="bg-slate-50 border-b border-slate-200">
               <th className={`${roleTh} w-16`}>STT</th>
               <th className={roleTh}>Tên vai trò</th>
+              <th className={`${roleTh} w-40`}>Người đang giữ</th>
+              <th className={`${roleTh} w-44`}>Trạng thái</th>
               <th className={`${roleTh} text-right w-36`}>Thao tác</th>
             </tr>
           </thead>
           <tbody className="divide-y divide-slate-100 text-[14px] text-slate-800">
-            {roleTags.map((role, idx) => {
+            {rowsData.map((item, idx) => {
+              const role = item.name;
               const isEditing = editingRole === role;
               return (
-                <tr key={role} className="transition-colors hover:bg-slate-50/80">
+                <tr key={item.id ?? role} className={`transition-colors hover:bg-slate-50/80 ${item.active ? "" : "bg-slate-50/60"}`}>
                   <td className="px-4 py-3.5 text-slate-500 tabular-nums">{idx + 1}</td>
                   <td className="px-4 py-3.5 font-medium text-slate-900">
                     {isEditing ? (
@@ -286,8 +308,37 @@ function RoleTagsTab({
                         </button>
                       </div>
                     ) : (
-                      <span className="inline-flex items-center rounded-md bg-slate-100 px-2.5 py-1 text-[13px] font-medium text-slate-700">
-                        {role}
+                      <span className="inline-flex items-center gap-2">
+                        <span
+                          className={`inline-flex items-center rounded-md px-2.5 py-1 text-[13px] font-medium ${
+                            item.active ? "bg-slate-100 text-slate-700" : "bg-slate-100/60 text-slate-400 line-through decoration-slate-300"
+                          }`}
+                        >
+                          {role}
+                        </span>
+                        {!item.active && (
+                          <span className="rounded-full border border-slate-200 bg-white px-2 py-0.5 text-[11.5px] font-medium text-slate-500">
+                            Đang tắt
+                          </span>
+                        )}
+                      </span>
+                    )}
+                  </td>
+                  <td className="px-4 py-3.5 text-slate-600 tabular-nums">
+                    {item.holder_count == null ? "—" : `${item.holder_count} người`}
+                  </td>
+                  <td className="px-4 py-3.5">
+                    {item.id != null && (
+                      <span className="inline-flex items-center gap-2.5">
+                        <Switch
+                          checked={item.active}
+                          disabled={busyId === item.id}
+                          label={item.active ? `Tắt vai trò ${role}` : `Bật vai trò ${role}`}
+                          onChange={() => onToggle?.(item)}
+                        />
+                        <span className={`text-[13px] font-medium ${item.active ? "text-emerald-700" : "text-slate-400"}`}>
+                          {item.active ? "Đang dùng" : "Đã tắt"}
+                        </span>
                       </span>
                     )}
                   </td>

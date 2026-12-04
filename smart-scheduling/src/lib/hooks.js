@@ -3,10 +3,11 @@
  * Các React hook dùng chung toàn hệ thống
  */
 
-import { useState, useMemo, useEffect, useRef } from "react";
+import { useState, useMemo, useEffect, useRef, useCallback } from "react";
 
 export function usePagination(items = [], initialPageSize = 10) {
   const [page, setPage] = useState(1);
+  const resetPage = useCallback(() => setPage(1), []);
   const [pageSize, setPageSize] = useState(initialPageSize);
 
   const total = items.length;
@@ -26,7 +27,7 @@ export function usePagination(items = [], initialPageSize = 10) {
     total,
     pageCount,
     pagedItems,
-    resetPage: () => setPage(1),
+    resetPage,
   };
 }
 

@@ -62,6 +62,7 @@ export function exportPayrollExcel({ data, rows = [], totals = {}, user }) {
     "Giờ lễ",
     "Lương giờ",
     "Lương thường",
+    "Phụ trội hệ số ca",
     "Tiền lễ",
     "Thưởng ca mở",
     "Tổng lương",
@@ -78,6 +79,7 @@ export function exportPayrollExcel({ data, rows = [], totals = {}, user }) {
     fmtNumber(r.holidayHours),
     fmtNumber(r.hourlyWage),
     fmtNumber(r.basePay),
+    fmtNumber(r.shiftCoefPay || 0),
     fmtNumber(r.holidayPay),
     fmtNumber(r.openShiftBonus),
     fmtNumber(r.total),
@@ -94,6 +96,7 @@ export function exportPayrollExcel({ data, rows = [], totals = {}, user }) {
     fmtNumber(totals.holidayHours),
     "",
     fmtNumber(totals.basePay),
+    fmtNumber(totals.shiftCoefPay || 0),
     fmtNumber(totals.holidayPay),
     fmtNumber(totals.openShiftBonus),
     fmtNumber(totals.total),
@@ -123,6 +126,7 @@ export function exportPayrollExcel({ data, rows = [], totals = {}, user }) {
     { wch: 12 }, // Giờ lễ
     { wch: 16 }, // Lương giờ
     { wch: 18 }, // Lương thường
+    { wch: 18 }, // Phụ trội hệ số ca
     { wch: 16 }, // Tiền lễ
     { wch: 18 }, // Thưởng ca mở
     { wch: 20 }, // Tổng lương

@@ -5,6 +5,7 @@ namespace App\Services;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
 use Carbon\Carbon;
+use App\Exceptions\XungDotPhienBanException;
 use App\Models\CaTrong;
 use App\Models\DangKyCaTrong;
 use App\Models\CaMau;
@@ -34,13 +35,7 @@ class CaTrongService
         $caMaus = CaMau::where('trang_thai', 'ACTIVE')->get();
         $map = [];
         foreach ($caMaus as $cm) {
-            $code = 'morning';
-            if (stripos($cm->ten_ca, 'chiều') !== false) {
-                $code = 'afternoon';
-            } elseif (stripos($cm->ten_ca, 'tối') !== false) {
-                $code = 'evening';
-            }
-            $map[$cm->ca_mau_id] = $code;
+            $map[$cm->ca_mau_id] = \App\Support\MaCa::cua((int) $cm->ca_mau_id, $cm->ten_ca, $cm->gio_bat_dau);
         }
         return [$caMaus->keyBy('ca_mau_id'), $map];
     }
@@ -156,25 +151,25 @@ class CaTrongService
                 : ' mà không có ai nhận.';
 
             $choDuyet = [];
-            DB::transaction(function () use ($ct, $now, $lyDo, &$choDuyet) {
-                $locked = CaTrong::where('ca_trong_id', $ct->ca_trong_id)->lockForUpdate()->first();
-                if (!$locked || $locked->trang_thai !== 'OPEN') {
-                    return; // vừa có người xử lý
-                }
-                $locked->trang_thai = 'CLOSED';
-                $locked->dong_luc = $now;
-                $locked->ly_do_dong = $lyDo;
-                $locked->save();
+            try {
+                DB::transaction(function () use ($ct, $now, $lyDo, &$choDuyet) {
+                    $ct->trang_thai = 'CLOSED';
+                    $ct->dong_luc = $now;
+                    $ct->ly_do_dong = $lyDo;
+                    $ct->luuVoiKhoaLacQuan();
 
-                // Đăng ký còn chờ duyệt: tự từ chối để nhân viên biết kết quả
-                $regs = DangKyCaTrong::where('ca_trong_id', $locked->ca_trong_id)->where('trang_thai', 'PENDING')->get();
-                foreach ($regs as $r) {
-                    $r->trang_thai = 'REJECTED';
-                    $r->ly_do_tu_choi = 'Ca trực mở đã tự đóng do hết thời gian mở, chưa được duyệt kịp.';
-                    $r->save();
-                    $choDuyet[] = $r->nhan_vien_id;
-                }
-            });
+                    // Đăng ký còn chờ duyệt: tự từ chối để nhân viên biết kết quả
+                    $regs = DangKyCaTrong::where('ca_trong_id', $ct->ca_trong_id)->where('trang_thai', 'PENDING')->get();
+                    foreach ($regs as $r) {
+                        $r->trang_thai = 'REJECTED';
+                        $r->ly_do_tu_choi = 'Ca trực mở đã tự đóng do hết thời gian mở, chưa được duyệt kịp.';
+                        $r->save();
+                        $choDuyet[] = $r->nhan_vien_id;
+                    }
+                });
+            } catch (XungDotPhienBanException $e) {
+                continue; // vừa có người xử lý, lần quét sau sẽ xét lại
+            }
             $dem++;
 
             // Ca đã quá hạn từ hơn 1 ngày (dọn dữ liệu cũ): chỉ lưu lịch sử, không gửi thông báo để tránh làm phiền
@@ -295,7 +290,7 @@ class CaTrongService
             'claims'              => $claims,
             'has_claimed'         => $hasClaimedByCurrent,
             'my_claim_status'     => $currentClaimStatus,
-            'version'             => $ct->updated_at ? $ct->updated_at->timestamp : 1,
+            'version'             => (int)($ct->version ?? 1),
         ];
     }
 
@@ -662,6 +657,11 @@ class CaTrongService
                 return [false, 'Không tìm thấy ca trực mở.', null, 404];
             }
 
+            // Khóa lạc quan: ca đã thay đổi kể từ lúc quản lý mở form sửa
+            if (isset($data['version']) && (int)$data['version'] !== $caTrong->version) {
+                throw new XungDotPhienBanException();
+            }
+
             if ($caTrong->trang_thai !== 'OPEN') {
                 return [false, 'Chỉ có thể chỉnh sửa ca trực đang mở.', null, 422];
             }
@@ -699,12 +699,14 @@ class CaTrongService
             if (isset($data['bonus'])) $caTrong->tien_thuong = (float)$data['bonus'];
             if (isset($data['note'])) $caTrong->mo_ta = $data['note'];
 
-            $caTrong->save();
+            $caTrong->luuVoiKhoaLacQuan();
 
             [$caMaus, $codeMap] = $this->getShiftCodeMap();
             $formatted = $this->formatCaTrong($caTrong, $caMaus, $codeMap);
 
             return [true, 'Cập nhật ca trực mở thành công.', $formatted, 200];
+        } catch (XungDotPhienBanException $e) {
+            return [false, $e->getMessage(), null, 409];
         } catch (\Throwable $e) {
             Log::error('Lỗi cập nhật ca trực mở: ' . $e->getMessage());
             return [false, 'Lỗi cập nhật ca trực mở: ' . $e->getMessage(), null, 500];
@@ -725,7 +727,7 @@ class CaTrongService
             }
 
             $caTrong->trang_thai = 'CANCELLED';
-            $caTrong->save();
+            $caTrong->luuVoiKhoaLacQuan();
 
             $nguoiCho = DangKyCaTrong::where('ca_trong_id', $caTrongId)
                 ->where('trang_thai', 'PENDING')->pluck('nhan_vien_id')->all();
@@ -752,6 +754,9 @@ class CaTrongService
             }
 
             return [true, 'Đã hủy ca trực mở thành công.', null, 200];
+        } catch (XungDotPhienBanException $e) {
+            DB::rollBack();
+            return [false, $e->getMessage(), null, 409];
         } catch (\Throwable $e) {
             DB::rollBack();
             Log::error('Lỗi khi hủy ca trực mở: ' . $e->getMessage());
@@ -767,8 +772,8 @@ class CaTrongService
     {
         DB::beginTransaction();
         try {
-            // 1. Khóa bản ghi ca_trongs
-            $caTrong = CaTrong::where('ca_trong_id', $caTrongId)->lockForUpdate()->first();
+            // 1. Đọc ca trực mở (không khóa dòng; xung đột được phát hiện bằng version khi ghi)
+            $caTrong = CaTrong::where('ca_trong_id', $caTrongId)->first();
             if (!$caTrong) {
                 DB::rollBack();
                 return [false, 'Không tìm thấy ca trực mở.', null, 404];
@@ -798,6 +803,12 @@ class CaTrongService
             if ($dangKy->trang_thai === 'APPROVED') {
                 DB::rollBack();
                 return [false, 'Đăng ký này đã được xác nhận trước đó.', null, 422];
+            }
+
+            // REJECTED gồm cả đăng ký nhân viên tự hủy: duyệt lại sẽ phân công người đã không còn đăng ký
+            if ($dangKy->trang_thai !== 'PENDING') {
+                DB::rollBack();
+                return [false, 'Đăng ký này đã bị từ chối hoặc đã hủy, không thể duyệt.', null, 422];
             }
 
             $nhanVien = NhanVien::with(['roleTag', 'taiKhoan'])->find($dangKy->nhan_vien_id);
@@ -844,6 +855,13 @@ class CaTrongService
                 }
             }
 
+            // Giữ chỗ trước khi ghi phân công: nếu ca đã bị thay đổi thì dừng ngay (409)
+            $caTrong->so_luong_da_nhan += 1;
+            if ($caTrong->so_luong_da_nhan >= $caTrong->so_luong_can) {
+                $caTrong->trang_thai = 'FILLED';
+            }
+            $caTrong->luuVoiKhoaLacQuan();
+
             // 5. CẬP NHẬT PHÂN CÔNG VÀ LỊCH LÀM VIỆC THỰC TẾ
             $activeLich = null;
             if ($caTrong->lich_id) {
@@ -882,7 +900,7 @@ class CaTrongService
                 if (!$nhuCau) {
                     $nhuCau = NhuCauCa::where('ca_mau_id', $caTrong->ca_mau_id)->first();
                 }
-                $nhuCauId = $nhuCau ? $nhuCau->nhu_cau_ca_id : 1;
+                $nhuCauId = $nhuCau ? $nhuCau->nhu_cau_ca_id : null; // không dùng id giả vì có khóa ngoại
 
                 PhanCongCa::create([
                     'lich_id'        => $activeLichId,
@@ -917,12 +935,8 @@ class CaTrongService
             $dangKy->trang_thai = 'APPROVED';
             $dangKy->save();
 
-            // 8. Tăng số lượng đã nhận của ca mở
-            $caTrong->so_luong_da_nhan += 1;
-            if ($caTrong->so_luong_da_nhan >= $caTrong->so_luong_can) {
-                $caTrong->trang_thai = 'FILLED';
-
-                // Tự động từ chối các đăng ký pending còn lại
+            // 8. Ca đã đủ người: tự động từ chối các đăng ký pending còn lại
+            if ($caTrong->trang_thai === 'FILLED') {
                 DangKyCaTrong::where('ca_trong_id', $caTrongId)
                     ->where('dang_ky_ca_trong_id', '!=', $registrationId)
                     ->where('trang_thai', 'PENDING')
@@ -932,7 +946,6 @@ class CaTrongService
                         'updated_at'    => now(),
                     ]);
             }
-            $caTrong->save();
 
             DB::commit();
 
@@ -948,6 +961,9 @@ class CaTrongService
             );
 
             return [true, "Đã xác nhận nhân viên {$nhanVien->ho_ten} nhận ca thành công và cập nhật lịch làm việc.", $formatted, 200];
+        } catch (XungDotPhienBanException $e) {
+            DB::rollBack();
+            return [false, $e->getMessage(), null, 409];
         } catch (\Throwable $e) {
             DB::rollBack();
             Log::error('Lỗi khi xác nhận nhân viên nhận ca: ' . $e->getMessage());
@@ -961,17 +977,36 @@ class CaTrongService
     public function tuChoiNhanCaQuanLy(int $caTrongId, int $registrationId, string $reason = ''): array
     {
         try {
-            $dangKy = DangKyCaTrong::where('dang_ky_ca_trong_id', $registrationId)
-                ->where('ca_trong_id', $caTrongId)
-                ->first();
+            // Khóa bản ghi đăng ký (giống lúc duyệt) để không từ chối chen vào giữa một lượt duyệt
+            [$dangKy, $loi] = DB::transaction(function () use ($caTrongId, $registrationId, $reason) {
+                $dangKy = DangKyCaTrong::where('dang_ky_ca_trong_id', $registrationId)
+                    ->where('ca_trong_id', $caTrongId)
+                    ->lockForUpdate()
+                    ->first();
 
-            if (!$dangKy) {
-                return [false, 'Không tìm thấy đăng ký nhận ca.', null, 404];
+                if (!$dangKy) {
+                    return [null, [false, 'Không tìm thấy đăng ký nhận ca.', null, 404]];
+                }
+
+                // Đã duyệt thì phân công đã được ghi: đổi trạng thái đăng ký sẽ làm dữ liệu mâu thuẫn
+                if ($dangKy->trang_thai !== 'PENDING') {
+                    $thongBao = $dangKy->trang_thai === 'APPROVED'
+                        ? 'Đăng ký này đã được duyệt và nhân viên đã được phân công, không thể từ chối.'
+                        : 'Đăng ký này không còn ở trạng thái chờ duyệt.';
+
+                    return [null, [false, $thongBao, null, 422]];
+                }
+
+                $dangKy->trang_thai = 'REJECTED';
+                $dangKy->ly_do_tu_choi = $reason ?: 'Quản lý từ chối yêu cầu nhận ca.';
+                $dangKy->save();
+
+                return [$dangKy, null];
+            });
+
+            if ($loi) {
+                return $loi;
             }
-
-            $dangKy->trang_thai = 'REJECTED';
-            $dangKy->ly_do_tu_choi = $reason ?: 'Quản lý từ chối yêu cầu nhận ca.';
-            $dangKy->save();
 
             $caTrong = CaTrong::with([
                 'caMau',
@@ -1159,7 +1194,7 @@ class CaTrongService
     {
         DB::beginTransaction();
         try {
-            $caTrong = CaTrong::where('ca_trong_id', $caTrongId)->lockForUpdate()->first();
+            $caTrong = CaTrong::where('ca_trong_id', $caTrongId)->first();
 
             if (!$caTrong) {
                 DB::rollBack();
@@ -1167,9 +1202,8 @@ class CaTrongService
             }
 
             // Khóa lạc quan: dữ liệu ca đã thay đổi kể từ lúc nhân viên tải danh sách
-            if ($version !== null && $caTrong->updated_at && $version !== $caTrong->updated_at->timestamp) {
-                DB::rollBack();
-                return [false, 'Ca này vừa được cập nhật, vui lòng tải lại danh sách rồi nhận lại.', null, 409];
+            if ($version !== null && $version !== $caTrong->version) {
+                throw new XungDotPhienBanException();
             }
 
             if ($caTrong->trang_thai !== 'OPEN') {
@@ -1270,6 +1304,10 @@ class CaTrongService
                 }
             }
 
+            // Tăng version TRƯỚC khi ghi đăng ký: trong các yêu cầu đồng thời chỉ một yêu cầu ghi được,
+            // số còn lại nhận 409 nên không thể giữ chỗ vượt số lượng cần
+            $caTrong->luuVoiKhoaLacQuan();
+
             // Ghi nhận đăng ký: PENDING (Chưa tạo / chưa cập nhật phân công ca)
             $dangKy = DangKyCaTrong::create([
                 'ca_trong_id'       => $caTrongId,
@@ -1295,6 +1333,9 @@ class CaTrongService
                 'dang_ky' => $dangKy,
                 'shift'   => $formatted,
             ], 201];
+        } catch (XungDotPhienBanException $e) {
+            DB::rollBack();
+            return [false, $e->getMessage(), null, 409];
         } catch (\Throwable $e) {
             DB::rollBack();
             Log::error('Lỗi khi đăng ký nhận ca: ' . $e->getMessage());
